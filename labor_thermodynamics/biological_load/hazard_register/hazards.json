@@ -589,6 +589,18 @@
    "status": "UNKNOWN",
    "basis": "EPIDEMIOLOGY",
    "added_by": "Aisha, WO-X21-AISHA"
+  },
+  {
+   "id": "H51",
+   "kind": "event",
+   "class": "EVENT",
+   "quantity": "first responder on rural roads: own trailer tire and vehicle fires; other drivers' crashes and fires (smoke, heat, burning rubber, tire blowout, reignition, traffic, blood)",
+   "unit": "events",
+   "hazardous": "UNKNOWN threshold",
+   "source": "UNKNOWN",
+   "status": "UNKNOWN",
+   "basis": "PHYSIOLOGY",
+   "added_by": "owner, voice 2026-12-07 14:17-14:21"
   }
  ],
  "exposure": {
@@ -892,6 +904,13 @@
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
     "control_supplier": "UNKNOWN"
+   },
+   "H51": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "WORKER",
+    "note": "owner: 'I have to be able to put out trailer tire fires. Any kind of fires on the vehicle ... including any kind of vehicles that are out on the road that need help ... Otherwise, you watch somebody else burn to death.' Carrier supplies one fire extinguisher with the truck; the worker supplies any additional extinguishers and all first aid (Celox, bandages). 'that's just part of living in a rural area ... to help assist people in the community when they're out on the roads in crashes.'"
    }
   },
   "desk (Claude's same-scale row, PROPOSED)": {
@@ -1194,10 +1213,17 @@
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
     "control_supplier": "UNKNOWN"
+   },
+   "H51": {
+    "presence": "NO",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "PUBLIC",
+    "note": "Claude, PROPOSED: in town, fire and EMS arrive in minutes; a desk worker is not the first responder by default"
    }
   }
  },
- "exposure_basis": "cab: named by the owner (voice 14:08): H1-H8 (too hot, too cold, water, food, temperature out of range), H8 road salt, H10-H11 lubricants, gear, maintenance at pre-trip and post-trip; added by Claude, PROPOSED: H9, H12-H22. YES = present in the work; dose and duration UNKNOWN. Desk: Claude's reading of a typical office, PROPOSED; UNKNOWN where commute or building varies. H23-H50 added by Aisha (WO-X21-AISHA); cab YES on H28, H37, H38, H40, H42-H44, H46-H49 from the owner's own words; desk YES on H33 and H48 from Aisha. control_supplier: cab WORKER on thermal and supply lines (owner: 'I have to provide everything'); desk EMPLOYER on thermal lines (the building), PROPOSED.",
+ "exposure_basis": "cab: named by the owner (voice 14:08): H1-H8 (too hot, too cold, water, food, temperature out of range), H8 road salt, H10-H11 lubricants, gear, maintenance at pre-trip and post-trip; added by Claude, PROPOSED: H9, H12-H22. YES = present in the work; dose and duration UNKNOWN. Desk: Claude's reading of a typical office, PROPOSED; UNKNOWN where commute or building varies. H23-H50 added by Aisha (WO-X21-AISHA); cab YES on H28, H37, H38, H40, H42-H44, H46-H49 from the owner's own words; desk YES on H33 and H48 from Aisha. control_supplier: cab WORKER on thermal and supply lines (owner: 'I have to provide everything'); desk EMPLOYER on thermal lines (the building), PROPOSED. H51 first responder role: owner's own words (cab); desk row Claude's, PROPOSED.",
  "classes": [
   "THERMAL",
   "CHEMICAL_BIOLOGICAL",

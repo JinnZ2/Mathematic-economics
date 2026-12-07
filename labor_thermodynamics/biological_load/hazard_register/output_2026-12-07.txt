@@ -58,6 +58,7 @@ EVENT
   H47  fire, flood and washout on the route                 [PHYSI UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
   H48  road crash exposure, including the commute           [EPIDE UNKNOWN  ] YES    UNKNOWN   | YES    UNKNOWN  
   H49  equipment failure with no repair option              [PHYSI UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+  H51  first responder on rural roads: own trailer tire and [PHYSI UNKNOWN  ] YES    WORKER    | NO     PUBLIC   
 
 count per class (presence YES; never one total, dose and duration UNKNOWN beside every count):
   class                 cab     desk    
@@ -68,8 +69,8 @@ count per class (presence YES; never one total, dose and duration UNKNOWN beside
   TIME_RHYTHM           4       1       
   SOCIAL_PSYCHOLOGICAL  2       0       
   ACCESS_RECOVERY       2       0       
-  EVENT                 3       1       
+  EVENT                 4       1       
   (columns: presence then control supplier per workplace in the table above)
-sourced thresholds: 0 of 50
+sourced thresholds: 0 of 51
 sensitivity table: rows named, entries UNKNOWN; rules: adapt, never screen; every entry names a control; disclosure is the worker's
 tolerance band (owner): a wider band is drawn on by the work; the draw is recorded, never a reason to push past it; values UNKNOWN
