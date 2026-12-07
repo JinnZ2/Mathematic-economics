@@ -256,6 +256,16 @@ these conditions')
         delivery can be any stop in the region (Grand Forks, Fargo, Marquette, Sault Ste Marie, the pockets),
         so the kit is sized to the worst place on any route that can be assigned, not to one route's worst
         night [DERIVED]: the cost an average or an airport baseline hides
+  DRIVER TYPE, its own variable (owner, voice 13:39)
+    route set              dedicated: one known route
+                           float:     any route in the region that comes open
+    exposure basis         dedicated: that route's own weather, all days
+                           float:     weighted toward the worst days: call-offs cluster when it is too cold or the gear is missing, and the float driver fills them (owner, voice 13:38)
+    kit sized to           dedicated: that route's worst night
+                           float:     the worst place on any route that can be assigned (Grand Forks to the cold pockets)
+    selection on bad days  dedicated: none beyond the route
+                           float:     positive: the open routes are the bad-weather routes [owner VOICE; rate UNKNOWN]
+    to measure: call-off rate by weather (cold, snow, wind) and which drivers fill those routes: UNKNOWN
       two axes, not one (GPT): how rare the weather is, and whether ordinary gear can control the exposure;
         a frequent extreme can still need employer-paid gear
       the job's-own-exposure baseline read as rarity: the more routine the extreme, the less the employer owes;
