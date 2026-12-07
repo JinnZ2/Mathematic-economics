@@ -48,4 +48,9 @@ public training money -> hiring  DOCUMENTED for what is paid (Indus WO-X23 F, Ki
                                 indicator is the one delayed from assessment (DOL TEN 03-26, Kimi). Share by carrier size: NONE_FOUND;
                                 mechanism (nonrefundable credit, no school paid) DOCUMENTED. The link with no holder is
                                 the cut. Indus's arrow file: churn_loop_training_arrow_Indus_WO-X23.json
+uncounted base layer [NC]        Aisha WO-X24-AISHA-B: work that moves goods stayed uncounted where the law left it out
+                                (farm and domestic workers outside NLRA 1935 and FLSA 1938; home care in FLSA from
+                                2015) and became visible through contracts and organizing (Brotherhood of Sleeping
+                                Car Porters, contract 1937). Same cut: the cost never reaches the record the
+                                decider reads
 ```
