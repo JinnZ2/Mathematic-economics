@@ -55,9 +55,12 @@ insulation upgrade               halving U halves the shell term at    not appli
                                  below -7.5 C asleep (80 W); Kimi's
                                  inputs: -16..-22 C (WO-X16, CARRIED)
 time until help                  UNKNOWN per route; up to 5 days       minutes, in town
-                                 (owner); at -35 C about 400 kWh over
-                                 5 days, from fuel on board, or not
-                                 supplied (the body makes about 10)
+                                 (owner); at -35 C about 406 kWh net
+                                 over 5 days awake (411 asleep), from
+                                 fuel on board, or not supplied; the
+                                 body at rest (80 W) makes about 10
+                                 kWh in 120 h (one basis each: Kimi,
+                                 WO-X18 A1)
 provisioning (owner, first-hand) five days of food and drink loaded   kitchen and stores by car,
                                  Friday at departure, or a deviation   unpriced shower at home
                                  to a truck-accessible stop (engine
