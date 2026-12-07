@@ -1,49 +1,248 @@
 {
- "schema": "governance_physics/trade_flow/1",
- "status": "PROPOSED first iteration, 2026-12-07. Co-authored (Kavik + Claude), CC0. Values are copied from the sources named in each node at the read depth given; nothing measured here. UNKNOWN is a state, never zero. Every country's node is held to the same fields (owner, voice 2026-12-07: apply the scale both ways). Not part of DECLARED.json's test.",
- "fields": "node, side, role in the flow, capacity (what passes per unit time, or staff), load (what arrives), clock (stated time limit), observed wait, owner of the handoff, status, source, read_depth",
+ "schema": "governance_physics/trade_flow/2",
+ "status": "PROPOSED second iteration, 2026-12-07, after WO-X13 reads by GPT, Indus and Grok (Kimi pending). Co-authored, CC0. Every node has the same fields; 'capacity' from iteration 1 is split into mandate_state, resource_input, arrivals, throughput, queue_stock, observed_delay, legal_clock, because one word carried four units (GPT, Indus). UNKNOWN is a state, never zero. Bracketed names say which family found a value; 'one family' marks a value no second family checked.",
  "nodes": [
-  {"node": "USTR (Office of the US Trade Representative)", "side": "US", "role": "negotiates agreements; runs Section 301 investigations",
-   "capacity": "FTE 186 (FY2025 actual), 230 (FY2026 enacted), 301 requested FY2027; salaries and expenses $59M, $65M, $95M requested",
-   "load": "a Section 301 investigation of 60 trading partners opened 2026-03-12: hearings in April, consultations with more than 45 governments, actionable finding 2026-06-02, more than 1,600 comments, more than 100 witnesses in July, duties effective 2026-07-24",
-   "clock": "UNKNOWN (no statutory deadlines stated in the source read)", "observed_wait": "UNKNOWN", "owner": "USTR",
-   "status": "OBSERVED in sources", "source": ["https://www.ustr.gov/sites/default/files/files/about/Congressional/USTR%20FY%202027%20Budget%20Justification.pdf", "https://www.morganlewis.com/pubs/2026/07/us-administration-rebuilds-global-tariff-program-under-section-301"],
-   "read_depth": "CARRIED (fetch tool summary of the PDF and the law-firm page)",
-   "note": "the budget justification says 'Additional mission-critical trade experts are necessary to manage new worldwide tariff issues'"},
-  {"node": "Commerce BIS Section 232 exclusions and inclusions", "side": "US", "role": "decides product exclusion requests from steel and aluminum duties",
-   "capacity": "UNKNOWN (GAO gives no staffing figures)",
-   "load": "324,284 exclusion requests submitted 2018-03-19 to 2021-06-01 across two systems",
-   "clock": "60 days with no objection; 112 to 149 days with objections (Commerce guidelines)",
-   "observed_wait": "about 45 days with no objection; 143 days on average with objections; 17,064 pending on 2021-06-01",
-   "owner": "Commerce BIS", "status": "OBSERVED in source (2018-2021 window; current state UNKNOWN)",
-   "source": ["https://www.gao.gov/assets/gao-22-104564.pdf"], "read_depth": "CARRIED (fetch tool summary)"},
-  {"node": "Trade Promotion Authority (fast track)", "side": "US", "role": "lets Congress vote agreements up or down without amendment",
-   "capacity": "lapsed 2021 (Claude's knowledge, not re-checked here)", "load": "UNKNOWN", "clock": "NOT_APPLICABLE while lapsed",
-   "observed_wait": "UNKNOWN", "owner": "Congress", "status": "CARRIED [NC]", "source": [], "read_depth": "none this iteration"},
-  {"node": "IEEPA tariffs and refunds", "side": "US", "role": "a tariff authority removed; refunds owed",
-   "capacity": "NOT_APPLICABLE", "load": "refunds of IEEPA duties sent back to the Court of International Trade; 'sheer magnitude' expected to delay them",
-   "clock": "Post Summary Corrections within about 314 days of liquidation; protests within 180 days of liquidation",
-   "observed_wait": "no refunds reported issued as of the source read", "owner": "CBP, Court of International Trade",
-   "status": "OBSERVED in source", "source": ["https://www.cfr.org/articles/the-supreme-court-clipped-trumps-tariff-powers-and-opened-new-trade-battle-fronts"],
-   "read_depth": "CARRIED (fetch tool summary)", "note": "Supreme Court 6-3: 'IEEPA contains no reference to tariffs or duties'; Section 122 (10%, 150 days) bridged from 2026-02-24 to 2026-07-24"},
-  {"node": "MOFCOM rare-earth export licensing", "side": "China", "role": "licenses rare-earth and magnet exports, by company and shipment volume",
-   "capacity": "'BISIEC's small licensing team was initially a bottleneck'", "load": "UNKNOWN (no application counts in the source read)",
-   "clock": "45 days (the official processing window)", "observed_wait": "'can stretch to months'; many European applicants 'remain in limbo'",
-   "owner": "MOFCOM, with customs", "status": "OBSERVED in source; capacity vs design left open by the authors",
-   "source": ["https://merics.org/en/comment/beijings-rare-earths-export-licensing-system-delays-design"], "read_depth": "CARRIED (fetch tool summary)",
-   "note": "the authors: 'Whether by accident or design, this helps make REE export licensing a powerful negotiating tool'"},
-  {"node": "WTO Appellate Body", "side": "multilateral", "role": "hears appeals of trade dispute panel reports",
-   "capacity": "zero since 2019-12-11: no members, because the United States blocked new appointments",
-   "load": "panel reports appealed 'into the void' (most notably by the United States and India); count UNKNOWN",
-   "clock": "NOT_APPLICABLE (body not functioning)", "observed_wait": "indefinite for appeals into the void",
-   "owner": "WTO members by consensus", "status": "OBSERVED in source",
-   "source": ["https://www.piie.com/blogs/realtime-economics/2026/can-rule-law-be-restored-world-trading-system"], "read_depth": "CARRIED (fetch tool summary)",
-   "note": "MPIA bypass since 2020-04-30: 58 members, 60% of world trade, 2 cases fully adjudicated to end-2025; US and India not parties"},
-  {"node": "EU trade machinery (DG Trade; trade defence; anti-coercion instrument)", "side": "EU", "role": "UNKNOWN this iteration",
-   "capacity": "UNKNOWN", "load": "UNKNOWN", "clock": "UNKNOWN", "observed_wait": "UNKNOWN", "owner": "UNKNOWN",
-   "status": "NOT_RUN: slot kept so the comparison is not one-sided", "source": [], "read_depth": "none"},
-  {"node": "Other partners' trade ministries (the 60 partners in the Section 301 case)", "side": "each partner", "role": "answer consultations, retaliate or negotiate",
-   "capacity": "UNKNOWN", "load": "UNKNOWN", "clock": "UNKNOWN", "observed_wait": "UNKNOWN", "owner": "UNKNOWN",
-   "status": "NOT_RUN", "source": [], "read_depth": "none"}
- ]
+  {
+   "node": "USTR (Office of the US Trade Representative)",
+   "side": "US",
+   "role": "negotiates agreements; runs Section 301 investigations",
+   "mandate_state": "ACTIVE",
+   "resource_input": "Salaries and Expenses FTE 186 (FY2025 actual), 230 (FY2026 enacted), 301 requested FY2027; with the Trade Enforcement Trust Fund 211 / 274 / 301, so the requested rise is 27, not 71 [R GPT, Indus]; total appropriation $74M / $88M / $95M [R GPT]. FTE is a resource, not service capacity",
+   "arrivals": "Section 301 track 1: 60 investigations opened 2026-03-12, one procedural campaign, not one case [GPT]. Track 2, 'structural excess capacity': 16 economies, initiated 2026-03-11, determinations for 14 on 2026-11-25, proposed 20% on China [Indus, one family]. Track 3: Brazil, 25%, determination 2026-06-01, final 2026-07-15 [Indus, one family]",
+   "throughput": "track 1: initiation to finding 82 days, to action 133, to duties effective 134 [R GPT, Indus]; track 2: 259 days to determinations [Indus]",
+   "queue_stock": "UNKNOWN",
+   "observed_delay": "both 2026 tracks finished inside the 12-month clock [Indus]: thin staffing did not show as a missed deadline",
+   "legal_clock": "12 months after initiation for non-agreement investigations (19 U.S.C. 2414(a)(2)(B); 15 CFR 2006.12(b)); 18 months for trade-agreement cases [Indus, GPT]",
+   "as_of": "2026-11-25",
+   "who_waits": "UNKNOWN",
+   "who_pays": "UNKNOWN",
+   "owner": "USTR",
+   "status": "OBSERVED in sources",
+   "source": [
+    "https://www.ustr.gov/sites/default/files/files/about/Congressional/USTR%20FY%202027%20Budget%20Justification.pdf (pp.10-12, personnel tables)",
+    "https://uscode.house.gov (19 U.S.C. 2414)",
+    "https://www.morganlewis.com/pubs/2026/07/us-administration-rebuilds-global-tariff-program-under-section-301"
+   ],
+   "read_depth": "CARRIED (families' targeted excerpts; Indus could not download the personnel tables)",
+   "found_by": [
+    "GPT",
+    "Indus"
+   ]
+  },
+  {
+   "node": "Commerce BIS Section 232 exclusions",
+   "side": "US",
+   "role": "decided product exclusion requests from steel and aluminum duties",
+   "mandate_state": "CLOSED: no requests accepted after 2025-02-10 23:59 ET; granted exclusions revoked 2025-03-12 [Indus, GPT]. Successor: a separate 'inclusions' process adding articles to the duties; whether it is still open is in conflict (BIS page vs a 2026-10-15 report citing Proclamation 11021) [Indus]",
+   "resource_input": "UNKNOWN",
+   "arrivals": "historical: 324,284 requests 2018-03-19 to 2021-06-01 [R GPT sum of four counts]",
+   "throughput": "UNKNOWN",
+   "queue_stock": "17,064 pending on 2021-06-01 (portal cases) [R GPT]; what became of them after closure: UNKNOWN. A terminated queue is not a cleared queue [Indus]",
+   "observed_delay": "143 days average with objections (2018-2021 window only)",
+   "legal_clock": "guidelines: about 60 days with no objection; with objection 98-112, rebuttal 106-134, surrebuttal 107-149 days (GAO Fig. 4) [GPT]",
+   "as_of": "2025-02-10 (closure); counts 2021",
+   "who_waits": "UNKNOWN",
+   "who_pays": "UNKNOWN",
+   "owner": "Commerce BIS",
+   "status": "OBSERVED in sources",
+   "source": [
+    "https://www.gao.gov/assets/gao-22-104564.pdf",
+    "media.bis.gov Section 232 Steel and Aluminum page (Indus, PRIMARY_TEXT)"
+   ],
+   "read_depth": "CARRIED / PRIMARY_TEXT for the closure",
+   "found_by": [
+    "GPT",
+    "Indus",
+    "Grok (partial)"
+   ]
+  },
+  {
+   "node": "Trade Promotion Authority (fast track)",
+   "side": "US",
+   "role": "lets Congress vote agreements up or down without amendment",
+   "mandate_state": "EXPIRED 2021-07-01; not reauthorised; no request from either administration [Indus, GPT, Grok]; agreements since are implemented by tariff proclamation under existing delegations [Indus]",
+   "resource_input": "UNKNOWN",
+   "arrivals": "UNKNOWN",
+   "throughput": "UNKNOWN",
+   "queue_stock": "UNKNOWN",
+   "observed_delay": "UNKNOWN",
+   "legal_clock": "NOT_APPLICABLE while expired",
+   "as_of": "2026-12-02",
+   "who_waits": "UNKNOWN",
+   "who_pays": "UNKNOWN",
+   "owner": "Congress",
+   "status": "OBSERVED in sources (three families)",
+   "source": [
+    "congress.gov CRS IF13365 (2026-12-02), R48884, R47679"
+   ],
+   "read_depth": "PRIMARY_TEXT (CRS)",
+   "found_by": [
+    "Indus",
+    "GPT",
+    "Grok"
+   ]
+  },
+  {
+   "node": "IEEPA tariffs, the Section 122 bridge, and refunds",
+   "side": "US",
+   "role": "a tariff authority removed; a 150-day bridge; refunds owed",
+   "mandate_state": "IEEPA tariffs REMOVED: Supreme Court 6-3 (2026-02-20). Section 122 bridge 2026-02-24 to 2026-07-24 = 150 days, the statutory ceiling: the one clock in the map that ran out [Indus]",
+   "resource_input": "UNKNOWN",
+   "arrivals": "UNKNOWN",
+   "throughput": "UNKNOWN",
+   "queue_stock": "refunds: $127.7bn certified through CAPE and sent to Treasury as of 2026-10-23, regular disbursements reported (CBP declaration, CIT case 1:26-cv-01088-RKE, Doc 65 p.3 para 5) [GPT, one family]; per-importer wait UNKNOWN. The first iteration's 'none reported paid yet' was stale",
+   "observed_delay": "UNKNOWN",
+   "legal_clock": "the 314-day interval runs from import to liquidation (not after it); Post Summary Corrections before liquidation; protests within 180 days after liquidation [GPT]",
+   "as_of": "2026-10-23",
+   "who_waits": "importers owed refunds [Indus, for the Aisha questions]; who_pays the duty: buyers downstream, not measured here",
+   "who_pays": "UNKNOWN",
+   "owner": "CBP, Court of International Trade",
+   "status": "OBSERVED in sources",
+   "source": [
+    "https://www.cfr.org/articles/the-supreme-court-clipped-trumps-tariff-powers-and-opened-new-trade-battle-fronts",
+    "https://www.cit.uscourts.gov/sites/cit/files/15th%20CBP%20Decl.pdf"
+   ],
+   "read_depth": "CARRIED",
+   "found_by": [
+    "GPT",
+    "Indus"
+   ]
+  },
+  {
+   "node": "MOFCOM rare-earth and dual-use export licensing",
+   "side": "China",
+   "role": "licenses exports by company and shipment",
+   "mandate_state": "ACTIVE; general licences for some exporters from 2025-12-18 (holders and count unconfirmed) [Indus]",
+   "resource_input": "MERICS describes the licensing team as small at first; that is the authors' inference, not measured staffing [GPT]; the quoted sentence could not be located in the source by Indus. Kept as CARRIED, unverified",
+   "arrivals": "UNKNOWN: MOFCOM was asked for counts (press conference 2025-12-04) and gave none: 'all compliant export applications for civilian purposes have been promptly approved' [Indus, GPT]. The absence of a published count is the finding",
+   "throughput": "secondary only: CLEPA (European car-parts makers), June 2025, about a quarter of hundreds of applications approved [Indus, one family, CARRIED]",
+   "queue_stock": "UNKNOWN",
+   "observed_delay": "'can stretch to months' (MERICS, qualitative). With working days and excluded intervals, that does not establish a missed statutory clock [GPT]",
+   "legal_clock": "45 WORKING days after acceptance, with some verification, consultation and approval intervals excluded (Dual-Use Items Export Control Regulations, Art. 17) [GPT, Grok]",
+   "as_of": "2025-12-18",
+   "who_waits": "UNKNOWN",
+   "who_pays": "European plants that stopped lines (CLEPA, June 2025) [Indus]",
+   "owner": "MOFCOM, with customs; China also runs a capacity monitoring and early-warning mechanism (产能监测预警机制, 15th Five-Year Plan text) [Indus]",
+   "status": "OBSERVED in sources; counts UNKNOWN",
+   "source": [
+    "https://merics.org/en/comment/beijings-rare-earths-export-licensing-system-delays-design",
+    "english.mofcom.gov.cn press conferences 2025-12-04 and 2025-12-18"
+   ],
+   "read_depth": "CARRIED",
+   "found_by": [
+    "GPT",
+    "Indus",
+    "Grok"
+   ]
+  },
+  {
+   "node": "WTO dispute settlement: panels and the Appellate Body",
+   "side": "multilateral",
+   "role": "panels rule; the Appellate Body hears appeals",
+   "mandate_state": "Appellate Body NOT FUNCTIONING: unable to form three-member divisions since 2019-12-11; the last member's term ended 2020-11-30 [GPT]; the US blocked new appointments (PIIE). Panels still work [Indus]",
+   "resource_input": "UNKNOWN",
+   "arrivals": "Brazil requested WTO consultations on both US measures on 2026-07-27, the first live test of the dispute path in this map [Indus]",
+   "throughput": "UNKNOWN",
+   "queue_stock": "UNKNOWN",
+   "observed_delay": "appeals 'into the void': indefinite (PIIE; count UNKNOWN)",
+   "legal_clock": "DSU Art. 17.5: appeal report in 60 days normally, 90 at most, still written though unmet [GPT]",
+   "as_of": "2026-07-27",
+   "who_waits": "UNKNOWN",
+   "who_pays": "UNKNOWN",
+   "owner": "WTO members by consensus",
+   "status": "OBSERVED in sources",
+   "source": [
+    "https://www.wto.org/english/tratop_e/dispu_e/appellate_body_e.htm",
+    "https://www.wto.org/english/tratop_e/dispu_e/dsu_e.htm",
+    "https://www.piie.com/blogs/realtime-economics/2026/can-rule-law-be-restored-world-trading-system",
+    "gov.br/mre press release 2026-07-28"
+   ],
+   "read_depth": "CARRIED",
+   "found_by": [
+    "GPT",
+    "Indus"
+   ],
+   "note": "MPIA bypass since 2020-04-30, the US not a party (PIIE). India's status was stated past the source in the first iteration [Indus]; removed until sourced"
+  },
+  {
+   "node": "EU trade machinery (DG Trade; trade defence; anti-coercion instrument)",
+   "side": "EU",
+   "role": "trade defence investigations; responses to coercion",
+   "mandate_state": "ACTIVE; anti-coercion instrument in force 2023-12-27, never used [Indus, GPT]",
+   "resource_input": "about 140 DG Trade officials on trade defence (one secondary attribution, CARRIED) [Indus]",
+   "arrivals": "start of 2025: 32 new investigations, 21 reviews initiated, 67 ongoing; 232 measures in force at year end (in force, not pending) [GPT]",
+   "throughput": "UNKNOWN",
+   "queue_stock": "UNKNOWN",
+   "observed_delay": "UNKNOWN",
+   "legal_clock": "trade defence investigations up to 18 months [Indus, CARRIED]; anti-coercion: examination normally 4 months, Council 8 weeks, 10 at most with reasons [Indus, GPT, PRIMARY_TEXT Regulation (EU) 2023/2675]",
+   "as_of": "2026-11-30",
+   "who_waits": "UNKNOWN",
+   "who_pays": "UNKNOWN",
+   "owner": "DG Trade; Council by qualified majority",
+   "status": "OBSERVED in sources",
+   "source": [
+    "policy.trade.ec.europa.eu 'Protecting against coercion'",
+    "European Parliament topic page on the anti-coercion instrument",
+    "gmfus.org 2026-02-03",
+    "europeanbusinessmagazine.com 2026-06-01"
+   ],
+   "read_depth": "PRIMARY_TEXT for clocks; CARRIED for staffing",
+   "found_by": [
+    "Indus",
+    "GPT"
+   ]
+  },
+  {
+   "node": "Partner ministries in the Section 301 case (3 to 6 of 60 read)",
+   "side": "each partner",
+   "role": "answer consultations, negotiate, dispute",
+   "mandate_state": "UNKNOWN",
+   "resource_input": "UNKNOWN",
+   "arrivals": "India: written rebuttal 2026-04-17, hearing testimony 2026-07-08 (Joint Secretary, Department of Commerce). Brazil: five high-level meetings 2026-05-07 to 2026-07-14, then WTO consultations. EU: placed in the 10% tier [Indus]. Canada, Japan, UK: roles and clocks in GPT's B_slots.json [GPT]",
+   "throughput": "UNKNOWN",
+   "queue_stock": "UNKNOWN",
+   "observed_delay": "India: 97 days from rebuttal to final measures; proposed 12.5%, final 10%, about 45% of exports outside the tariff. Brazil: 44 days from determination to final, 12 more to the WTO request [Indus, CARRIED]",
+   "legal_clock": "UNKNOWN",
+   "as_of": "UNKNOWN",
+   "who_waits": "UNKNOWN",
+   "who_pays": "UNKNOWN",
+   "owner": "UNKNOWN",
+   "status": "PARTIAL: 54 to 57 partners NOT_RUN",
+   "source": [
+    "see dispatch/returns/WO-X13 in JinnZ2"
+   ],
+   "read_depth": "CARRIED",
+   "found_by": [
+    "Indus",
+    "GPT"
+   ]
+  }
+ ],
+ "physical_series": [
+  {
+   "measure": "import container port dwell, median days",
+   "US": 5.1,
+   "China": 3.7,
+   "window": "May-Oct 2022",
+   "source": "World Bank LPI 2023, Table A2.4 (TradeLens; US n=350,868, China n=87,910)",
+   "found_by": "GPT"
+  },
+  {
+   "measure": "container import dwell, median days",
+   "US": 3.4,
+   "China": 4.0,
+   "window": "2024",
+   "source": "World Bank indicator CT_DT_M / LPI 2.0 (2025)",
+   "found_by": "Indus"
+  },
+  {
+   "measure": "customs clearance days without / with physical inspection (survey)",
+   "US": "2 / 3",
+   "China": "1 / 2",
+   "window": "LPI 2018",
+   "source": "World Bank LPI 2018, Appendix 4 Q29",
+   "found_by": "GPT"
+  }
+ ],
+ "physical_note": "the two dwell readings disagree in direction between windows (2022: US longer; 2024: China longer). Both kept; neither is a 2026 measure or proof of regulatory delay; dwell includes storage and logistics."
 }
