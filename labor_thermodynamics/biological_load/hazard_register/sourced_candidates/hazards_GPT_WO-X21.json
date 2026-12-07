@@ -1,0 +1,3103 @@
+{
+  "written_by": "GPT (GPT-6.2) · WO-X21 · 2026-12-07",
+  "rule": "owner, voice 2026-12-07 14:08: 'what is considered hazardous for any human being. That needs to be just a this is hazardous. So, exposure to temperatures beyond this range is considered hazardous.' A threshold here is set by the human body, not by the region, the job or how often it happens. The same list is asked of every workplace.",
+  "threshold_status": [
+    "SOURCED",
+    "NC_CLAUDE_RECALL",
+    "UNKNOWN"
+  ],
+  "exposure_values": [
+    "YES",
+    "NO",
+    "UNKNOWN"
+  ],
+  "hazards": [
+    {
+      "id": "H1",
+      "kind": "cold",
+      "quantity": "core body temperature",
+      "unit": "C",
+      "hazardous": "Core hypothermia below 35°C; mild 35–32, moderate 32–28, severe below 28; clinical signs overlap; cold strain occurs above 35.",
+      "source": "“mild at 35 to 32°C” — WMS 2019, Field Assessment, https://doi.org/10.1016/j.wem.2019.10.002",
+      "status": "SOURCED",
+      "class": "THERMAL",
+      "basis": "PHYSIOLOGY",
+      "original_threshold": {
+        "hazardous": "below 35 (hypothermia, clinical definition)",
+        "status": "NC_CLAUDE_RECALL",
+        "source": "UNKNOWN",
+        "class": "THERMAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "C"
+      },
+      "audit_threshold_kind": "clinical band",
+      "audit_related_evidence": "Core hypothermia below 35°C; mild 35–32, moderate 32–28, severe below 28; clinical signs overlap; cold strain occurs above 35.",
+      "proposed_class": "THERMAL",
+      "proposed_basis": "PHYSIOLOGY",
+      "read_depth": "PRIMARY_TEXT (issuer text/indexed passage)"
+    },
+    {
+      "id": "H2",
+      "kind": "cold",
+      "quantity": "skin exposure to wind-chilled air",
+      "unit": "minutes to frostbite",
+      "hazardous": "Three plotted frostbite-time bands for exposed skin, e.g. 0°F and 15 mph yields −19°F and 30 min. Other exposure not safe by implication; chart valid at ≤50°F and >3 mph; wetness/clothing matter.",
+      "source": "“30, 10 and 5 minutes” — NWS, Wind Chill Chart, https://www.weather.gov/fsd/winter_preparedness",
+      "status": "SOURCED",
+      "class": "THERMAL",
+      "basis": "PHYSIOLOGY",
+      "original_threshold": {
+        "hazardous": "frostbite in 30 min or less (NWS wind chill chart)",
+        "status": "NC_CLAUDE_RECALL",
+        "source": "UNKNOWN",
+        "class": "THERMAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "minutes to frostbite"
+      },
+      "audit_threshold_kind": "modeled time bands",
+      "audit_related_evidence": "Three plotted frostbite-time bands for exposed skin, e.g. 0°F and 15 mph yields −19°F and 30 min. Other exposure not safe by implication; chart valid at ≤50°F and >3 mph; wetness/clothing matter.",
+      "proposed_class": "THERMAL",
+      "proposed_basis": "MODELED_EXPOSURE",
+      "read_depth": "PRIMARY_TEXT (issuer text/indexed passage)"
+    },
+    {
+      "id": "H3",
+      "kind": "cold",
+      "quantity": "work and warm-up schedule by air temperature and wind",
+      "unit": "C, m/s",
+      "hazardous": "UNKNOWN",
+      "source": "“Work/Warm-up Schedule for a Four-Hour Shift” — FAA order VS 3900.82 Table C-1 https://www.faa.gov/documentLibrary/media/Order/VS_3900.82.pdf#page=21 ; EPA adapted ACGIH table https://www.epa.gov/system/files/documents/2023-04/Health%20%20Safety%20Plan%20EPTD%2020230330.pdf#page=196",
+      "status": "UNKNOWN",
+      "class": "THERMAL",
+      "basis": "PHYSIOLOGY",
+      "original_threshold": {
+        "hazardous": "ACGIH cold-stress TLV table",
+        "status": "NC_CLAUDE_RECALL",
+        "source": "UNKNOWN",
+        "class": "THERMAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "C, m/s"
+      },
+      "audit_threshold_kind": "work/warm-up administrative band",
+      "audit_related_evidence": "CARRIED: primary ACGIH TLV edition/table not obtained; publisher https://www.acgih.org/cold-stress/ requires member login or prior purchase. Four-hour schedules depend on temperature, wind and work intensity; do not use as universal body temperature threshold. FAA C-1 (2012 ACGIH adaptation, sunny, moderate-heavy work) bands °F: −15..−19, −20..−24, −25..−29, −30..−34, −35..−39, −40..−44, ≤−45. At zero wind, normal breaks, normal breaks, 75, 55, 40, 30 min, cease nonemergency work respectively; progressively shorter as wind rises (5/10/15/20 mph); 10 min warming in sheltered place. Not certified current ACGIH.",
+      "proposed_class": "THERMAL",
+      "proposed_basis": "OCCUPATIONAL_GUIDANCE",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H4",
+      "kind": "heat",
+      "quantity": "core body temperature",
+      "unit": "C",
+      "hazardous": "Heat strain guidance 38–38.5°C (higher only for selected acclimatized supervised workers); heat stroke clinical temperature around 40°C plus CNS dysfunction, can present below measured 40. Not wait-for-harm cutoffs.",
+      "source": "“diagnostic threshold of 40°C” — WMS heat illness 2024 Temperature Measurement https://journals.sagepub.com/doi/full/10.1177/10806032241227924 ; NIOSH 2016-106 PDF p133 https://www.cdc.gov/niosh/docs/2016-106/pdfs/2016-106.pdf#page=133",
+      "status": "SOURCED",
+      "class": "THERMAL",
+      "basis": "PHYSIOLOGY",
+      "original_threshold": {
+        "hazardous": "above 38 sustained (heat strain); 40 and above with symptoms (heat stroke)",
+        "status": "NC_CLAUDE_RECALL",
+        "source": "UNKNOWN",
+        "class": "THERMAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "C"
+      },
+      "audit_threshold_kind": "clinical / guidance band",
+      "audit_related_evidence": "Heat strain guidance 38–38.5°C (higher only for selected acclimatized supervised workers); heat stroke clinical temperature around 40°C plus CNS dysfunction, can present below measured 40. Not wait-for-harm cutoffs.",
+      "proposed_class": "THERMAL",
+      "proposed_basis": "PHYSIOLOGY",
+      "read_depth": "PRIMARY_TEXT (issuer text/indexed passage)"
+    },
+    {
+      "id": "H5",
+      "kind": "heat",
+      "quantity": "WBGT against workload",
+      "unit": "C",
+      "hazardous": "REL = 56.7 − 11.5 log10(M watts); RAL unacclimatized, REL acclimatized; WBGT effective, clothing and time-weighted work demand matter; e.g. M=250 W gives RAL 26.09 and REL 29.12°C [R]. Not ambient degrees.",
+      "source": "“RAL [°C-WBGT] = 59.9 − 14.1 log₁₀ M [W]” — NIOSH 2016-106 p93, PDF p125–126 https://www.cdc.gov/niosh/docs/2016-106/pdfs/2016-106.pdf#page=125",
+      "status": "SOURCED",
+      "class": "THERMAL",
+      "basis": "PHYSIOLOGY",
+      "original_threshold": {
+        "hazardous": "above NIOSH REL / RAL for the work rate",
+        "status": "NC_CLAUDE_RECALL",
+        "source": "UNKNOWN",
+        "class": "THERMAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "C"
+      },
+      "audit_threshold_kind": "occupational action/limit band",
+      "audit_related_evidence": "REL = 56.7 − 11.5 log10(M watts); RAL unacclimatized, REL acclimatized; WBGT effective, clothing and time-weighted work demand matter; e.g. M=250 W gives RAL 26.09 and REL 29.12°C [R]. Not ambient degrees.",
+      "proposed_class": "THERMAL",
+      "proposed_basis": "OCCUPATIONAL_GUIDANCE",
+      "read_depth": "PRIMARY_TEXT (issuer text/indexed passage)"
+    },
+    {
+      "id": "H6",
+      "kind": "water",
+      "quantity": "body mass lost as water",
+      "unit": "% body mass",
+      "hazardous": "Heat tolerance degrades around 1.5–2% dehydration; not a universal binary threshold, not target.",
+      "source": "“1.5% to 2% of body weight” — NIOSH 2016-106 ch9 PDF p150 https://www.cdc.gov/niosh/docs/2016-106/pdfs/2016-106.pdf#page=150",
+      "status": "SOURCED",
+      "class": "SUPPLY",
+      "basis": "PHYSIOLOGY",
+      "original_threshold": {
+        "hazardous": "2% and more (performance and thermoregulation fall)",
+        "status": "NC_CLAUDE_RECALL",
+        "source": "UNKNOWN",
+        "class": "SUPPLY",
+        "basis": "PHYSIOLOGY",
+        "unit": "% body mass"
+      },
+      "audit_threshold_kind": "physiological strain band",
+      "audit_related_evidence": "Heat tolerance degrades around 1.5–2% dehydration; not a universal binary threshold, not target.",
+      "proposed_class": "SUPPLY",
+      "proposed_basis": "PHYSIOLOGY",
+      "read_depth": "PRIMARY_TEXT (issuer text/indexed passage)"
+    },
+    {
+      "id": "H7",
+      "kind": "food",
+      "quantity": "energy intake against expenditure over days",
+      "unit": "kcal/day",
+      "hazardous": "UNKNOWN",
+      "source": "“range: 539–948 kJ” — Human cold exposure with shivering, https://doi.org/10.1152/japplphysiol.00642.2020 Results",
+      "status": "UNKNOWN",
+      "class": "SUPPLY",
+      "basis": "PHYSIOLOGY",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold; a sustained deficit in cold raises hypothermia risk",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "SUPPLY",
+        "basis": "PHYSIOLOGY",
+        "unit": "kcal/day"
+      },
+      "audit_threshold_kind": "energy balance",
+      "audit_related_evidence": "Cold exposure expenditure varies; no sustained energy-deficit injury cutoff in cited study. Energy intake vs expenditure measured over time, not a universal number.",
+      "proposed_class": "SUPPLY",
+      "proposed_basis": "PHYSIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H8",
+      "kind": "chemical",
+      "quantity": "road salt brine (NaCl, CaCl2, MgCl2) on skin and eyes",
+      "unit": "contact",
+      "hazardous": "UNKNOWN",
+      "source": "“Eye Irritation Category 2A” — ES Deicing brine SDS §2 https://www.esdeicing.com/wp-content/uploads/2022/01/Salt-Brine-SDS.pdf ; Northern Salt liquid SDS §2 https://northernsalt.com/wp-content/uploads/2021/01/Ignite-SDS-Liquid.pdf",
+      "status": "UNKNOWN",
+      "class": "CHEMICAL_BIOLOGICAL",
+      "basis": "PHYSIOLOGY",
+      "original_threshold": {
+        "hazardous": "irritant; per the product SDS",
+        "status": "NC_CLAUDE_RECALL",
+        "source": "UNKNOWN",
+        "class": "CHEMICAL_BIOLOGICAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "contact"
+      },
+      "audit_threshold_kind": "product-specific hazard classification",
+      "audit_related_evidence": "Representative NaCl and CaCl2 solutions: eye irritancy. Actual brine composition/concentration and MgCl2 SDS not obtained; no body contact threshold.",
+      "proposed_class": "CHEMICAL_BIOLOGICAL",
+      "proposed_basis": "PHYSIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H9",
+      "kind": "chemical",
+      "quantity": "diesel engine exhaust",
+      "unit": "contact / inhalation",
+      "hazardous": "Diesel exhaust Group 1 lung cancer evidence; no implied quantitative safe/no-effect threshold, inhalation.",
+      "source": "“carcinogenic to humans (Group 1)” — IARC decision 12 June 2012 https://www.iarc.who.int/media-centre-iarc-news-58/",
+      "status": "SOURCED",
+      "class": "CHEMICAL_BIOLOGICAL",
+      "basis": "PHYSIOLOGY",
+      "original_threshold": {
+        "hazardous": "IARC Group 1 (carcinogenic to humans), 2012",
+        "status": "NC_CLAUDE_RECALL",
+        "source": "UNKNOWN",
+        "class": "CHEMICAL_BIOLOGICAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "contact / inhalation"
+      },
+      "audit_threshold_kind": "carcinogen classification",
+      "audit_related_evidence": "Diesel exhaust Group 1 lung cancer evidence; no implied quantitative safe/no-effect threshold, inhalation.",
+      "proposed_class": "CHEMICAL_BIOLOGICAL",
+      "proposed_basis": "CARCINOGEN_CLASSIFICATION",
+      "read_depth": "PRIMARY_TEXT (issuer text/indexed passage)"
+    },
+    {
+      "id": "H10",
+      "kind": "chemical",
+      "quantity": "used engine oil, lubricants, greases on skin",
+      "unit": "contact",
+      "hazardous": "UNKNOWN",
+      "source": "“Mineral oils, untreated and mildly treated” — IARC working group list https://publications.iarc.fr/_publications/media/download/6357/d2f48b2706910a463799dc821a0044b15f20aa60.pdf#page=66",
+      "status": "UNKNOWN",
+      "class": "CHEMICAL_BIOLOGICAL",
+      "basis": "PHYSIOLOGY",
+      "original_threshold": {
+        "hazardous": "untreated or mildly treated mineral oils IARC Group 1; per SDS",
+        "status": "NC_CLAUDE_RECALL",
+        "source": "UNKNOWN",
+        "class": "CHEMICAL_BIOLOGICAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "contact"
+      },
+      "audit_threshold_kind": "carcinogen classification partial",
+      "audit_related_evidence": "Group 1 applies to listed mineral oils, not all processed/used oils, greases or lubricants. Actual SDS, composition and contact dose unknown.",
+      "proposed_class": "CHEMICAL_BIOLOGICAL",
+      "proposed_basis": "CARCINOGEN_CLASSIFICATION",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H11",
+      "kind": "chemical",
+      "quantity": "coolant (ethylene glycol), battery acid, brake dust, DEF",
+      "unit": "contact / inhalation",
+      "hazardous": "UNKNOWN",
+      "source": "“Ethylene Glycol 50-50” — Graco SDS MSD130 §1 https://www.graco.com/content/dam/graco/tech_documents/msds/MSD130/MSD130EN-D.pdf ; Dyno Nobel Urea Solution SDS §2 https://www.dynonobel.com/siteassets/product-hub/safety-data-sheets/1135_urea_solution.pdf ; EnerSys battery SDS p4 https://www.enersys.com/48e5c2/globalassets/documents/corporate/sds-or-msds/amer/english/sds-853027.pdf",
+      "status": "UNKNOWN",
+      "class": "CHEMICAL_BIOLOGICAL",
+      "basis": "PHYSIOLOGY",
+      "original_threshold": {
+        "hazardous": "per SDS of each",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "CHEMICAL_BIOLOGICAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "contact / inhalation"
+      },
+      "audit_threshold_kind": "mixed product hazards",
+      "audit_related_evidence": "Example DEF not GHS classified; battery electrolyte corrosive; brake dust composition unknown; split by chemical and route. Actual products and SDS unknown.",
+      "proposed_class": "CHEMICAL_BIOLOGICAL",
+      "proposed_basis": "PHYSIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H12",
+      "kind": "chemical",
+      "quantity": "carbon monoxide (sleeper cab, idling, heater fault)",
+      "unit": "ppm",
+      "hazardous": "NIOSH REL 35 ppm TWA, ceiling 200 ppm; OSHA PEL 50 ppm TWA. Separate averaging windows; no permission to exceed at other times.",
+      "source": "“TWA 35 ppm ... C 200 ppm” — NIOSH NPG carbon monoxide Exposure Limits https://www.cdc.gov/niosh/npg/npgd0105.html",
+      "status": "SOURCED",
+      "class": "CHEMICAL_BIOLOGICAL",
+      "basis": "PHYSIOLOGY",
+      "original_threshold": {
+        "hazardous": "NIOSH REL 35 ppm TWA, ceiling 200 ppm",
+        "status": "NC_CLAUDE_RECALL",
+        "source": "UNKNOWN",
+        "class": "CHEMICAL_BIOLOGICAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "ppm"
+      },
+      "audit_threshold_kind": "occupational concentration/time limits",
+      "audit_related_evidence": "NIOSH REL 35 ppm TWA, ceiling 200 ppm; OSHA PEL 50 ppm TWA. Separate averaging windows; no permission to exceed at other times.",
+      "proposed_class": "CHEMICAL_BIOLOGICAL",
+      "proposed_basis": "OCCUPATIONAL_GUIDANCE + LEGAL",
+      "read_depth": "PRIMARY_TEXT (issuer text/indexed passage)"
+    },
+    {
+      "id": "H13",
+      "kind": "physical",
+      "quantity": "noise",
+      "unit": "dBA, 8-h TWA",
+      "hazardous": "85 dBA 8h; T minutes=480/2^((L−85)/3); OSHA PEL separately 90 dBA/8h 5dB exchange; hearing conservation action at 85 dBA/8h (29 CFR 1910.95 Table G-16 and (c), https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.95).",
+      "source": "“85 dBA using a 3-decibel (dB) exchange rate” — NIOSH 98-126 §1.1.1–1.1.2 https://www.cdc.gov/niosh/docs/98-126/pdfs/CriteriaDoc_98-126.pdf#page=19",
+      "status": "SOURCED",
+      "class": "MECHANICAL",
+      "basis": "PHYSIOLOGY",
+      "original_threshold": {
+        "hazardous": "NIOSH REL 85 dBA",
+        "status": "NC_CLAUDE_RECALL",
+        "source": "UNKNOWN",
+        "class": "MECHANICAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "dBA, 8-h TWA"
+      },
+      "audit_threshold_kind": "noise dose schedule",
+      "audit_related_evidence": "85 dBA 8h; T minutes=480/2^((L−85)/3); OSHA PEL separately 90 dBA/8h 5dB exchange; hearing conservation action at 85 dBA/8h (29 CFR 1910.95 Table G-16 and (c), https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.95).",
+      "proposed_class": "MECHANICAL",
+      "proposed_basis": "OCCUPATIONAL_GUIDANCE",
+      "read_depth": "PRIMARY_TEXT (issuer text/indexed passage)"
+    },
+    {
+      "id": "H14",
+      "kind": "physical",
+      "quantity": "whole-body vibration",
+      "unit": "m/s2 A(8)",
+      "hazardous": "ISO primary annex is informative, compares frequency-weighted rms acceleration and duration via B.1/B.2, coincident bands over 4–8h. Numerical 8h bounds 0.45–0.85 m/s² CARRIED from NASA slide (not direct chart reading); ISO notes insufficient risk probability data and seated z-axis evidence dominates. EU action 0.5, limit 1.15 m/s² A(8), alternative VDV 9.1 and 21 m/s^1.75. Distinct criteria; 2010 amendment not acquired.",
+      "source": "“health guidance caution zone” — ISO 2631-1:1997 Annex B §§B.1–B.3, Fig B.1 pp21–22 (indexed text of 1997 edition, https://media.springernature.com/original/springer-static/esm/art%3A10.1007%2Fs40996-024-01448-z/MediaObjects/40996_2024_1448_MOESM8_ESM.pdf ); NASA Stanch slide 17 https://ntrs.nasa.gov/api/citations/20140003886/downloads/20140003886.pdf#page=17 ; EU Directive 2002/44/EC Art3(2) https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32002L0044",
+      "status": "SOURCED",
+      "class": "MECHANICAL",
+      "basis": "PHYSIOLOGY",
+      "original_threshold": {
+        "hazardous": "ISO 2631 health guidance zone",
+        "status": "NC_CLAUDE_RECALL",
+        "source": "UNKNOWN",
+        "class": "MECHANICAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "m/s2 A(8)"
+      },
+      "audit_threshold_kind": "vibration guidance band",
+      "audit_related_evidence": "ISO primary annex is informative, compares frequency-weighted rms acceleration and duration via B.1/B.2, coincident bands over 4–8h. Numerical 8h bounds 0.45–0.85 m/s² CARRIED from NASA slide (not direct chart reading); ISO notes insufficient risk probability data and seated z-axis evidence dominates. EU action 0.5, limit 1.15 m/s² A(8), alternative VDV 9.1 and 21 m/s^1.75. Distinct criteria; 2010 amendment not acquired.",
+      "proposed_class": "MECHANICAL",
+      "proposed_basis": "OCCUPATIONAL_GUIDANCE + LEGAL",
+      "read_depth": "PRIMARY_TEXT (issuer text/indexed passage)"
+    },
+    {
+      "id": "H15",
+      "kind": "physical",
+      "quantity": "manual lifting",
+      "unit": "kg",
+      "hazardous": "RWL=23 kg × HM×VM×DM×AM×FM×CM; lifting index actual load/RWL; task-specific, not universal individual safe load. Does not cover all carry/push/pull/lift tasks.",
+      "source": "“23kg” — NIOSH Applications Manual revised lifting equation §1.3 p7 https://www.cdc.gov/niosh/media/pdfs/2026/06/94-110_2021-revision.pdf#page=23",
+      "status": "SOURCED",
+      "class": "MECHANICAL",
+      "basis": "PHYSIOLOGY",
+      "original_threshold": {
+        "hazardous": "above the revised NIOSH lifting equation's limit for the task (load constant 23 kg, ideal conditions)",
+        "status": "NC_CLAUDE_RECALL",
+        "source": "UNKNOWN",
+        "class": "MECHANICAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "kg"
+      },
+      "audit_threshold_kind": "task-specific ergonomic model",
+      "audit_related_evidence": "RWL=23 kg × HM×VM×DM×AM×FM×CM; lifting index actual load/RWL; task-specific, not universal individual safe load. Does not cover all carry/push/pull/lift tasks.",
+      "proposed_class": "MECHANICAL",
+      "proposed_basis": "ERGONOMIC_MODEL",
+      "read_depth": "PRIMARY_TEXT (issuer text/indexed passage)"
+    },
+    {
+      "id": "H16",
+      "kind": "physical",
+      "quantity": "slips and falls on ice: climbing in and out of the cab, trailer, dock",
+      "unit": "events",
+      "hazardous": "UNKNOWN",
+      "source": "“snow, and ice” — OSHA 1910.22(a)(3) https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.22/",
+      "status": "UNKNOWN",
+      "class": "MECHANICAL",
+      "basis": "PHYSIOLOGY",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "MECHANICAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "events"
+      },
+      "audit_threshold_kind": "hazard condition",
+      "audit_related_evidence": "Surface controls; no bodily fall threshold. Log slips, exposure to ice separately from falls/injury.",
+      "proposed_class": "MECHANICAL",
+      "proposed_basis": "PHYSIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H17",
+      "kind": "sleep",
+      "quantity": "sleep in 24 h; hours awake",
+      "unit": "h",
+      "hazardous": "Adults regular sleep ≥7h; not acute fatigue or hours-awake threshold, which remains UNKNOWN. Sleep quality/timing and individual needs matter.",
+      "source": "“7 hours” — AASM/SRS 2015 consensus https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/ ",
+      "status": "SOURCED",
+      "class": "TIME_RHYTHM",
+      "basis": "PHYSIOLOGY",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold to source (hours of service are a rule, not a body threshold)",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "TIME_RHYTHM",
+        "basis": "PHYSIOLOGY",
+        "unit": "h"
+      },
+      "audit_threshold_kind": "consensus sleep duration",
+      "audit_related_evidence": "Adults regular sleep ≥7h; not acute fatigue or hours-awake threshold, which remains UNKNOWN. Sleep quality/timing and individual needs matter.",
+      "proposed_class": "TIME_RHYTHM",
+      "proposed_basis": "CLINICAL_CONSENSUS / EPIDEMIOLOGY",
+      "read_depth": "PRIMARY_TEXT (issuer text/indexed passage)"
+    },
+    {
+      "id": "H18",
+      "kind": "sedentary",
+      "quantity": "continuous sitting",
+      "unit": "h/day",
+      "hazardous": "UNKNOWN",
+      "source": "“limit the amount of time spent being sedentary” — WHO guideline 2020 p48 PDF https://iris.who.int/bitstream/handle/10665/336656/9789240015128-eng.pdf?sequence1=#page=48",
+      "status": "UNKNOWN",
+      "class": "TIME_RHYTHM",
+      "basis": "EPIDEMIOLOGY",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold to source",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "TIME_RHYTHM",
+        "basis": "EPIDEMIOLOGY",
+        "unit": "h/day"
+      },
+      "audit_threshold_kind": "epidemiology",
+      "audit_related_evidence": "No universal sitting duration cutoff acquired. Total sitting vs uninterrupted bouts separate; time use record.",
+      "proposed_class": "TIME_RHYTHM",
+      "proposed_basis": "EPIDEMIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H19",
+      "kind": "access",
+      "quantity": "time to medical help",
+      "unit": "h",
+      "hazardous": "UNKNOWN",
+      "source": "“near proximity” — OSHA 1910.151(b) https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.151",
+      "status": "UNKNOWN",
+      "class": "ACCESS_RECOVERY",
+      "basis": "PHYSIOLOGY",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold; depends on the injury",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "ACCESS_RECOVERY",
+        "basis": "PHYSIOLOGY",
+        "unit": "h"
+      },
+      "audit_threshold_kind": "access / response clock",
+      "audit_related_evidence": "First-aid availability requirement; time to help depends on injury and response type, no universal time limit.",
+      "proposed_class": "ACCESS_RECOVERY",
+      "proposed_basis": "PHYSIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H20",
+      "kind": "access",
+      "quantity": "toilet access",
+      "unit": "h between",
+      "hazardous": "UNKNOWN",
+      "source": "“toilet facilities” — OSHA 1910.141(c) https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.141 ; OSHA sanitation guidance https://www.osha.gov/restrooms-sanitation",
+      "status": "UNKNOWN",
+      "class": "ACCESS_RECOVERY",
+      "basis": "PHYSIOLOGY",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold to source",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "ACCESS_RECOVERY",
+        "basis": "PHYSIOLOGY",
+        "unit": "h between"
+      },
+      "audit_threshold_kind": "access requirement",
+      "audit_related_evidence": "Access when needed, no biological fixed hourly interval established. Mobile crew provisions need separate applicability.",
+      "proposed_class": "ACCESS_RECOVERY",
+      "proposed_basis": "PHYSIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H21",
+      "kind": "air",
+      "quantity": "indoor CO2 (a ventilation marker, not itself the hazard at office levels)",
+      "unit": "ppm",
+      "hazardous": "NIOSH 5000 ppm TWA and 30000 ppm short term; OSHA 5000 ppm 8h TWA. Ventilation marker not interchangeable with toxicity; CO2 exposure occurs in both workplaces.",
+      "source": "“TWA 5000 ppm ... ST 30,000 ppm” — NIOSH NPG CO2 https://www.cdc.gov/niosh/npg/npgd0103.html ; OSHA Table Z-1 https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1000tablez1",
+      "status": "SOURCED",
+      "class": "SUPPLY",
+      "basis": "LEGAL",
+      "original_threshold": {
+        "hazardous": "OSHA PEL 5,000 ppm TWA",
+        "status": "NC_CLAUDE_RECALL",
+        "source": "UNKNOWN",
+        "class": "SUPPLY",
+        "basis": "LEGAL",
+        "unit": "ppm"
+      },
+      "audit_threshold_kind": "concentration/time limits",
+      "audit_related_evidence": "NIOSH 5000 ppm TWA and 30000 ppm short term; OSHA 5000 ppm 8h TWA. Ventilation marker not interchangeable with toxicity; CO2 exposure occurs in both workplaces.",
+      "proposed_class": "CHEMICAL_BIOLOGICAL",
+      "proposed_basis": "OCCUPATIONAL_GUIDANCE + LEGAL",
+      "read_depth": "PRIMARY_TEXT (issuer text/indexed passage)"
+    },
+    {
+      "id": "H22",
+      "kind": "physical",
+      "quantity": "repetitive hand and wrist motion (keyboard, steering wheel, tablet)",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“highly repetitive work and CTS” — NIOSH 97-141 https://stacks.cdc.gov/view/cdc/21745/cdc_21745_DS1.pdf#page=271",
+      "status": "UNKNOWN",
+      "class": "MECHANICAL",
+      "basis": "EPIDEMIOLOGY",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold (no OSHA standard since 2001)",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "MECHANICAL",
+        "basis": "EPIDEMIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "ergonomic epidemiology",
+      "audit_related_evidence": "Risk depends on repetitiveness, force, posture, recovery; no universal repetition threshold.",
+      "proposed_class": "MECHANICAL",
+      "proposed_basis": "EPIDEMIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H23",
+      "kind": "biological",
+      "class": "CHEMICAL_BIOLOGICAL",
+      "quantity": "infectious exposure (patients, children, sick coworkers, bodily fluids)",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“other potentially infectious materials” — OSHA 1910.1030(d)(2) https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030",
+      "status": "UNKNOWN",
+      "basis": "EPIDEMIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "CHEMICAL_BIOLOGICAL",
+        "basis": "EPIDEMIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "pathogen-specific hazard",
+      "audit_related_evidence": "Bloodborne exposure control; respiratory/other pathogens need separate infectious route/dose. No universal infectious dose.",
+      "proposed_class": "CHEMICAL_BIOLOGICAL",
+      "proposed_basis": "EPIDEMIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H24",
+      "kind": "biological",
+      "class": "CHEMICAL_BIOLOGICAL",
+      "quantity": "mold and damp",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“no quantitative, health-based guideline values” — WHO Dampness and Mould p112 PDF https://iris.who.int/bitstream/handle/10665/164348/9789289041683-eng.pdf?sequence=1#page=112",
+      "status": "UNKNOWN",
+      "basis": "EPIDEMIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "CHEMICAL_BIOLOGICAL",
+        "basis": "EPIDEMIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "qualitative exposure",
+      "audit_related_evidence": "No acceptable microorganism concentration derivable; dampness/visible mold indicators; documented absence of quantitative criterion, not zero risk.",
+      "proposed_class": "CHEMICAL_BIOLOGICAL",
+      "proposed_basis": "EPIDEMIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H25",
+      "kind": "chemical",
+      "class": "CHEMICAL_BIOLOGICAL",
+      "quantity": "cleaning and disinfecting agents (bleach, ammonia blends)",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“Chlorine” — OSHA Table Z-1 https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1000tablez1",
+      "status": "UNKNOWN",
+      "basis": "PHYSIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "CHEMICAL_BIOLOGICAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "agent-specific limits",
+      "audit_related_evidence": "Chlorine ceiling 1 ppm. Not bleach mixture or ammonia universal threshold; task, chemical and route missing.",
+      "proposed_class": "CHEMICAL_BIOLOGICAL",
+      "proposed_basis": "PHYSIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H26",
+      "kind": "chemical",
+      "class": "CHEMICAL_BIOLOGICAL",
+      "quantity": "pesticides and fertilizers",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“restricted-entry interval” — EPA WPS guidance https://www.epa.gov/pesticide-worker-safety/restrictions-protect-workers-after-pesticide-applications",
+      "status": "UNKNOWN",
+      "basis": "PHYSIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "CHEMICAL_BIOLOGICAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "agent-specific legal restriction",
+      "audit_related_evidence": "CARRIED; product label, REI, fertilizer composition and SDS unknown; no shared dose cutoff.",
+      "proposed_class": "CHEMICAL_BIOLOGICAL",
+      "proposed_basis": "PHYSIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H27",
+      "kind": "chemical",
+      "class": "CHEMICAL_BIOLOGICAL",
+      "quantity": "silica, wood and grain dust",
+      "unit": "UNKNOWN",
+      "hazardous": "Respirable crystalline silica action 25, PEL 50 µg/m³ 8h; NIOSH wood dust REL 1 mg/m³ TWA, grain (oat,wheat,barley) 4 mg/m³ TWA. Do not pool masses or generalize to all dust.",
+      "source": "“25 μg/m³” — OSHA 1910.1053(b),(c) https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1053 ; NIOSH NPG Wood dust https://www.cdc.gov/Niosh/npg/npgd0667.html ; Grain dust https://www.cdc.gov/niosh/npg/npgd0305.html",
+      "status": "SOURCED",
+      "basis": "PHYSIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "CHEMICAL_BIOLOGICAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "distinct agent limits",
+      "audit_related_evidence": "Respirable crystalline silica action 25, PEL 50 µg/m³ 8h; NIOSH wood dust REL 1 mg/m³ TWA, grain (oat,wheat,barley) 4 mg/m³ TWA. Do not pool masses or generalize to all dust.",
+      "proposed_class": "CHEMICAL_BIOLOGICAL",
+      "proposed_basis": "OCCUPATIONAL_GUIDANCE + LEGAL",
+      "read_depth": "PRIMARY_TEXT (issuer text/indexed passage)"
+    },
+    {
+      "id": "H28",
+      "kind": "chemical",
+      "class": "CHEMICAL_BIOLOGICAL",
+      "quantity": "smoke, including wildfire smoke",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“35.5 µg/m³” — Washington WAC 296-820 wildfire rule https://pwia.websupport.lni.wa.gov/safety-health/safety-rules/rules-by-chapter/WAC296-820.pdf#page=5",
+      "status": "UNKNOWN",
+      "basis": "PHYSIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "CHEMICAL_BIOLOGICAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "smoke mixture/action levels",
+      "audit_related_evidence": "Primary WAC 296-820-820(a), https://app.leg.wa.gov/WAC/default.aspx?cite=296-820-820 : communication bands 20.5 (two consecutive readings), 35.5, 250.5, 500.4, 555 µg/m³ PM2.5. Smoke mixtures/CO differ; no general body threshold; not a regional duty claim for the route.",
+      "proposed_class": "CHEMICAL_BIOLOGICAL",
+      "proposed_basis": "PHYSIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H29",
+      "kind": "physical",
+      "class": "THERMAL",
+      "quantity": "radiation: sun (UV) and medical",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“30 J m⁻²” — ICNIRP UV guidelines 2004 p174 https://www.icnirp.org/cms/upload/publications/ICNIRPUV2004.pdf#page=5",
+      "status": "UNKNOWN",
+      "basis": "PHYSIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "THERMAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "radiation-specific partial",
+      "audit_related_evidence": "UV 180–400 nm effective weighted exposure limit 30 J/m² eye and sensitive nonpathologic skin; UVA ocular unweighted 10⁴ J/m²; medical ionizing radiation distinct, not sourced. UV photochemistry not thermal.",
+      "proposed_class": "RADIATION (new class; split medical ionizing and UV)",
+      "proposed_basis": "PHYSIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H30",
+      "kind": "physical",
+      "class": "MECHANICAL",
+      "quantity": "sharps and needlesticks",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“contaminated needles” — OSHA 1910.1030(d)(2) https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030",
+      "status": "UNKNOWN",
+      "basis": "PHYSIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "MECHANICAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "puncture event",
+      "audit_related_evidence": "Prevent sharps injuries; no acceptable puncture count; infected sharp also H23 exposure, link event.",
+      "proposed_class": "MECHANICAL",
+      "proposed_basis": "PHYSIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H31",
+      "kind": "physical",
+      "class": "MECHANICAL",
+      "quantity": "working at height",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“4 feet (1.2 m)” — OSHA 1910.28(b) https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.28",
+      "status": "UNKNOWN",
+      "basis": "PHYSIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "MECHANICAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "fall protection legal trigger",
+      "audit_related_evidence": "General industry fall protection typically ≥4 ft; holes and dangerous equipment shorter; not injury threshold, industry exceptions.",
+      "proposed_class": "MECHANICAL",
+      "proposed_basis": "LEGAL",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H32",
+      "kind": "physical",
+      "class": "MECHANICAL",
+      "quantity": "confined spaces",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“10 percent of its lower flammable limit” — OSHA 1910.146(b) https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.146",
+      "status": "UNKNOWN",
+      "basis": "PHYSIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "MECHANICAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "multiple exposure conditions",
+      "audit_related_evidence": "Hazardous atmosphere includes oxygen <19.5% or >23.5%, flammable >10% LFL, contaminants; no single confined-space body threshold, cab not automatically permit space.",
+      "proposed_class": "CONTEXT (not direct mechanism)",
+      "proposed_basis": "LEGAL",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H33",
+      "kind": "physical",
+      "class": "MECHANICAL",
+      "quantity": "poor lighting and glare, screen strain",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“eyestrain or headaches” — OSHA eTool Workstation Environment https://www.osha.gov/etools/computer-workstations/workstation-environment",
+      "status": "UNKNOWN",
+      "basis": "PHYSIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "MECHANICAL",
+        "basis": "PHYSIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "visual ergonomic exposure",
+      "audit_related_evidence": "CARRIED guidance; lighting, glare and screen duration differ; no universal illuminance/body cutoff acquired.",
+      "proposed_class": "VISUAL_OPTICAL (new class)",
+      "proposed_basis": "PHYSIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H34",
+      "kind": "physical",
+      "class": "MECHANICAL",
+      "quantity": "awkward posture and kneeling",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“Awkward posture” — NIOSH 97-141 evidence table PDF p13 https://stacks.cdc.gov/view/cdc/21745/cdc_21745_DS1.pdf#page=13",
+      "status": "UNKNOWN",
+      "basis": "EPIDEMIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "MECHANICAL",
+        "basis": "EPIDEMIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "ergonomic exposure",
+      "audit_related_evidence": "Joint angle, force, time, recovery; no universal posture threshold.",
+      "proposed_class": "MECHANICAL",
+      "proposed_basis": "EPIDEMIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H35",
+      "kind": "social",
+      "class": "SOCIAL_PSYCHOLOGICAL",
+      "quantity": "violence or threat from the public, patients or customers",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“Threat” — OSHA internal SHMS ch10 https://www.osha.gov/shms/chapter-10 ; public guidance https://www.osha.gov/workplace-violence/",
+      "status": "UNKNOWN",
+      "basis": "EPIDEMIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "SOCIAL_PSYCHOLOGICAL",
+        "basis": "EPIDEMIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "event/threat",
+      "audit_related_evidence": "Threats and violence hazard even without injury; no body threshold, scope not a generally binding numeric standard.",
+      "proposed_class": "SOCIAL_PSYCHOLOGICAL",
+      "proposed_basis": "EPIDEMIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H36",
+      "kind": "social",
+      "class": "SOCIAL_PSYCHOLOGICAL",
+      "quantity": "harassment and discrimination",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“severe or pervasive” — EEOC enforcement guidance summary https://www.eeoc.gov/harassment",
+      "status": "UNKNOWN",
+      "basis": "LEGAL",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "SOCIAL_PSYCHOLOGICAL",
+        "basis": "LEGAL",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "legal test distinct from health",
+      "audit_related_evidence": "CARRIED: legal threshold for unlawful harassment not threshold for harm; separate laws and exposure evidence. Not every harassment event meets legal test.",
+      "proposed_class": "SOCIAL_PSYCHOLOGICAL",
+      "proposed_basis": "LEGAL",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H37",
+      "kind": "social",
+      "class": "SOCIAL_PSYCHOLOGICAL",
+      "quantity": "isolation and lone working",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“harder for lone workers to get help” — UK HSE guidance https://www.hse.gov.uk/lone-working/employer/training-supervision-monitoring.htm",
+      "status": "UNKNOWN",
+      "basis": "EPIDEMIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "SOCIAL_PSYCHOLOGICAL",
+        "basis": "EPIDEMIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "work organization / access",
+      "audit_related_evidence": "CARRIED; lone work versus psychosocial isolation and rescue contingency distinct; no universal solitary-hours cutoff.",
+      "proposed_class": "split SOCIAL_PSYCHOLOGICAL / ACCESS_RECOVERY",
+      "proposed_basis": "EPIDEMIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H38",
+      "kind": "time",
+      "class": "TIME_RHYTHM",
+      "quantity": "night and rotating shifts",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“disturbing sleep and circadian rhythms” — NIOSH training module 2 https://www.cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod2/01.html",
+      "status": "UNKNOWN",
+      "basis": "EPIDEMIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "TIME_RHYTHM",
+        "basis": "EPIDEMIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "circadian epidemiology",
+      "audit_related_evidence": "CARRIED review; night shift frequency, rotation direction, time zone, rest and cumulative years needed; no universal threshold.",
+      "proposed_class": "TIME_RHYTHM",
+      "proposed_basis": "EPIDEMIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H39",
+      "kind": "time",
+      "class": "TIME_RHYTHM",
+      "quantity": "lack of scheduled rest breaks",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“30-minute break” — FMCSA guidance https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations",
+      "status": "UNKNOWN",
+      "basis": "EPIDEMIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "TIME_RHYTHM",
+        "basis": "EPIDEMIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "legal scheduling trigger",
+      "audit_related_evidence": "CARRIED: property-carrier driving interruption after 8 cumulative hours, any non-driving 30 minutes qualifies subject to exceptions; not physiological rest threshold, not same as desk rest.",
+      "proposed_class": "TIME_RHYTHM",
+      "proposed_basis": "LEGAL + EPIDEMIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H40",
+      "kind": "control",
+      "class": "SOCIAL_PSYCHOLOGICAL",
+      "quantity": "inability to leave the job (debt, visa, housing tied to employer, a vehicle in transit)",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“under the threat of a penalty” — ILO Convention 29 definition reproduced at https://www.ilo.org/topics/forced-labour-modern-slavery-and-trafficking-persons/what-forced-labour",
+      "status": "UNKNOWN",
+      "basis": "LEGAL",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "SOCIAL_PSYCHOLOGICAL",
+        "basis": "LEGAL",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "legal vs physical constraints",
+      "audit_related_evidence": "CARRIED legal test: involuntariness and menace of penalty; inability to exit vehicle in transit not proof of forced labour. Distinguish immediate egress, coercion, mobility.",
+      "proposed_class": "SOCIAL_PSYCHOLOGICAL",
+      "proposed_basis": "separate LEGAL and operational constraint",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H41",
+      "kind": "control",
+      "class": "SOCIAL_PSYCHOLOGICAL",
+      "quantity": "monitoring stress (quotas, cameras, scoring software)",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“increased worker stress” — Electronic performance monitoring meta-analysis https://doi.org/10.1111/peps.12514 abstract",
+      "status": "UNKNOWN",
+      "basis": "EPIDEMIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "SOCIAL_PSYCHOLOGICAL",
+        "basis": "EPIDEMIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "occupational stress evidence",
+      "audit_related_evidence": "CARRIED research synthesis: monitoring association; no causal universal dose cutoff or evidence of stress in either case.",
+      "proposed_class": "SOCIAL_PSYCHOLOGICAL",
+      "proposed_basis": "EPIDEMIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H42",
+      "kind": "time",
+      "class": "TIME_RHYTHM",
+      "quantity": "schedule unpredictability",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“Routine Work-Schedule Instability” — Schneider & Harknett 2019 https://doi.org/10.1177/0003122418823184 ; indexed abstract https://pubmed.ncbi.nlm.nih.gov/33311716/",
+      "status": "UNKNOWN",
+      "basis": "EPIDEMIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "TIME_RHYTHM",
+        "basis": "EPIDEMIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "work scheduling exposure",
+      "audit_related_evidence": "Primary observational study, schedule instability associations; no threshold, no inference for specific float job. Record notice time, changes, cancellations.",
+      "proposed_class": "TIME_RHYTHM",
+      "proposed_basis": "EPIDEMIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H43",
+      "kind": "access",
+      "class": "SUPPLY",
+      "quantity": "drinking water supplied at the workplace (H6 is the body's loss)",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“Potable water” — OSHA 1910.141(b)(1) https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.141",
+      "status": "UNKNOWN",
+      "basis": "PHYSIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "SUPPLY",
+        "basis": "PHYSIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "control availability",
+      "audit_related_evidence": "Provision requirement, not bodily dehydration dose. Record volume/source/distance/availability; link H6.",
+      "proposed_class": "CONTROL_AVAILABILITY (not hazard count)",
+      "proposed_basis": "CONTROL / LEGAL",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H44",
+      "kind": "access",
+      "class": "SUPPLY",
+      "quantity": "food access during the shift",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“range: 539–948 kJ” — Cold expenditure study https://doi.org/10.1152/japplphysiol.00642.2020 ",
+      "status": "UNKNOWN",
+      "basis": "PHYSIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "SUPPLY",
+        "basis": "PHYSIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "control availability",
+      "audit_related_evidence": "No primary food access threshold acquired; related energy demand not measure of availability; link H7.",
+      "proposed_class": "CONTROL_AVAILABILITY (not hazard count)",
+      "proposed_basis": "CONTROL",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H45",
+      "kind": "access",
+      "class": "SUPPLY",
+      "quantity": "shelter from weather during breaks",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“warm areas” — NIOSH Cold Stress employer measures https://www.cdc.gov/niosh/cold-stress/about/",
+      "status": "UNKNOWN",
+      "basis": "PHYSIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "SUPPLY",
+        "basis": "PHYSIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "control availability",
+      "audit_related_evidence": "CARRIED occupational guidance: warm break spaces, extra staff; no universal shelter interval; link H2/H3/H5.",
+      "proposed_class": "CONTROL_AVAILABILITY (not hazard count)",
+      "proposed_basis": "CONTROL",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H46",
+      "kind": "access",
+      "class": "SUPPLY",
+      "quantity": "secure parking and rest places",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“unsafe locations” — FHWA Jason's Law survey ch1 https://ops.fhwa.dot.gov/freight/infrastructure/truck_parking/jasons_law/truckparkingsurvey/ch1.htm",
+      "status": "UNKNOWN",
+      "basis": "LEGAL",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "SUPPLY",
+        "basis": "LEGAL",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "control availability",
+      "audit_related_evidence": "Original survey background reports shortage consequences, not physiological threshold; parking availability and sleep/road crash separately linked.",
+      "proposed_class": "CONTROL_AVAILABILITY (not hazard count)",
+      "proposed_basis": "CONTROL",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H47",
+      "kind": "event",
+      "class": "EVENT",
+      "quantity": "fire, flood and washout on the route",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“6 inches of fast-moving water” — NWS flood hazard brochure https://www.weather.gov/media/safety/flood_brochure12A.pdf",
+      "status": "UNKNOWN",
+      "basis": "PHYSIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "EVENT",
+        "basis": "PHYSIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "event",
+      "audit_related_evidence": "Agency guidance: enough to knock adult down; not a guarantee of safety at lesser depth; fire/washout different events, no shared limit.",
+      "proposed_class": "EVENT",
+      "proposed_basis": "PHYSIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H48",
+      "kind": "event",
+      "class": "EVENT",
+      "quantity": "road crash exposure, including the commute",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“visibility or traction” — FMCSA document reproduces 49 CFR 392.14 p139 https://www.fmcsa.dot.gov/sites/fmcsa.dot.gov/files/2024-10/HUckaby%20v%20CRST%20Discovery%20Files%20including%20Driver%20Handbook.pdf#page=139",
+      "status": "UNKNOWN",
+      "basis": "EPIDEMIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "EVENT",
+        "basis": "EPIDEMIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "event exposure",
+      "audit_related_evidence": "CARRIED rule on hazardous conditions; no universal crash threshold, miles/time/road surface and commute boundary needed.",
+      "proposed_class": "EVENT",
+      "proposed_basis": "EPIDEMIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H49",
+      "kind": "event",
+      "class": "EVENT",
+      "quantity": "equipment failure with no repair option",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“Unsafe operations forbidden” — FMCSA rule list 396.7 https://www.fmcsa.dot.gov/sites/fmcsa.dot.gov/files/docs/SFD_NPRM_01-14-16.pdf#page=233",
+      "status": "UNKNOWN",
+      "basis": "PHYSIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "EVENT",
+        "basis": "PHYSIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "control failure",
+      "audit_related_evidence": "CARRIED; equipment failure and lack of repair pathway are distinct, no body threshold. Time-to-repair, redundancy and consequences; link thermal/access/event.",
+      "proposed_class": "CONTROL_FAILURE (not direct dose)",
+      "proposed_basis": "CONTROL_FAILURE",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    },
+    {
+      "id": "H50",
+      "kind": "emotional",
+      "class": "SOCIAL_PSYCHOLOGICAL",
+      "quantity": "grief, trauma and moral injury (care, emergency work, teaching)",
+      "unit": "UNKNOWN",
+      "hazardous": "UNKNOWN",
+      "source": "“moral injury” — Occupational moral injury systematic review https://pmc.ncbi.nlm.nih.gov/articles/PMC10882372/ abstract",
+      "status": "UNKNOWN",
+      "basis": "EPIDEMIOLOGY",
+      "added_by": "Aisha, WO-X21-AISHA",
+      "original_threshold": {
+        "hazardous": "UNKNOWN threshold",
+        "status": "UNKNOWN",
+        "source": "UNKNOWN",
+        "class": "SOCIAL_PSYCHOLOGICAL",
+        "basis": "EPIDEMIOLOGY",
+        "unit": "UNKNOWN"
+      },
+      "audit_threshold_kind": "psychosocial outcomes",
+      "audit_related_evidence": "CARRIED synthesis: prevalence using screening instrument, not universal hazard threshold; grief, trauma and moral injury different constructs.",
+      "proposed_class": "SOCIAL_PSYCHOLOGICAL",
+      "proposed_basis": "EPIDEMIOLOGY",
+      "read_depth": "See thresholds.txt; partial/related/CARRIED or UNKNOWN; body threshold not established"
+    }
+  ],
+  "exposure": {
+    "cab (float driver, owner's record)": {
+      "H1": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "WORKER",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "WORKER"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner cold exposure; core hypothermia not observed",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "owner attribution in exposure_basis; actual division of duties unknown",
+        "possible_control_suppliers_not_observed": "Worker clothing; employer equipment/building"
+      },
+      "H2": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "WORKER",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "WORKER"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner cold exposure; wind and exposed-skin time unknown",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "owner attribution in exposure_basis; actual division of duties unknown",
+        "possible_control_suppliers_not_observed": "Worker PPE; employer shelter"
+      },
+      "H3": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "WORKER",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "WORKER"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner cold work; work/warm-up inputs missing",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "owner attribution in exposure_basis; actual division of duties unknown",
+        "possible_control_suppliers_not_observed": "Worker gear; employer breaks/shelter"
+      },
+      "H4": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "WORKER",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "WORKER"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner heat exposure; core temperature not measured",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "owner attribution in exposure_basis; actual division of duties unknown",
+        "possible_control_suppliers_not_observed": "Worker clothing/water; employer HVAC"
+      },
+      "H5": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "WORKER",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "WORKER"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner heat exposure; WBGT/workload unmeasured",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "owner attribution in exposure_basis; actual division of duties unknown",
+        "possible_control_suppliers_not_observed": "Worker gear; employer HVAC, breaks"
+      },
+      "H6": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "WORKER",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "WORKER"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner water constraint; body mass loss unknown",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "owner attribution in exposure_basis; actual division of duties unknown",
+        "possible_control_suppliers_not_observed": "Worker carried water; employer supply"
+      },
+      "H7": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "WORKER",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "WORKER"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner food constraint; energy deficit unknown",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "owner attribution in exposure_basis; actual division of duties unknown",
+        "possible_control_suppliers_not_observed": "Worker carried food; employer access"
+      },
+      "H8": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner names road salt; actual product/skin-eye dose unknown",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer PPE/wash facilities; worker use"
+      },
+      "H9": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Claude proposed; diesel operation not personal exhaust dose",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer exhaust control; public air controls"
+      },
+      "H10": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner names lubricants and maintenance; species and contact unknown",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer chemical inventory/PPE; worker use"
+      },
+      "H11": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner names maintenance; each listed agent not separately identified",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer SDS/PPE and engineering controls"
+      },
+      "H12": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Claude proposed CO; heater fault possibility no measured CO",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer ventilation and maintenance; worker monitor"
+      },
+      "H13": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Noise duration and level not observed",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer quieter equipment/acoustics"
+      },
+      "H14": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Claude proposed; roadway vibration likely but personal measured exposure not recorded",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer suspension/seat; public roads"
+      },
+      "H15": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Proposed; no actual load/task specified",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer lifting aid and task design"
+      },
+      "H16": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Proposed ice/slip risk; no actual incident or surface record here",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer clear surfaces; public sidewalks/roads"
+      },
+      "H17": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Proposed; time in berth not sleep duration",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer schedule; worker sleep opportunity"
+      },
+      "H18": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Proposed; driving job indicates sitting opportunity but duration not recorded separately",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer breaks/task rotation; worker movement"
+      },
+      "H19": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner reports help up to five days; medical versus repair help not distinguished",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer rescue plan; public EMS; worker first aid"
+      },
+      "H20": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Proposed, no timed toilet observation",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer toilets/access; public facilities"
+      },
+      "H21": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No CO2 measurement or ventilation rate",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer ventilation; worker operation"
+      },
+      "H22": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Proposed; repetition/force/posture unmeasured",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer ergonomic design"
+      },
+      "H23": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No pathogen/contact record",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer infection control; public health"
+      },
+      "H24": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No moisture/mold inspection",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer moisture control"
+      },
+      "H25": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No chemical/task identity",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer substitutions/SDS"
+      },
+      "H26": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No pesticide/fertilizer identity or contact",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer product controls; public regulator"
+      },
+      "H27": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No dust speciation/dose",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer engineering controls/PPE"
+      },
+      "H28": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner wildfire/smoke attribution; no PM2.5 data",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer filtration; public warning; worker PPE"
+      },
+      "H29": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "UV sunlight likely but no recorded personal exposure",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer shielding/worker PPE"
+      },
+      "H30": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No sharps exposure",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer sharps disposal"
+      },
+      "H31": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No task height or fall exposure recorded",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer fall controls"
+      },
+      "H32": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Cab small volume not confined-space definition",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer atmosphere and entry controls"
+      },
+      "H33": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No glare/lighting data",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer lighting/design"
+      },
+      "H34": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No posture/time observations",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer ergonomic controls"
+      },
+      "H35": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No event record",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer security; public safety"
+      },
+      "H36": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No event record",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer enforcement; public legal remedies"
+      },
+      "H37": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner lone work; isolation effect not established",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer check-ins/backup; public EMS"
+      },
+      "H38": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner night/rotating work reported; exact rotation unknown",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer scheduling"
+      },
+      "H39": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No rest-break record; HOS not proof of rest",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer scheduling; worker use"
+      },
+      "H40": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner constrained mobility in vehicle; not evidence of forced labor",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer dispatch/contract; public legal protection"
+      },
+      "H41": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No monitoring/stress observation",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer monitoring design"
+      },
+      "H42": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner schedule variability; notice time unknown",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer dispatch/scheduling"
+      },
+      "H43": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "WORKER",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "WORKER"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner carries drinking water; adequacy/access gap unknown, positive supplier not hazard",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "owner attribution in exposure_basis; actual division of duties unknown",
+        "possible_control_suppliers_not_observed": "Worker carried supply; employer access"
+      },
+      "H44": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "WORKER",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "WORKER"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner carries food; adequacy/access gap unknown, positive supplier not hazard",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "owner attribution in exposure_basis; actual division of duties unknown",
+        "possible_control_suppliers_not_observed": "Worker carried supply; employer access"
+      },
+      "H45": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No break shelter timeline; no-start risk not actual no shelter hours",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer shelter; worker equipment"
+      },
+      "H46": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner parking constraint attribution; actual shortage hours unknown",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer dispatch/parking; public infrastructure"
+      },
+      "H47": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner route exposure attribution; fire/flood/washout not each verified",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer routing; public warnings/roads"
+      },
+      "H48": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner road work; exposure miles/actual crash unknown",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer dispatch; public roads; worker driving"
+      },
+      "H49": {
+        "presence": "YES",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Owner vendor-restricted repair; actual repair denial/failure episode not established",
+        "evidence_depth": "CARRIED owner attribution / shared record",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer maintenance/repair contract"
+      },
+      "H50": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No grief/trauma/moral injury evidence",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer support/work design"
+      }
+    },
+    "desk (Claude's same-scale row, PROPOSED)": {
+      "H1": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "NO",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "EMPLOYER"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "NO not evidenced; heating failure/commute possible",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Worker clothing; employer equipment/building"
+      },
+      "H2": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Wind chill exposure not measured",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Worker PPE; employer shelter"
+      },
+      "H3": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "NO",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "EMPLOYER"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "NO not evidenced; outdoor trips possible",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Worker gear; employer breaks/shelter"
+      },
+      "H4": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "NO",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "EMPLOYER"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "NO not evidenced; indoor heat possible",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Worker clothing/water; employer HVAC"
+      },
+      "H5": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "NO",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "EMPLOYER"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "NO not evidenced; WBGT/workload missing",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Worker gear; employer HVAC, breaks"
+      },
+      "H6": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No hydration observations",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Worker carried water; employer supply"
+      },
+      "H7": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "NO",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "NO not evidenced; food access/energy balance unknown",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Worker carried food; employer access"
+      },
+      "H8": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Commuting/maintenance possible; no record",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer PPE/wash facilities; worker use"
+      },
+      "H9": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Traffic, generators possible; no record",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer exhaust control; public air controls"
+      },
+      "H10": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "NO",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "NO not evidenced; ancillary tasks possible",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer chemical inventory/PPE; worker use"
+      },
+      "H11": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "NO",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "NO not evidenced; battery/coolant maintenance possible",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer SDS/PPE and engineering controls"
+      },
+      "H12": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No measured CO",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer ventilation and maintenance; worker monitor"
+      },
+      "H13": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Noise duration and level not observed",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer quieter equipment/acoustics"
+      },
+      "H14": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "NO",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "NO ignores commute/seating/machinery; no measurement",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer suspension/seat; public roads"
+      },
+      "H15": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Boxes/equipment possible; no task data",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer lifting aid and task design"
+      },
+      "H16": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No surface record",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer clear surfaces; public sidewalks/roads"
+      },
+      "H17": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No sleep record",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer schedule; worker sleep opportunity"
+      },
+      "H18": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Proposed typical desk not a measured desk",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer breaks/task rotation; worker movement"
+      },
+      "H19": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "NO",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "NO not evidenced; clinical response unknown",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer rescue plan; public EMS; worker first aid"
+      },
+      "H20": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "NO",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "NO not evidenced; access restrictions possible",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer toilets/access; public facilities"
+      },
+      "H21": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Proposed presence of indoor CO2 not a hazardous concentration",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer ventilation; worker operation"
+      },
+      "H22": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Proposed office keyboard not measured",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer ergonomic design"
+      },
+      "H23": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No pathogen/contact record",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer infection control; public health"
+      },
+      "H24": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No building inspection",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer moisture control"
+      },
+      "H25": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No chemical/task identity",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer substitutions/SDS"
+      },
+      "H26": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No pesticide/fertilizer identity or contact",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer product controls; public regulator"
+      },
+      "H27": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No dust speciation/dose",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer engineering controls/PPE"
+      },
+      "H28": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No smoke infiltration measure",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer filtration; public warning; worker PPE"
+      },
+      "H29": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No UV/medical task record",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer shielding/worker PPE"
+      },
+      "H30": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No sharps exposure",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer sharps disposal"
+      },
+      "H31": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No task height record",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer fall controls"
+      },
+      "H32": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No permit space inventory",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer atmosphere and entry controls"
+      },
+      "H33": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Aisha proposed desk YES; no measured glare/screen strain",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer lighting/design"
+      },
+      "H34": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No posture/time observations",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer ergonomic controls"
+      },
+      "H35": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No event record",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer security; public safety"
+      },
+      "H36": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No event record",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer enforcement; public legal remedies"
+      },
+      "H37": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No lone-work record",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer check-ins/backup; public EMS"
+      },
+      "H38": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No working hours schedule",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer scheduling"
+      },
+      "H39": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No rest-break record",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer scheduling; worker use"
+      },
+      "H40": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No inability-to-leave record",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer dispatch/contract; public legal protection"
+      },
+      "H41": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No monitoring/stress observation",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer monitoring design"
+      },
+      "H42": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No actual schedule",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer dispatch/scheduling"
+      },
+      "H43": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No water service/access observation",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Worker carried supply; employer access"
+      },
+      "H44": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No food access observation",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Worker carried supply; employer access"
+      },
+      "H45": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No break shelter observation",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer shelter; worker equipment"
+      },
+      "H46": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No parking/rest place observation",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer dispatch/parking; public infrastructure"
+      },
+      "H47": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No such route record",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer routing; public warnings/roads"
+      },
+      "H48": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "YES",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "Aisha commute assumption; remote/transit/commute unknown",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer dispatch; public roads; worker driving"
+      },
+      "H49": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No equipment fault log",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer maintenance/repair contract"
+      },
+      "H50": {
+        "presence": "UNKNOWN",
+        "dose": "UNKNOWN",
+        "duration": "UNKNOWN",
+        "control_supplier": "UNKNOWN",
+        "original_cell": {
+          "presence": "UNKNOWN",
+          "dose": "UNKNOWN",
+          "duration": "UNKNOWN",
+          "control_supplier": "UNKNOWN"
+        },
+        "threshold_exceeded": "UNKNOWN",
+        "presence_definition": "documented opportunity or constraint; not harmful dose",
+        "evidence": "No grief/trauma/moral injury evidence",
+        "evidence_depth": "NC actual exposure unmeasured; no absence evidence",
+        "control_supplier_evidence": "UNKNOWN",
+        "possible_control_suppliers_not_observed": "Employer support/work design"
+      }
+    }
+  },
+  "exposure_basis": "cab: named by the owner (voice 14:08): H1-H8 (too hot, too cold, water, food, temperature out of range), H8 road salt, H10-H11 lubricants, gear, maintenance at pre-trip and post-trip; added by Claude, PROPOSED: H9, H12-H22. YES = present in the work; dose and duration UNKNOWN. Desk: Claude's reading of a typical office, PROPOSED; UNKNOWN where commute or building varies. H23-H50 added by Aisha (WO-X21-AISHA); cab YES on H28, H37, H38, H40, H42-H44, H46-H49 from the owner's own words; desk YES on H33 and H48 from Aisha. control_supplier: cab WORKER on thermal and supply lines (owner: 'I have to provide everything'); desk EMPLOYER on thermal lines (the building), PROPOSED.",
+  "classes": [
+    "THERMAL",
+    "CHEMICAL_BIOLOGICAL",
+    "MECHANICAL",
+    "SUPPLY",
+    "TIME_RHYTHM",
+    "SOCIAL_PSYCHOLOGICAL",
+    "ACCESS_RECOVERY",
+    "EVENT"
+  ],
+  "basis_values": [
+    "PHYSIOLOGY",
+    "EPIDEMIOLOGY",
+    "LEGAL"
+  ],
+  "control_values": [
+    "EMPLOYER",
+    "WORKER",
+    "PUBLIC",
+    "NONE",
+    "UNKNOWN"
+  ],
+  "sensitivity_table": {
+    "source": "Aisha, WO-X21-AISHA",
+    "rows": [
+      "pregnancy",
+      "age",
+      "disability",
+      "chronic conditions (asthma, diabetes, heart disease)",
+      "medication effects",
+      "body size",
+      "prior injury",
+      "skin or eye conditions",
+      "cannot leave the job (H40)",
+      "not acclimatized (new workers)"
+    ],
+    "rules": [
+      "the table feeds the employer's duty to adapt the job; no screening role at hiring",
+      "every entry names a control the employer supplies; an entry with no control is incomplete",
+      "the worker holds the choice to disclose; a hazard line reads the same for every worker"
+    ],
+    "entries": "UNKNOWN until sourced"
+  },
+  "tolerance_band": {
+    "source": "owner, voice 2026-12-07 14:13",
+    "note": "people who can handle outside conditions have a wider band; 'that's not due to anything that they're special at ... that is just their makeup. And some people need more shelter ... But to say that being sheltered is the default and that anything outside of that is just taken for granted, then that part of the flexibility of those other human beings is not being accounted for as its skill. So obviously it's going to be utilized and misused and abused.'",
+    "record": "a wider band is drawn on by the work; the draw is recorded (hours beyond the sheltered band, per class) so it cannot be taken unrecorded; it is never a reason to push past the band. Values UNKNOWN",
+    "audit": "Reference sheltered envelope must specify metric, comparator and timeframe; see EF.txt. No worker screening; no individual limit inference."
+  },
+  "original_written_by": "Claude (claude-opus-5-5) · hazard register · 2026-12-07",
+  "signature": "written by: GPT (GPT-6.2) · WO-X21 · 2026-12-07",
+  "audit_notes": "Independent read-only candidate. Original schema/class retained for reproducible run; proposed classes separate. Presence = opportunity, not injury. Do not interpret legacy render counts as harm, compare per-class opportunity counts only with missingness."
+}

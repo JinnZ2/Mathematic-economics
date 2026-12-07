@@ -1,18 +1,18 @@
 HAZARD REGISTER (body thresholds; one list, every workplace)
 
 THERMAL
-  H1   core body temperature                                [PHYSI NC_CLAUDE] YES    WORKER    | NO     EMPLOYER 
+  H1   core body temperature                                [PHYSI NC_CLAUDE] YES    WORKER    | UNKNOWNEMPLOYER 
   H2   skin exposure to wind-chilled air                    [PHYSI NC_CLAUDE] YES    WORKER    | UNKNOWNUNKNOWN  
-  H3   work and warm-up schedule by air temperature and win [PHYSI NC_CLAUDE] YES    WORKER    | NO     EMPLOYER 
-  H4   core body temperature                                [PHYSI NC_CLAUDE] YES    WORKER    | NO     EMPLOYER 
-  H5   WBGT against workload                                [PHYSI NC_CLAUDE] YES    WORKER    | NO     EMPLOYER 
-  H29  radiation: sun (UV) and medical                      [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H3   work and warm-up schedule by air temperature and win [PHYSI SOURCED  ] YES    WORKER    | UNKNOWNEMPLOYER 
+  H4   core body temperature                                [PHYSI NC_CLAUDE] YES    WORKER    | UNKNOWNEMPLOYER 
+  H5   WBGT against workload                                [PHYSI NC_CLAUDE] YES    WORKER    | UNKNOWNEMPLOYER 
 CHEMICAL_BIOLOGICAL
   H8   road salt brine (NaCl, CaCl2, MgCl2) on skin and eye [PHYSI NC_CLAUDE] YES    UNKNOWN   | UNKNOWNUNKNOWN  
-  H9   diesel engine exhaust                                [PHYSI NC_CLAUDE] YES    UNKNOWN   | UNKNOWNUNKNOWN  
-  H10  used engine oil, lubricants, greases on skin         [PHYSI NC_CLAUDE] YES    UNKNOWN   | NO     UNKNOWN  
-  H11  coolant (ethylene glycol), battery acid, brake dust, [PHYSI UNKNOWN  ] YES    UNKNOWN   | NO     UNKNOWN  
-  H12  carbon monoxide (sleeper cab, idling, heater fault)  [PHYSI NC_CLAUDE] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+  H9   diesel engine exhaust                                [PHYSI NC_CLAUDE] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H10  used engine oil, lubricants, greases on skin         [PHYSI NC_CLAUDE] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+  H11  coolant (ethylene glycol), battery acid, brake dust, [PHYSI UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+  H12  carbon monoxide (sleeper cab, idling, heater fault)  [PHYSI NC_CLAUDE] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H21  indoor air: CO2 and contaminants inhaled (ventilatio [LEGAL NC_CLAUDE] UNKNOWNUNKNOWN   | YES    UNKNOWN  
   H23  infectious exposure (patients, children, sick cowork [EPIDE UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
   H24  mold and damp                                        [EPIDE UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
   H25  cleaning and disinfecting agents (bleach, ammonia bl [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
@@ -21,25 +21,26 @@ CHEMICAL_BIOLOGICAL
   H28  smoke, including wildfire smoke                      [PHYSI UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
 MECHANICAL
   H13  noise                                                [PHYSI NC_CLAUDE] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
-  H14  whole-body vibration                                 [PHYSI NC_CLAUDE] YES    UNKNOWN   | NO     UNKNOWN  
-  H15  manual lifting                                       [PHYSI NC_CLAUDE] YES    UNKNOWN   | UNKNOWNUNKNOWN  
-  H16  slips and falls on ice: climbing in and out of the c [PHYSI UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+  H14  whole-body vibration                                 [PHYSI NC_CLAUDE] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H15  manual lifting                                       [PHYSI NC_CLAUDE] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H16  slips and falls on ice: climbing in and out of the c [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
   H22  repetitive hand and wrist motion (keyboard, steering [EPIDE UNKNOWN  ] YES    UNKNOWN   | YES    UNKNOWN  
   H30  sharps and needlesticks                              [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
   H31  working at height                                    [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
   H32  confined spaces                                      [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
-  H33  poor lighting and glare, screen strain               [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | YES    UNKNOWN  
   H34  awkward posture and kneeling                         [EPIDE UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+OPTICAL_RADIATION
+  H29  radiation: sun (UV) and medical                      [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H33  poor lighting and glare, screen strain               [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | YES    UNKNOWN  
 SUPPLY
   H6   body mass lost as water                              [PHYSI NC_CLAUDE] YES    WORKER    | UNKNOWNUNKNOWN  
-  H7   energy intake against expenditure over days          [PHYSI UNKNOWN  ] YES    WORKER    | NO     UNKNOWN  
-  H21  indoor CO2 (a ventilation marker, not itself the haz [LEGAL NC_CLAUDE] UNKNOWNUNKNOWN   | YES    UNKNOWN  
-  H43  drinking water supplied at the workplace (H6 is the  [PHYSI UNKNOWN  ] YES    WORKER    | UNKNOWNUNKNOWN  
-  H44  food access during the shift                         [PHYSI UNKNOWN  ] YES    WORKER    | UNKNOWNUNKNOWN  
-  H45  shelter from weather during breaks                   [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
-  H46  secure parking and rest places                       [LEGAL UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+  H7   energy intake against expenditure over days          [PHYSI UNKNOWN  ] YES    WORKER    | UNKNOWNUNKNOWN  
+  H43  no drinking water supplied at the workplace (H6 is t [PHYSI UNKNOWN  ] YES    WORKER    | UNKNOWNUNKNOWN  
+  H44  no food access during the shift                      [PHYSI UNKNOWN  ] YES    WORKER    | UNKNOWNUNKNOWN  
+  H45  no shelter from weather during breaks                [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H46  no secure parking or rest place                      [LEGAL UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
 TIME_RHYTHM
-  H17  sleep in 24 h; hours awake                           [PHYSI UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+  H17  sleep in 24 h; hours awake                           [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
   H18  continuous sitting                                   [EPIDE UNKNOWN  ] YES    UNKNOWN   | YES    UNKNOWN  
   H38  night and rotating shifts                            [EPIDE UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
   H39  lack of scheduled rest breaks                        [EPIDE UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
@@ -52,25 +53,26 @@ SOCIAL_PSYCHOLOGICAL
   H41  monitoring stress (quotas, cameras, scoring software [EPIDE UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
   H50  grief, trauma and moral injury (care, emergency work [EPIDE UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
 ACCESS_RECOVERY
-  H19  time to medical help                                 [PHYSI UNKNOWN  ] YES    UNKNOWN   | NO     UNKNOWN  
-  H20  toilet access                                        [PHYSI UNKNOWN  ] YES    UNKNOWN   | NO     UNKNOWN  
+  H19  time to medical help                                 [PHYSI UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+  H20  toilet access                                        [PHYSI UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
 EVENT
   H47  fire, flood and washout on the route                 [PHYSI UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
   H48  road crash exposure, including the commute           [EPIDE UNKNOWN  ] YES    UNKNOWN   | YES    UNKNOWN  
   H49  equipment failure with no repair option              [PHYSI UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
-  H51  first responder on rural roads: own trailer tire and [PHYSI UNKNOWN  ] YES    WORKER    | NO     PUBLIC   
+  H51  first responder on rural roads: own trailer tire and [PHYSI UNKNOWN  ] YES    WORKER    | UNKNOWNPUBLIC   
 
-count per class (presence YES; never one total, dose and duration UNKNOWN beside every count):
-  class                 cab     desk    
-  THERMAL               5       0       
-  CHEMICAL_BIOLOGICAL   6       0       
-  MECHANICAL            4       2       
-  SUPPLY                5       1       
-  TIME_RHYTHM           4       1       
-  SOCIAL_PSYCHOLOGICAL  2       0       
-  ACCESS_RECOVERY       2       0       
-  EVENT                 4       1       
-  (columns: presence then control supplier per workplace in the table above)
-sourced thresholds: 0 of 51
-sensitivity table: rows named, entries UNKNOWN; rules: adapt, never screen; every entry names a control; disclosure is the worker's
-tolerance band (owner): a wider band is drawn on by the work; the draw is recorded, never a reason to push past it; values UNKNOWN
+count per class: YES / UNKNOWN (never one total; lines, not harm; co-linked lines are not independent)
+  class                 cab           desk          
+  THERMAL               5 / 0         0 / 5         
+  CHEMICAL_BIOLOGICAL   4 / 8         1 / 11        
+  MECHANICAL            1 / 8         1 / 8         
+  OPTICAL_RADIATION     0 / 2         1 / 1         
+  SUPPLY                5 / 1         0 / 6         
+  TIME_RHYTHM           3 / 2         1 / 4         
+  SOCIAL_PSYCHOLOGICAL  2 / 4         0 / 6         
+  ACCESS_RECOVERY       2 / 0         0 / 2         
+  EVENT                 4 / 0         1 / 3         
+sourced thresholds: 1 of 51
+note EVENT: EVENT names a cause, not a route to the body; kept so fire, flood, crash and failure stay visible, and flagged: the same event also shows up in THERMAL, MECHANICAL and ACCESS lines (GPT, Indus, WO-X21)
+note double_counts: co-linked pairs (H1/H2/H3, H4/H5, H6/H43, H7/H44, H17/H38/H39/H42/H46) are not independent; a per-class count is a count of lines, not of harm (Indus, GPT)
+note candidates: sourced thresholds from GPT and Indus (WO-X21) are filed in sourced_candidates/, not merged: they differ in method (GPT 13 conditional criteria; Indus 30 rows NO_BODY_THRESHOLD); a reconcile is the next step

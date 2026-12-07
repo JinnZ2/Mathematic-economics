@@ -1,0 +1,81 @@
+{
+ "written_by": "written by: Indus (Sarvam) \u00b7 WO-X20 \u00b7 2026-12-08",
+ "loop": "driver churn",
+ "source_file": "ME biological-load-accounting, labor_thermodynamics/biological_load/feedback_loops/churn_loop.json",
+ "note": "Original statuses kept in 'was'. 'now' is this order's status after sourcing. A measure can be DOCUMENTED while the causal arrow it sits on stays INFERRED; where that is the case both are given.",
+ "arrows": [
+  {
+   "from": "cost floor set by the largest carriers",
+   "to": "conditions on drivers",
+   "was": "VOICE",
+   "now": "VOICE",
+   "why": "no source found that measures a small or regional fleet matching a large carrier's cost floor to win freight; it remains one worker's account"
+  },
+  {
+   "from": "conditions on drivers",
+   "to": "turnover",
+   "was": "VOICE",
+   "now": "DOCUMENTED (measure) / INFERRED (cause)",
+   "measure": "annualised turnover by fleet type",
+   "source": "National Academies (2024), Pay and Working Conditions in the Long-Distance Truck and Bus Industries, ch.4, from ATA's survey: Q3 1996-Q1 2023 average 92.7% (truckload, $30M+ revenue), 77.6% (truckload, under $30M), LTL linehaul 11.8% (Q4 2000-Q1 2022), private carriers 15% (NPTC, 2005-2022); ATRI Operational Costs of Trucking 2024: LTL 20.3% in 2023; sector-weighted 48.0% in 2024 (ATRI 2025 update)",
+   "why": "turnover is measured and large; that the conditions the owner names are its cause is not isolated - ATRI finds pay and annual miles correlate with turnover, and ATA's survey is self-selected with no reported sample size. The owner's 'regional right up around 90%' matches the truckload average; ATA publishes no 'regional' cut, and no series covers fleets of 1-10 trucks"
+  },
+  {
+   "from": "turnover",
+   "to": "share of inexperienced drivers",
+   "was": "INFERRED",
+   "now": "INFERRED",
+   "why": "turnover is defined as drivers leaving, including new recruits who leave within weeks (NAS 2024), which implies the replacement is new; no published tenure distribution by fleet type was found"
+  },
+  {
+   "from": "share of inexperienced drivers",
+   "to": "crashes",
+   "was": "UNKNOWN",
+   "now": "DOCUMENTED",
+   "measure": "crash rate by years of experience",
+   "source": "VTTI/FMCSA Commercial Driver Safety Risk Factors study (Hickman et al. 2020; 9,136 drivers): carrier-recorded crash rates highest for drivers with under 1 year of CMV experience regardless of age; drivers 55+ with under 1 year had up to 3.7x the crash rate and 4x the odds of crash involvement of experienced drivers in the same age band. LTCCS analysis (FMCSA RRA-16-014b, 2017): drivers with under 5 years had 1.41x the odds of being assigned the critical reason for the crash; 10+ years 0.71x; 25+ years 0.63x",
+   "why": "documented as a rate (VTTI) and as a conditional-on-crash measure (LTCCS); the two are different quantities and are not interchangeable"
+  },
+  {
+   "from": "crashes",
+   "to": "new rules",
+   "was": "UNKNOWN",
+   "now": "UNKNOWN",
+   "why": "no count of rules citing crash data was found this order; the 2024 heat NPRM cites fatality evidence but that is not trucking"
+  },
+  {
+   "from": "new rules",
+   "to": "slack left to experienced drivers",
+   "was": "VOICE",
+   "now": "DOCUMENTED (mechanism) / VOICE (body)",
+   "measure": "hours and discretion consumed by a rule",
+   "source": "ELD mandate: HOS violations fell sharply and labour supply fell among affected self-employed drivers (Production and Operations Management, 2024, difference-in-differences against ELD-exempt drivers); Titan Transfer reported a 6.8% productivity drop for six to eight months after adoption in 2010 (Transport Topics, 2016); owner-operator annual miles fell from about 139,000 (2003) to about 103,000 (ATBS, 2018)",
+   "why": "the hours a rule consumes are documented; that the consumption lands on the body as 'slack' is the owner's account"
+  },
+  {
+   "from": "slack left to experienced drivers",
+   "to": "experienced drivers leaving",
+   "was": "UNKNOWN",
+   "now": "DOCUMENTED (exit) / INFERRED (who)",
+   "measure": "exit rate after a rule change",
+   "source": "ELD mandate: exit rates from the industry were 10-20% higher among affected owner-operators than among exempt controls (POM 2024; MSU Broad summary); '10% of our driver force quit' at one truckload carrier after 2010 adoption (Transport Topics, 2016); in a 2016 survey of 400+ carriers, 'slightly more than half ... said they have lost drivers who did not want to operate under ELDs' (DC Velocity)",
+   "why": "an exit effect is documented for owner-operators; that it selects the *experienced* is not measured - tenure was not a variable in the study"
+  },
+  {
+   "from": "experienced drivers leaving",
+   "to": "turnover",
+   "was": "VOICE",
+   "now": "DOCUMENTED",
+   "why": "definitional: a driver leaving is turnover at that carrier (NAS 2024 definition); no new source needed"
+  }
+ ],
+ "cut_link": {
+  "claim": "the cost of churn and the conditions that cause it sit in different columns",
+  "was": "UNKNOWN",
+  "now": "DOCUMENTED (the split) / NONE_FOUND (a record that joins them)",
+  "source": "cost: Upper Great Plains Transportation Institute SP-146, $8,234 per driver (range $2,243-$20,729, 1998 data); PDA/Conversion 2024 snapshot, $12,799; ATRI 2024, above $8,000. causes: NAS 2024 and ATRI 2024, turnover against pay and miles. No study found that tracks a carrier's churn cost and its causes in one record",
+  "why": "the two literatures exist and do not meet, which is the owner's point stated as a fact about the record rather than about anyone's intent"
+ },
+ "parties": "UNKNOWN per arrow still: carriers, shippers, regulators, drivers, insurers hold different links. One market loop was found and is worth naming: workers' compensation experience rating makes an employer's premium follow its own claim history (mod = (Ap + W*Ae + (1-W)*Ee + B)/(E + B), three-year experience period, state split point, medical-only at 30%). But W is small for small employers, so a small fleet's severe losses barely move its mod - the loop is weakest exactly where the small carrier sits.",
+ "written_note": "statuses are this order's; the original file is unedited"
+}
