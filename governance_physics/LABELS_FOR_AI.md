@@ -52,6 +52,13 @@ same-scale check                      counted functionally, both sides move pool
                                       guarantees and procurement is using two definitions
 ```
 
+Read by GPT, Indus, Grok (WO-X16): the quoted fragments match Art. 1.1 (GPT and Grok against the WTO text). GPT:
+they are fragments, not whole clauses (item (iv) also covers entrusting or directing a private body; (a)(2) is income
+or price support in the sense of GATT Art. XVI); Art. 1.2 specificity is a further gate before most remedies; the
+general-infrastructure exception applies to provision under (iii) only; Art. 14(d) is not quoted here and its wording
+stays to be quoted from source. "Not listed" means not in Art. 1.1(a)(1)(iii); it does not establish that every
+purchase of services falls outside every subsidy rule.
+
 ## Entry 2: "overcapacity"
 
 ```text
