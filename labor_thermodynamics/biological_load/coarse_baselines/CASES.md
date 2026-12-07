@@ -52,7 +52,12 @@ case 3   AMOC strength in coarse ocean models                                   
 Field cases (owner, first-hand, 2026-12-07): a Fargo blizzard at -20 F where the DEF interlock shut the truck down
 and her own heat and gear got it restarted; a three-day Green Bay blizzard "not on the records"; a Wisconsin tornado
 "not even on the forecast". Planning to the average would have left the person as the only backup, or moved the risk
-onto rescuers driving the same shut roads (field_vs_desk, FIELD CASES).
+onto rescuers driving the same shut roads (field_vs_desk, FIELD CASES). A fourth: I-94 shut by freezing rain under
+snow, about two years ago; the refuge at Rothsay was itself shut, pipes and doors frozen, and she helped the staff out.
+
+Closure days per winter on one road [CARRIED, InForum ~2023-04-07, NDDOT data]: I-94 in North Dakota 0 (2020-21),
+9 (2021-22), 20 (2022-23). A mean over those winters describes none of them. Wisconsin, Michigan and later winters:
+UNKNOWN, queued.
 
 The same shape as the hazard register's "unusually severe": a rarity read off a coarse or stale record decides who
 pays. Counterpart: design standards that size to a tail event (WO-X22 A).
