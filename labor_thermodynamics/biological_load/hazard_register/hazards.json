@@ -953,7 +953,8 @@
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
     "control_supplier": "UNKNOWN",
-    "evidence": "owner, the road is the work"
+    "evidence": "owner, the road is the work",
+    "dose_note": "truck drivers' fatal injury rate about 8x all workers (25.7 vs 3.3 per 100,000, BLS CFOI 2024, via Kimi WO-X21)"
    },
    "H49": {
     "presence": "YES",
@@ -1289,8 +1290,9 @@
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN",
-    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
+    "control_supplier": "EMPLOYER",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)",
+    "control_evidence": "29 CFR 1910.141 sanitation: potable water to be provided by the employer (via Kimi, WO-X21)"
    },
    "H44": {
     "presence": "UNKNOWN",
