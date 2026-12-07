@@ -18,8 +18,9 @@ hours in the workplace           120 h/week (70 on duty, 50 off duty   40 h/week
 climate held                     -50 F to 100+ F, humid unless frozen  building, about 21 C
 heat moved per year (mid)        about 8,600 kWh (7,500-9,800 over     1,560-3,120 kWh at design load all
                                  the shell-area band)                  hours (an upper bound) [NC]
-who pays                         fuel for the truck, or the body when  the building's bill
-                                 the heat is not run
+who pays                         fuel for the truck; when the heat is  the building's bill
+                                 not run, the deficit is unsupplied
+                                 and the person bears the exposure
 body's share at -35 C            3.6%; asleep needs about 10 clo       not applicable
 volume per person                4-6 m3, answering for 115 m3 of cargo  not compared
 water carried in and out         12.5-15 L over the 120 h              not applicable
@@ -30,15 +31,18 @@ business hours reachable         0 h if home days fall on a weekend;   0 h witho
                                  up to 16 h if on weekdays             weekday
 thermal cycles on the equipment  one per drop (cool down, start up):   near steady state, on the building's
                                  at -35 C a full cycle is about 120 K, maintenance budget
-                                 about 6x the fatigue of a 50 K cycle
-                                 [n = 2, NC]; boards pass the dew
-                                 point each cold start
+                                 against a 50 K cycle about 5.3x (SnPb,
+                                 n 1.9) or 10.2x (SAC305, n 2.65) [NC],
+                                 each against its own 50 K baseline;
+                                 a board MAY pass its dew point on a
+                                 cold start (needs board temperature)
 heater and APU hours             each hour spent now is gone for the   not applicable
                                  night it is needed (owner)
 gating sensors in series         start only if all N read good: r^N;   a failed sensor = a service ticket in a
                                  at r = 0.99 per cold start, 20        heated building
                                  sensors start 82% of the time, 40
-                                 start 67% [illustrative]; a failed
+                                 start 67% [illustrative; assumes the
+                                 gates fail independently]; a failed
                                  start in deep cold leaves the person
                                  to supply the heat
 insulation upgrade               halving U halves the shell term at    not applicable
@@ -46,13 +50,14 @@ insulation upgrade               halving U halves the shell term at    not appli
                                  breathing air alone takes more heat
                                  than the body makes, so no insulation
                                  lets the body hold the cab
-                                 crossover: below the printed outside
-                                 temperature, fresh air alone outruns
-                                 the body; Kimi's inputs put it at
-                                 -16..-22 C (WO-X16, CARRIED)
+                                 crossover: fresh air alone outruns
+                                 the body below -22 C awake (125 W),
+                                 below -7.5 C asleep (80 W); Kimi's
+                                 inputs: -16..-22 C (WO-X16, CARRIED)
 time until help                  UNKNOWN per route; up to 5 days       minutes, in town
                                  (owner); at -35 C about 400 kWh over
-                                 5 days, from fuel on board or the body
+                                 5 days, from fuel on board, or not
+                                 supplied (the body makes about 10)
 provisioning (owner, first-hand) five days of food and drink loaded   kitchen and stores by car,
                                  Friday at departure, or a deviation   unpriced shower at home
                                  to a truck-accessible stop (engine
@@ -76,9 +81,11 @@ afternoon, at different hours); and the time account.
 Added after the owner's voice note (09:53): the reliability account, thermal cycles per drop, condensation on
 each cold start, heater hours as a spent reserve. Drops per day are UNKNOWN; 4, 8, 12 are shown only for the shape.
 
-Corrected after WO-X16 (GPT, Indus, Grok): heating 18 C and cooling 24 C now a deadband, not a switch on outdoor
+Corrected after WO-X16 (GPT, Indus, Grok): heating 18 C and cooling 24 C now a deadband (setpoints; with 125 W internal gain the outdoor band needing nothing
+is about 16-22 C, Indus WO-X17; RH not controlled inside it, GPT WO-X17), not a switch on outdoor
 temperature; sun only on summer days; humidity ratio from vapour pressure (ASHRAE Fundamentals Ch.1); solder exponent
-shown for SnPb 1.9 and SAC305 2.65 (lead-free roughly 1.75x more damage per deep cycle); condensation on a board
+shown for SnPb 1.9 and SAC305 2.65 (at 120 K: 5.3x and 10.2x their own 50 K baselines, ratio 1.93; the earlier
+"1.75x" and "6x" were pre-fix figures, GPT and Indus, WO-X17); condensation on a board
 "possible", needing the board's own temperature; r^N marked as an independence assumption; the five-day wait's heat
 marked as fuel or an unsupplied deficit, not "the body" (80 W makes about 10 kWh in 120 h); the clo figure marked as
 a dry-resistance estimate, not a safety rating; "no cab near U 0.1 is known here", not "does not exist". The year
