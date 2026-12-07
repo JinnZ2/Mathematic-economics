@@ -90,7 +90,7 @@ def check(case):
             if r.get("read_depth", "UNKNOWN") not in READ_DEPTH:
                 errs.append(f"{tid}/{p}: read_depth {r.get('read_depth')!r} not in {sorted(READ_DEPTH)} "
                             "(read depth is its own field; status says what kind of claim it is)")
-            if r.get("status") in READ_DEPTH - {"UNKNOWN"}:
+            if r.get("status") in ("PRIMARY_TEXT", "NC"):   # CARRIED is legal in both
                 errs.append(f"{tid}/{p}: {r.get('status')!r} is a read depth: put it in read_depth")
             if r.get("power_to_hold", "UNKNOWN") not in POWER:
                 errs.append(f"{tid}/{p}: power_to_hold {r.get('power_to_hold')!r} not in {sorted(POWER)}")

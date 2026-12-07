@@ -1,8 +1,13 @@
-REFUSED:
-  T1_dispute_appeals/US: 'CARRIED' is a read depth: put it in read_depth
-  T1_dispute_appeals/China: 'CARRIED' is a read depth: put it in read_depth
-  T2_accession_terms/US: 'CARRIED' is a read depth: put it in read_depth
-  T2_accession_terms/China: 'CARRIED' is a read depth: put it in read_depth
-  T5_tariff_authority/US: 'CARRIED' is a read depth: put it in read_depth
-  T6_overcapacity_term/US: 'CARRIED' is a read depth: put it in read_depth
-  T6_overcapacity_term/China: 'CARRIED' is a read depth: put it in read_depth
+case: US-China trade order, first pass
+status: PROPOSED skeleton, 2026-12-07. Co-authored. CARRIED = Claude's or a fetch-tool summary's statement, not re-read at source; [NC] in a note = not checked. Rows nobody has filled stay UNKNOWN. Filled by WO-X13 returns and later orders.
+
+T1_dispute_appeals       OPEN (other side UNKNOWN)   US=DRIFTED/UNKNOWN  China=UNKNOWN/UNKNOWN
+T2_accession_terms       OPEN                        US=UNKNOWN/UNKNOWN  China=UNKNOWN/UNKNOWN
+T3_export_buildup        NO_BASELINE                 US=UNKNOWN/UNKNOWN  China=UNKNOWN/UNKNOWN
+T4_sea_lanes_for_access  OPEN                        US=UNKNOWN/UNKNOWN  China=UNKNOWN/UNKNOWN
+T5_tariff_authority      ONE_SIDED                   US=DRIFTED/TERM_MEANING_SHIFTED  China=NOT_A_PARTY/NOT_APPLICABLE
+T6_overcapacity_term     NO_BASELINE + NOT_COMPARABLE  US=UNKNOWN/UNKNOWN  China=UNKNOWN/UNKNOWN
+
+excluded as NOT_COMPARABLE (parties mean different things by the term): 1
+
+terms by kind (count rule: one per term; no blame total): {"NO_BASELINE": 1, "NO_BASELINE + NOT_COMPARABLE": 1, "ONE_SIDED": 1, "OPEN": 2, "OPEN (other side UNKNOWN)": 1}
