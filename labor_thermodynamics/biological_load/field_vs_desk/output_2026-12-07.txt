@@ -12,21 +12,23 @@ THE YEAR, BY SEASON (mid shell area)    + = heat to add, - = heat to remove
   deep winter  -50..-20 F        -35C   70%     3.38kW      0W    960     3245      750-1500
   winter        -20..20 F        -15C   75%     2.06kW      0W   1680     3457      750-1500
   shoulder       20..50 F          3C   85%     0.87kW      0W   1440     1249      750-1500
-  mild           50..75 F         18C   90%    -0.34kW     17W   1200      414      750-1500
-  summer day    75..100+ F        33C   60%    -1.40kW     77W    480      671      750-1500
-  summer night/dawn  humid        22C   98%    -0.65kW     53W    480      310      750-1500
-  total over 6240 h in the box: 9,345 kWh/yr moved to hold the cab (mid area)
-  band over shell area 18-24 m2: 8,228-10,462 kWh/yr
+  mild           50..75 F         18C   90%     0.00kW      0W   1200        0      750-1500
+  summer day    75..100+ F        33C   60%    -1.40kW     75W    480      670      750-1500
+  summer night/dawn  humid        22C   98%    -0.05kW     54W    480       22      750-1500
+  total over 6240 h in the box: 8,643 kWh/yr moved to hold the cab (mid area)
+  band over shell area 18-24 m2: 7,461-9,824 kWh/yr
 
 THE DESK, SAME UNITS
   1,560-3,120 kWh/yr per occupant at design load all 2080 h (an upper bound: buildings run below design most hours)
   who pays: desk -> the building's bill; cab -> fuel bought for the truck, or the body when it is not run
 
 THE BODY'S SHARE, WHEN THE HEAT IS NOT RUN
-  deep winter  -50..-20 F     body covers  3.6% of the cab's loss; asleep (80 W) needs about  9.9 clo
-  winter        -20..20 F     body covers  5.7% of the cab's loss; asleep (80 W) needs about  7.0 clo
-  shoulder       20..50 F     body covers 12.6% of the cab's loss; asleep (80 W) needs about  4.4 clo
+  deep winter  -50..-20 F     body covers  3.6% of the cab's gross loss; asleep (80 W) needs about  9.9 clo
+  winter        -20..20 F     body covers  5.7% of the cab's gross loss; asleep (80 W) needs about  7.0 clo
+  shoulder       20..50 F     body covers 12.6% of the cab's gross loss; asleep (80 W) needs about  4.4 clo
   (winter sleeping bag 3-5 clo, expedition 6-8; at rest the body makes BMR, not working output)
+  the clo figure is a dry-resistance estimate: radiation, evaporation, contact and breathing losses are not
+  in it; it is not a sleeping-bag safety rating or a survivability limit (GPT, WO-X16 A1)
 
 THE REST OF THE WEEK (time, not heat)
   awake and not working   driver 32 h/week (2 home days, before travel to the truck: UNKNOWN) | desk 67 h/week
@@ -42,14 +44,16 @@ THE RELIABILITY ACCOUNT: every hour and every cycle spends equipment life
   condensation comes and goes with each on and off; the truck cools at every delivery and heats again at
   start-up, compounding over the drops in a day; using the heat now spends it for the night it is needed
   drops per day: UNKNOWN (shown for 4, 8, 12 to see the shape; not her numbers)
-  deep winter  -50..-20 F     cycle   120 K | damage per cycle x 5.8 of a 50 K cycle | cold surfaces below the cab's dew point (4 C): yes
-                              cycles/week at 4, 8, 12 drops/day x 5 days: 20, 40, 60 -> x  115, x  230, x  346 50-K-cycle equivalents
-  winter        -20..20 F     cycle   100 K | damage per cycle x 4.0 of a 50 K cycle | cold surfaces below the cab's dew point (4 C): yes
-                              cycles/week at 4, 8, 12 drops/day x 5 days: 20, 40, 60 -> x   80, x  160, x  240 50-K-cycle equivalents
-  shoulder       20..50 F     cycle    82 K | damage per cycle x 2.7 of a 50 K cycle | cold surfaces below the cab's dew point (4 C): yes
-                              cycles/week at 4, 8, 12 drops/day x 5 days: 20, 40, 60 -> x   54, x  108, x  161 50-K-cycle equivalents
+  deep winter  -50..-20 F     cycle   120 K | damage per cycle x 5.3 (SnPb, n 1.9) to x10.2 (SAC305, n 2.65) of a 50 K cycle | condensation on a cold board: possible (needs the board's own temperature)
+                              cycles/week at 4, 8, 12 drops/day x 5 days: 20, 40, 60 -> x  106, x  211, x  317 50-K-cycle equivalents (SnPb)
+  winter        -20..20 F     cycle   100 K | damage per cycle x 3.7 (SnPb, n 1.9) to x 6.3 (SAC305, n 2.65) of a 50 K cycle | condensation on a cold board: possible (needs the board's own temperature)
+                              cycles/week at 4, 8, 12 drops/day x 5 days: 20, 40, 60 -> x   75, x  149, x  224 50-K-cycle equivalents (SnPb)
+  shoulder       20..50 F     cycle    82 K | damage per cycle x 2.6 (SnPb, n 1.9) to x 3.7 (SAC305, n 2.65) of a 50 K cycle | condensation on a cold board: possible (needs the board's own temperature)
+                              cycles/week at 4, 8, 12 drops/day x 5 days: 20, 40, 60 -> x   51, x  102, x  154 50-K-cycle equivalents (SnPb)
   cycle depth assumes a full cold soak; a short drop cools only partway (how far, per stop length: UNKNOWN);
-  the n = 2 exponent is a typical solder-fatigue value [NC]; the multipliers show shape, not a life
+  exponents: SnPb about 1.9, SAC305 about 2.65 (Indus, WO-X16; NASA PEM guidelines via GPT); a delta-T power
+  law is a proxy that depends on material, dwell, ramp and failure mode; 85 C coolant is not the board's
+  temperature; a service interval is not a failure life (GPT, WO-X16 A2c). Shape, not a life
 
 THE SENSOR ACCOUNT: gating sensors in series (owner, voice 2026-12-07 09:54)
   'if the sensor says ... I can't turn on the truck ... If the DEF sensor is out, I can't turn on the truck. So
@@ -57,6 +61,8 @@ THE SENSOR ACCOUNT: gating sensors in series (owner, voice 2026-12-07 09:54)
   doesn't freeze ... every added sensor in conditions like this add to the load that I have to balance'
   ('depth' in the voice transcript read as DEF, the exhaust fluid sensor: Claude's reading of the dictation)
   if each of N sensors can block a start, the truck starts only if all N read good: P(start) = r^N
+  r^N assumes the sensors fail independently (NIST series model); if they fail together (one cold soak, one
+  wet harness) the joint chance differs, and non-sensor causes are not in it (GPT, WO-X16 A2d)
   r per cold start        N=5     N=10     N=20     N=40
   0.999                 99.5%    99.0%    98.0%    96.1%
   0.995                 97.5%    95.1%    90.5%    81.8%
@@ -80,19 +86,22 @@ THE SENSOR ACCOUNT: gating sensors in series (owner, voice 2026-12-07 09:54)
 WHAT AN INSULATION UPGRADE CAN AND CANNOT DO (owner, voice 2026-12-07 09:58: 'this has a bunk heater, this
 has insulation ... that's great, but the physics of it still doesn't change')
   season                        mid U=3    U=1.5   U=0.75   U for the body alone (125 W) to hold 18 C
-  deep winter  -50..-20 F        3.51kW    1.84kW    1.00kW   none: ventilation alone exceeds the body
+  deep winter  -50..-20 F        3.51kW    1.84kW    1.00kW   none: unrecovered ventilation alone exceeds the body
   winter        -20..20 F        2.18kW    1.14kW    0.62kW   0.03 W/m2K
   shoulder       20..50 F        0.99kW    0.52kW    0.28kW   0.25 W/m2K
-  halving U halves the shell term; the ventilation term (fresh air to breathe) does not move. A cab with
-  glass, doors and seams near U 0.1 does not exist [DERIVED from the arithmetic; curtain and insulation
-  products not measured here]. Insulation lowers the bill; it does not remove the need for bought heat
+  halving U halves the shell term; the ventilation term (fresh air to breathe) does not move. No cab with
+  glass, doors and seams near U 0.1 is known here [NC: not a proof that none can exist]; heat-recovery
+  ventilation would shrink the vent term (GPT, WO-X16 A2e). Insulation lowers the bill; it does not remove
+  the need for bought heat
 
 WHEN NOTHING AROUND THE TRUCK WORKS (owner, voice 2026-12-07 09:58)
   'when I'm delivering to these areas, there's nobody that's going to come and save me ... if they are coming
   to save me, they're going to be five days ... only certain people can come and help you if you have a tire
   blowout' 
   time until help          UNKNOWN per route; owner reports up to 5 days. At -35 C the cab still needs
-                           3.4 kW: 406 kWh over 5 days, from fuel on board or the body
+                           3.4 kW net: 406 kWh over 5 days. The body cannot supply it:
+                           at 80 W it makes about 10 kWh in 120 h; the rest comes from fuel on
+                           board, or is not supplied and the cab and the person cool (GPT, WO-X16 A2f)
   contract-limited repair  only listed vendors may work on the truck: added distance and hours UNKNOWN; a
                            cost with no line on any bill (VOID, never zero)
   the downstream chain     freight that cannot reach a rural stop -> the people there are not supplied ->
@@ -105,7 +114,8 @@ WHEN NOTHING AROUND THE TRUCK WORKS (owner, voice 2026-12-07 09:58)
 WATER AND AIR
   2.5 L/day over 120 h in the box: 12.5 L carried in and back out
   3.0 L/day over 120 h in the box: 15.0 L carried in and back out
-  summer dawn at 98% RH: the ventilation alone carries 53 W of moisture to remove
+  moisture brought in by ventilation: summer day 75 W; dawn at 98% RH 54 W, which is most of the dawn's 46 W cooling need
+  the person's own moisture (breath, sweat) is not in it (Indus, GPT WO-X16)
 
 NOT MODELLED: wind; a running reefer next to the sleeper; outdoor hours during pre-trip, fuelling and
 unloading (UNKNOWN); the desk worker's commute exposure (taken as 2 h/week, [NC]); real cab geometry and U.

@@ -27,13 +27,13 @@ SOLAR_W = 600.0                    # W absorbed through glass and roof in summer
 BMR, LIGHT = 80.0, 125.0           # W
 # ---- the year (CONSTRUCTED profile: replace with station normals for the route) ----
 # (label, ambient C, relative humidity, hours of the 120-h week spent at that ambient, weeks per year)
-SEASONS = [
-    ("deep winter  -50..-20 F", -35.0, 0.70, 120, 8),
-    ("winter        -20..20 F", -15.0, 0.75, 120, 14),
-    ("shoulder       20..50 F",   3.0, 0.85, 120, 12),
-    ("mild           50..75 F",  18.0, 0.90, 120, 10),
-    ("summer day    75..100+ F", 33.0, 0.60, 60, 8),    # afternoon heat, humidity lower at peak heat
-    ("summer night/dawn  humid", 22.0, 0.98, 60, 8),    # the 98% reading comes at dawn
+SEASONS = [   # sun: W absorbed while parked; only the summer day carries it (other seasons' sun UNKNOWN, taken 0)
+    ("deep winter  -50..-20 F", -35.0, 0.70, 120, 8, 0.0),
+    ("winter        -20..20 F", -15.0, 0.75, 120, 14, 0.0),
+    ("shoulder       20..50 F",   3.0, 0.85, 120, 12, 0.0),
+    ("mild           50..75 F",  18.0, 0.90, 120, 10, 0.0),
+    ("summer day    75..100+ F", 33.0, 0.60, 60, 8, SOLAR_W),  # afternoon heat, humidity lower at peak heat
+    ("summer night/dawn  humid", 22.0, 0.98, 60, 8, 0.0),      # the 98% reading comes at dawn; no sun
 ]
 DAYS, ON_DUTY = 5, 70
 # ---- the desk (assumptions with no source in hand: [NC]) ----
@@ -47,10 +47,16 @@ YARD_TRAVEL_H = "UNKNOWN"          # h/week getting to and from the truck: not s
 BUSINESS = (9, 17)                 # the hours offices, clinics and counters are open, Mon-Fri [NC]
 
 
-def w_sat(t_c):
-    """humidity ratio at saturation, kg water / kg dry air (Magnus, 101.325 kPa)"""
-    p = 0.61094 * math.exp(17.625 * t_c / (t_c + 243.04))
-    return 0.622 * p / (101.325 - p)
+def p_sat(t_c):
+    """saturation vapour pressure, kPa (Magnus)"""
+    return 0.61094 * math.exp(17.625 * t_c / (t_c + 243.04))
+
+
+def w_air(t_c, rh):
+    """humidity ratio, kg water / kg dry air: W = 0.622 p_v / (P - p_v), p_v = RH * p_sat (ASHRAE Fundamentals
+    Ch.1; corrected from RH * W_sat after GPT, WO-X16 A2a)"""
+    pv = rh * p_sat(t_c)
+    return 0.622 * pv / (101.325 - pv)
 
 
 def t_dew(t_c, rh):
@@ -59,16 +65,20 @@ def t_dew(t_c, rh):
     return 243.04 * g / (17.625 - g)
 
 
-def load(t_out, rh_out, area):
-    """watts to add (+) or remove (-) to hold the cab; and the latent part removed in summer"""
+def load(t_out, rh_out, area, sun=0.0):
+    """watts to add (+) or remove (-) to hold the cab between 18 C (heating) and 24 C (cooling): a deadband, not a
+    switch on outdoor temperature (GPT, WO-X16 A2b). Returns (net watts, latent watts removed)."""
     m = VENT_M3_H / 3600.0 * RHO
-    if t_out < T_IN_WINTER:
-        dT = T_IN_WINTER - t_out
-        return area * U * dT + m * CP_AIR * dT - LIGHT, 0.0
-    dT = t_out - T_IN_SUMMER
-    sensible = area * U * dT + m * CP_AIR * dT + LIGHT + SOLAR_W
-    latent = m * max(0.0, rh_out * w_sat(t_out) - RH_IN * w_sat(T_IN_SUMMER)) * H_FG
-    return -(sensible + latent), latent
+    k = area * U + m * CP_AIR
+    gains = LIGHT + sun
+    heat = k * (T_IN_WINTER - t_out) - gains
+    if heat > 0:
+        return heat, 0.0
+    latent = m * max(0.0, w_air(t_out, rh_out) - w_air(T_IN_SUMMER, RH_IN)) * H_FG
+    cool = k * (t_out - T_IN_SUMMER) + gains + latent
+    if cool > 0:
+        return -cool, latent
+    return 0.0, 0.0
 
 
 def main():
@@ -89,17 +99,17 @@ def main():
     print(f"  {'season':<27}{'ambient':>8}{'RH':>6}{'cab load':>10}{'latent':>8}{'h/yr':>7}{'kWh/yr':>9}"
           f"{'desk W':>14}")
     tot = 0.0
-    for name, t, rh, h_wk, wk in SEASONS:
-        w, lat = load(t, rh, A_SHELL[1])
+    for name, t, rh, h_wk, wk, sun in SEASONS:
+        w, lat = load(t, rh, A_SHELL[1], sun)
         hrs = h_wk * wk
         kwh = abs(w) * hrs / 1000
         tot += kwh
         desk = f"{OFFICE_W_PER_M2[0]*OFFICE_M2_PER_PERSON:.0f}-{OFFICE_W_PER_M2[1]*OFFICE_M2_PER_PERSON:.0f}"
         print(f"  {name:<27}{t:7.0f}C{rh:6.0%}{w/1000:9.2f}kW{lat:7.0f}W{hrs:7d}{kwh:9.0f}{desk:>14}")
-    yr_h = sum(s[3] * s[4] for s in SEASONS)
+    yr_h = sum(x[3] * x[4] for x in SEASONS)
     print(f"  total over {yr_h} h in the box: {tot:,.0f} kWh/yr moved to hold the cab (mid area)")
-    lo = sum(abs(load(t, rh, A_SHELL[0])[0]) * h * wk for _, t, rh, h, wk in SEASONS) / 1000
-    hi = sum(abs(load(t, rh, A_SHELL[2])[0]) * h * wk for _, t, rh, h, wk in SEASONS) / 1000
+    lo = sum(abs(load(t, rh, A_SHELL[0], sun)[0]) * h * wk for _, t, rh, h, wk, sun in SEASONS) / 1000
+    hi = sum(abs(load(t, rh, A_SHELL[2], sun)[0]) * h * wk for _, t, rh, h, wk, sun in SEASONS) / 1000
     print(f"  band over shell area {A_SHELL[0]:.0f}-{A_SHELL[2]:.0f} m2: {lo:,.0f}-{hi:,.0f} kWh/yr\n")
 
     print("THE DESK, SAME UNITS")
@@ -111,11 +121,13 @@ def main():
 
     print("THE BODY'S SHARE, WHEN THE HEAT IS NOT RUN")
     for name, t, rh, *_ in SEASONS:
-        if t < T_IN_WINTER:
+        if t < T_IN_WINTER - 1:
             clo = 1.8 * (33.0 - t) / BMR / 0.155
             share = LIGHT / (load(t, rh, A_SHELL[1])[0] + LIGHT)
-            print(f"  {name:<27} body covers {share:5.1%} of the cab's loss; asleep (80 W) needs about {clo:4.1f} clo")
-    print("  (winter sleeping bag 3-5 clo, expedition 6-8; at rest the body makes BMR, not working output)\n")
+            print(f"  {name:<27} body covers {share:5.1%} of the cab's gross loss; asleep (80 W) needs about {clo:4.1f} clo")
+    print("  (winter sleeping bag 3-5 clo, expedition 6-8; at rest the body makes BMR, not working output)")
+    print("  the clo figure is a dry-resistance estimate: radiation, evaporation, contact and breathing losses are not")
+    print("  in it; it is not a sleeping-bag safety rating or a survivability limit (GPT, WO-X16 A1)\n")
 
     print("THE REST OF THE WEEK (time, not heat)")
     home_days = 7 - DAYS
@@ -142,14 +154,17 @@ def main():
     for name, t, rh, *_ in SEASONS[:3]:
         dT = t_op - t
         dew_in = t_dew(T_IN_WINTER, 0.40)
-        cond = "yes" if t < dew_in else "no"
-        rel = (dT / 50.0) ** 2.0     # Coffin-Manson, damage per cycle ~ dT^n, n about 2 for solder [NC]
-        print(f"  {name:<27} cycle {dT:5.0f} K | damage per cycle x{rel:4.1f} of a 50 K cycle | cold surfaces below the"
-              f" cab's dew point ({dew_in:.0f} C): {cond}")
+        cond = "possible" if t < dew_in else "no"
+        rel = (dT / 50.0) ** 1.9     # Norris-Landzberg / Coffin-Manson proxy, n 1.9 (SnPb solder)
+        rel_sac = (dT / 50.0) ** 2.65  # n 2.65 for SAC305 lead-free solder (Indus, WO-X16 A)
+        print(f"  {name:<27} cycle {dT:5.0f} K | damage per cycle x{rel:4.1f} (SnPb, n 1.9) to x{rel_sac:4.1f} (SAC305,"
+              f" n 2.65) of a 50 K cycle | condensation on a cold board: {cond} (needs the board's own temperature)")
         print(f"  {'':<27} cycles/week at 4, 8, 12 drops/day x {DAYS} days: {4*DAYS}, {8*DAYS}, {12*DAYS}"
-              f" -> x{4*DAYS*rel:5.0f}, x{8*DAYS*rel:5.0f}, x{12*DAYS*rel:5.0f} 50-K-cycle equivalents")
+              f" -> x{4*DAYS*rel:5.0f}, x{8*DAYS*rel:5.0f}, x{12*DAYS*rel:5.0f} 50-K-cycle equivalents (SnPb)")
     print("  cycle depth assumes a full cold soak; a short drop cools only partway (how far, per stop length: UNKNOWN);")
-    print("  the n = 2 exponent is a typical solder-fatigue value [NC]; the multipliers show shape, not a life")
+    print("  exponents: SnPb about 1.9, SAC305 about 2.65 (Indus, WO-X16; NASA PEM guidelines via GPT); a delta-T power")
+    print("  law is a proxy that depends on material, dwell, ramp and failure mode; 85 C coolant is not the board's")
+    print("  temperature; a service interval is not a failure life (GPT, WO-X16 A2c). Shape, not a life")
     print()
     print("THE SENSOR ACCOUNT: gating sensors in series (owner, voice 2026-12-07 09:54)")
     print("  'if the sensor says ... I can't turn on the truck ... If the DEF sensor is out, I can't turn on the truck. So")
@@ -157,6 +172,8 @@ def main():
     print("  doesn't freeze ... every added sensor in conditions like this add to the load that I have to balance'")
     print("  ('depth' in the voice transcript read as DEF, the exhaust fluid sensor: Claude's reading of the dictation)")
     print("  if each of N sensors can block a start, the truck starts only if all N read good: P(start) = r^N")
+    print("  r^N assumes the sensors fail independently (NIST series model); if they fail together (one cold soak, one")
+    print("  wet harness) the joint chance differs, and non-sensor causes are not in it (GPT, WO-X16 A2d)")
     print(f"  {'r per cold start':<18}" + "".join(f"{'N='+str(n):>9}" for n in (5, 10, 20, 40)))
     for r in (0.999, 0.995, 0.99, 0.98):
         print(f"  {r:<18}" + "".join(f"{r**n:9.1%}" for n in (5, 10, 20, 40)))
@@ -184,11 +201,12 @@ def main():
         for u in (3.0, 1.5, 0.75):
             cells.append(f"{(u * A_SHELL[1] * dT + m * dT) / 1000:8.2f}kW")
         u_need = (LIGHT - m * dT) / (A_SHELL[1] * dT)
-        need = f"{u_need:.2f} W/m2K" if u_need > 0 else "none: ventilation alone exceeds the body"
+        need = f"{u_need:.2f} W/m2K" if u_need > 0 else "none: unrecovered ventilation alone exceeds the body"
         print(f"  {name:<27}{cells[0]:>10}{cells[1]:>9}{cells[2]:>9}   {need}")
-    print("  halving U halves the shell term; the ventilation term (fresh air to breathe) does not move. A cab with")
-    print("  glass, doors and seams near U 0.1 does not exist [DERIVED from the arithmetic; curtain and insulation")
-    print("  products not measured here]. Insulation lowers the bill; it does not remove the need for bought heat\n")
+    print("  halving U halves the shell term; the ventilation term (fresh air to breathe) does not move. No cab with")
+    print("  glass, doors and seams near U 0.1 is known here [NC: not a proof that none can exist]; heat-recovery")
+    print("  ventilation would shrink the vent term (GPT, WO-X16 A2e). Insulation lowers the bill; it does not remove")
+    print("  the need for bought heat\n")
 
     print("WHEN NOTHING AROUND THE TRUCK WORKS (owner, voice 2026-12-07 09:58)")
     print("  'when I'm delivering to these areas, there's nobody that's going to come and save me ... if they are coming")
@@ -196,7 +214,9 @@ def main():
     print("  blowout' ")
     w35 = load(-35.0, 0.7, A_SHELL[1])[0]
     print(f"  time until help          UNKNOWN per route; owner reports up to 5 days. At -35 C the cab still needs")
-    print(f"                           {w35/1000:.1f} kW: {w35*120/1000:,.0f} kWh over 5 days, from fuel on board or the body")
+    print(f"                           {w35/1000:.1f} kW net: {w35*120/1000:,.0f} kWh over 5 days. The body cannot supply it:")
+    print(f"                           at 80 W it makes about {BMR*120/1000:.0f} kWh in 120 h; the rest comes from fuel on")
+    print("                           board, or is not supplied and the cab and the person cool (GPT, WO-X16 A2f)")
     print("  contract-limited repair  only listed vendors may work on the truck: added distance and hours UNKNOWN; a")
     print("                           cost with no line on any bill (VOID, never zero)")
     print("  the downstream chain     freight that cannot reach a rural stop -> the people there are not supplied ->")
@@ -209,7 +229,10 @@ def main():
     print("WATER AND AIR")
     for lpd in (2.5, 3.0):
         print(f"  {lpd} L/day over {DAYS*24} h in the box: {lpd*DAYS:.1f} L carried in and back out")
-    print(f"  summer dawn at 98% RH: the ventilation alone carries {load(22, 0.98, 21)[1]:.0f} W of moisture to remove")
+    d_net, d_lat = load(22, 0.98, A_SHELL[1])
+    print(f"  moisture brought in by ventilation: summer day {load(33, 0.60, A_SHELL[1], SOLAR_W)[1]:.0f} W; dawn at 98% RH"
+          f" {d_lat:.0f} W, which is most of the dawn's {abs(d_net):.0f} W cooling need")
+    print("  the person's own moisture (breath, sweat) is not in it (Indus, GPT WO-X16)")
     print("\nNOT MODELLED: wind; a running reefer next to the sleeper; outdoor hours during pre-trip, fuelling and")
     print("unloading (UNKNOWN); the desk worker's commute exposure (taken as 2 h/week, [NC]); real cab geometry and U.")
 

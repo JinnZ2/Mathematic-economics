@@ -16,7 +16,7 @@ amount of my constraints."
 hours in the workplace           120 h/week (70 on duty, 50 off duty   40 h/week
                                  in the same box)
 climate held                     -50 F to 100+ F, humid unless frozen  building, about 21 C
-heat moved per year (mid)        about 9,300 kWh (8,200-10,500 over    1,560-3,120 kWh at design load all
+heat moved per year (mid)        about 8,600 kWh (7,500-9,800 over     1,560-3,120 kWh at design load all
                                  the shell-area band)                  hours (an upper bound) [NC]
 who pays                         fuel for the truck, or the body when  the building's bill
                                  the heat is not run
@@ -65,6 +65,14 @@ afternoon, at different hours); and the time account.
 
 Added after the owner's voice note (09:53): the reliability account, thermal cycles per drop, condensation on
 each cold start, heater hours as a spent reserve. Drops per day are UNKNOWN; 4, 8, 12 are shown only for the shape.
+
+Corrected after WO-X16 (GPT, Indus, Grok): heating 18 C and cooling 24 C now a deadband, not a switch on outdoor
+temperature; sun only on summer days; humidity ratio from vapour pressure (ASHRAE Fundamentals Ch.1); solder exponent
+shown for SnPb 1.9 and SAC305 2.65 (lead-free roughly 1.75x more damage per deep cycle); condensation on a board
+"possible", needing the board's own temperature; r^N marked as an independence assumption; the five-day wait's heat
+marked as fuel or an unsupplied deficit, not "the body" (80 W makes about 10 kWh in 120 h); the clo figure marked as
+a dry-resistance estimate, not a safety rating; "no cab near U 0.1 is known here", not "does not exist". The year
+total moved from about 9,300 to about 8,600 kWh.
 
 Not modelled: wind; a running reefer beside the sleeper; outdoor hours at pre-trip, fuelling and unloading (UNKNOWN);
 travel to the truck (UNKNOWN); whether a float route's home days are known far enough ahead to book (UNKNOWN); real
