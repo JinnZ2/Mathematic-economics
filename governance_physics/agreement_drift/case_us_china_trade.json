@@ -151,12 +151,12 @@
     },
     {
      "party": "China",
-     "drift": "UNKNOWN",
+     "drift": "NOT_A_PARTY",
      "cause": "NOT_APPLICABLE",
      "now": "",
      "since": "",
-     "source": "",
-     "status": "CARRIED",
+     "source": "the term is US domestic delegation of tariff power (see T5 source: Supreme Court on IEEPA)",
+     "status": "DERIVED",
      "note": "the term is internal to the US; China's equivalent (who may set tariffs) is a separate slot not yet made",
      "power_to_hold": "UNKNOWN"
     }

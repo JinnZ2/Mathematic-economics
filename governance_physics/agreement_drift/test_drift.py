@@ -12,7 +12,7 @@ class Drift(unittest.TestCase):
         self.assertEqual(errs, [])
         kinds = {r["term"]: r["kind"] for r in rep}
         self.assertEqual(kinds["T1_dispute_appeals"], "OPEN (other side UNKNOWN)")
-        self.assertEqual(kinds["T3_export_buildup"], "OPEN")
+        self.assertEqual(kinds["T3_export_buildup"], "NO_BASELINE")
 
     def test_missing_party_row_refused(self):
         c = copy.deepcopy(CASE); c["terms"][0]["rows"].pop(1)
@@ -44,10 +44,10 @@ class Drift(unittest.TestCase):
         self.assertTrue(drift.check(c)[0])
 
     def test_wo_x14_probes(self):
-        c = copy.deepcopy(CASE); t = c["terms"][-1]; t["referent"] = "UNKNOWN"
+        c = copy.deepcopy(CASE); t = c["terms"][0]; t["referent"] = "UNKNOWN"
         for r in t["rows"]:
             r.update(drift="DRIFTED", cause="UNKNOWN", source="x")
-        self.assertEqual(drift.check(c)[1][-1]["kind"], "OPEN (referent UNKNOWN)")          # B01
+        self.assertEqual(drift.check(c)[1][0]["kind"], "OPEN (referent UNKNOWN)")           # B01
         c = copy.deepcopy(CASE); c["terms"][0]["rows"].insert(0, dict(c["terms"][0]["rows"][0]))
         self.assertTrue(any("duplicate rows" in e for e in drift.check(c)[0]))               # B02
         c = copy.deepcopy(CASE); t = c["terms"][-1]; t["referent"] = "SAME"
@@ -58,6 +58,23 @@ class Drift(unittest.TestCase):
         self.assertTrue(drift.check(c)[0])                                                  # B04
         c = copy.deepcopy(CASE); c["terms"][0]["rows"][1].update(drift="DRIFTED", source="UNKNOWN", status="CARRIED")
         self.assertTrue(any("needs a source" in e for e in drift.check(c)[0]))
+
+    def test_wo_x14_indus(self):
+        rep = {r["term"]: r["kind"] for r in drift.check(CASE)[1]}
+        self.assertEqual(rep["T3_export_buildup"], "NO_BASELINE")                           # D3
+        self.assertEqual(rep["T6_overcapacity_term"], "NO_BASELINE + NOT_COMPARABLE")
+        c = copy.deepcopy(CASE); c["terms"][1]["rows"][0]["cause"] = "NOT_APPLICABLE"
+        self.assertTrue(any("drift UNKNOWN with a cause" in e for e in drift.check(c)[0]))  # D4
+        c = copy.deepcopy(CASE); c["terms"][1]["rows"][0]["status"] = "UNKNOWN"
+        self.assertEqual(drift.check(c)[0], [])                                             # D5
+        c = copy.deepcopy(CASE); c["parties"] = ["US"]
+        for t in c["terms"]:
+            t["rows"] = [r for r in t["rows"] if r["party"] == "US"]
+        self.assertEqual(drift.check(c)[0], [])                                             # D6
+        c = copy.deepcopy(CASE); t = c["terms"][0]; t["referent"] = "SAME"
+        for r in t["rows"]:
+            r.update(drift="DRIFTED", cause="REACTION_TO_OTHER", source="x", measure="m")
+        self.assertEqual(drift.check(c)[1][0]["kind"], "MUTUAL_REACTION")                   # spiral vs collision
 
     def test_bad_cause_refused(self):
         c = copy.deepcopy(CASE); c["terms"][0]["rows"][0]["cause"] = "BLAME"

@@ -4,6 +4,46 @@
 Status: first pass, 2026-12-07, by Claude (Opus 5.5), read through a fetch tool (CARRIED); CORRECTED the same day
 by GPT's WO-X14 part E (primary text, below). Co-authored.
 
+## Second correction (Indus, WO-X14 E; read through quoting sources, labelled PROVISIONAL where the order routed the
+## item to Kimi or GPT)
+
+```text
+Pettis separates it, then does not keep it
+  separates   FT 2024-04-29: "Excess Chinese capacity in targeted industrial sectors is one area of contention.
+              Excess Chinese savings driven by the suppression of domestic demand is another issue. These two points
+              of contention are very different but analysts and policymakers on either side seem to confuse the two."
+  does not    Top Traders Unplugged 2026-06-17 (speaking): "It's only when you have very high levels of income
+              inequality ... that you end up with problems of excess capacity and trade imbalances" (the word names
+              the M2 outcome); Trade Wars Are Class Wars (2020), ch.1: "the resulting excess capacity discourages new
+              investment" (same book also uses it for US utilization)
+  Indus       "His separation is a one-piece distinction, not a position."
+in Chinese (E4, PROVISIONAL; Kimi's native run pending)
+  2024        FT中文网 title: 《中国的问题是储蓄过剩，而非产能过剩》 "China's problem is excess savings, not overcapacity";
+              summary: China's dominance in some manufacturing "is entirely consistent with free trade and comparative
+              advantage", the global problem is excess savings → 储蓄过剩 carries his M2; the distinction reaches
+              Chinese readers in the title
+  2009        Carnegie Chinese site 2009-05-12 and FT中文网 2009-12-14 rendered his mechanism as 过剩产能 / 产能过剩:
+              the Chinese rendering tracked his own shift
+  definition  a Chinese-language text where he defines the term: NOT_FOUND
+Chinese rebuttal (E3, one article, not a survey)
+  names M2    《需求约束下中国经济增长驱动力的政治经济学审视》, 中山大学学报 2026, DOI 10.11714/jsysu.sse.202601018: defines the
+              foreign claim as domestic capacity above domestic demand (citing Klein & Pettis 2020)
+  answers M1  "更能够准确反映是否存在产能过剩的指标是产能利用率" (capacity utilization is the more accurate indicator); Guo et al.
+              (2025): no generalised overcapacity → the M2 claim answered with M1 evidence, as predicted
+USTR (E1)    the China report (2026-11-25, Section F) says it outright: governments "at times refer to as 'overcapacity,'
+              without reaching consensus on the precise meaning of the terms"; its own term is M4 (counterfactual,
+              Blonigen and Wilson 2010); Pettis's mechanism appears as one indicium (low household consumption share).
+              USTR's initiation notice also cites China's capacity utilization (74.4% in 2025, 75% in 2024): M1 used as
+              an indicium while M4 is the test, so a utilization rebuttal does not meet it (quoted via IELP 2026-11-27;
+              the PDF not opened by Indus; GPT read p45 and p57 directly)
+where the gap sits (DERIVED from both returns)
+  USTR        states that the word has no agreed meaning, defines its own; does not say at the Pettis citation that
+              its term (M4) is not his (M2)
+  Pettis      drew the line once (2024), and uses the word for M2 and for utilization elsewhere
+  rebuttals   name M2, answer with M1
+  so          each link in the chain is partly right, and the chain as a whole carries three meanings under one word
+```
+
 ## Correction first (GPT, WO-X14 E; first pass kept below)
 
 ```text
@@ -17,7 +57,8 @@ books                              The Great Rebalancing (2013) p92-93 and Trade
                                    p78: mechanism and utilization uses both appear; a formal definition NONE_FOUND in the
                                    passages read (third-party transcriptions, not page scans)
 he does NOT, in what was read      separate M1 numeric utilization thresholds or M3 global physical need explicitly
-USTR's report                      published 2026-11-25 (not 11-13). fn136 quotes Pettis for a mechanism ("If consumption is
+USTR's report                      published 2026-11-25 (not 11-13; 2026-11-13 matches the National Trade Estimate
+                                   report's update date, a different document, per Indus). fn136 quotes Pettis for a mechanism ("If consumption is
                                    taxed and production is subsidized, net exports are likely to rise"), not a definition.
                                    The report has its own definition at p57: capacity or production "in excess of what would
                                    result under market conditions", caused or sustained by government action. That is a

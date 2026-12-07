@@ -19,10 +19,10 @@ the term is a crossing. It gives no verdict on any party and never totals blame.
 import json
 import sys
 
-DRIFT = {"HELD", "DRIFTED", "UNKNOWN"}
+DRIFT = {"HELD", "DRIFTED", "UNKNOWN", "NOT_A_PARTY"}   # NOT_A_PARTY: GPT (membership), Indus (WO-X14 D4)
 CAUSE = {"MISUNDERSTANDING", "GOAL_CHANGED", "OUTSIDE_SHOCK", "TERM_MEANING_SHIFTED",
          "CAPACITY_LOST", "REACTION_TO_OTHER", "NOT_APPLICABLE", "UNKNOWN"}
-STATUS = {"OBSERVED", "DERIVED", "PROPOSED", "CARRIED"}
+STATUS = {"OBSERVED", "DERIVED", "PROPOSED", "CARRIED", "UNKNOWN"}   # UNKNOWN is a state (P3; Indus D5)
 # term-identity gate (Indus, WO-X13 part E): do both parties mean the same thing by the term?
 REFERENT = {"SAME", "DIFFERENT", "UNKNOWN"}
 ROW_KEYS = {"party", "drift", "cause", "now", "since", "source", "status"}
@@ -40,8 +40,8 @@ def check(case):
     """Return (errors, report). errors non-empty = case refused."""
     errs = []
     parties = case.get("parties") or []
-    if len(parties) < 2:
-        errs.append("a case needs at least two parties")
+    if len(parties) < 1:
+        errs.append("a case needs at least one party (one party = drift from its own commitment; never a crossing)")
     report = []
     if not case.get("terms"):
         errs.append("a case with no terms measures nothing; write NOT_RUN instead of an empty case (GPT, WO-X14 B04)")
@@ -77,6 +77,11 @@ def check(case):
                 errs.append(f"{tid}/{p}: HELD with a cause")
             if r.get("drift") == "DRIFTED" and r.get("cause") == "NOT_APPLICABLE":
                 errs.append(f"{tid}/{p}: DRIFTED needs a cause or UNKNOWN")
+            if r.get("drift") == "UNKNOWN" and r.get("cause") not in ("UNKNOWN",):
+                errs.append(f"{tid}/{p}: drift UNKNOWN with a cause {r.get('cause')!r}; a cause needs a known drift "
+                            "(or mark the party NOT_A_PARTY) (Indus, WO-X14 D4)")
+            if r.get("drift") == "NOT_A_PARTY" and r.get("cause") != "NOT_APPLICABLE":
+                errs.append(f"{tid}/{p}: NOT_A_PARTY takes cause NOT_APPLICABLE")
             if r.get("status") not in STATUS:
                 errs.append(f"{tid}/{p}: status {r.get('status')!r}")
             if r.get("power_to_hold", "UNKNOWN") not in POWER:
@@ -90,12 +95,20 @@ def check(case):
             ms = {str(rows.get(p, {}).get("measure", "")).strip().lower() for p in parties}
             if len(ms) > 1:
                 errs.append(f"{tid}: referent SAME but the rows measure different things {sorted(ms)}")
+        members = [p for p in parties if rows.get(p, {}).get("drift") != "NOT_A_PARTY"]
+        no_baseline = _no_source(t.get("agreed"))
         drifted = [p for p in parties if rows.get(p, {}).get("drift") == "DRIFTED"]
-        unknown = [p for p in parties if rows.get(p, {}).get("drift", "UNKNOWN") == "UNKNOWN"]
-        if ref == "DIFFERENT":
+        mutual = len(drifted) >= 2 and all(rows[p].get("cause") == "REACTION_TO_OTHER" for p in drifted)
+        unknown = [p for p in members if rows.get(p, {}).get("drift", "UNKNOWN") == "UNKNOWN"]
+        if no_baseline:
+            # nothing agreed is known, so nothing to drift from (Indus, WO-X14 D3); both reasons shown
+            kind = "NO_BASELINE + NOT_COMPARABLE" if ref == "DIFFERENT" else "NO_BASELINE"
+        elif ref == "DIFFERENT":
             kind = "NOT_COMPARABLE"
         elif ref == "UNKNOWN" and len(drifted) >= 2:
             kind = "OPEN (referent UNKNOWN)"   # a crossing needs the same thing on both sides (GPT, WO-X14 B01)
+        elif len(drifted) >= 2 and mutual:
+            kind = "MUTUAL_REACTION"   # each drift a reaction to the other: the spiral (Indus, WO-X14)
         elif len(drifted) >= 2:
             kind = "CROSSING"
         elif drifted and unknown:
@@ -119,13 +132,13 @@ def render(case, report):
     for r in report:
         cells = "  ".join(f"{p}={d}/{c}" for p, (d, c) in r["rows"].items())
         out.append(f"{r['term']:<{w}}  {r['kind']:<26}  {cells}")
-        if r["kind"] == "CROSSING":
+        if r["kind"] in ("CROSSING", "MUTUAL_REACTION"):
             out.append(" " * (w + 2) + "power to hold: " + "  ".join(f"{p}={v}" for p, v in r["power"].items())
                        + "  (a crossing is not an even split of fault; Aisha, WO-X14)")
     kinds = {}
     for r in report:
         kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1
-    nc = kinds.get("NOT_COMPARABLE", 0)
+    nc = sum(1 for r in report if r["referent"] == "DIFFERENT")
     out += ["", f"excluded as NOT_COMPARABLE (parties mean different things by the term): {nc}"]
     out += ["", "terms by kind (count rule: one per term; no blame total): "
             + json.dumps(kinds, sort_keys=True)]
