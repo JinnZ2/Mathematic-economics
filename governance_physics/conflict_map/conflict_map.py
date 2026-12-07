@@ -58,8 +58,9 @@ def check(case):
             errs.append(f"{cid}: claims for {sorted(names)} but parties are {sorted(parties)} (one per party, exactly)")
         # a motive word in the contention is refused; in a claim it is allowed only as a party's own words, marked
         # attributed: true, with that party's source (the escape the message names now works: Kimi, GPT, WO-X17)
+        # the goal field is scanned too (Kimi, WO-X18 A4: a listed motive word in the required goal passed)
         text = str(c.get("stated_as", "")) + " " + " ".join(
-            str(r.get("claim", "")) for r in c.get("claims", [])
+            str(r.get("claim", "")) + " " + str(r.get("goal", "")) for r in c.get("claims", [])
             if not (r.get("attributed") is True and isinstance(r.get("source"), str) and not _unk(r.get("source"))))
         hit = [w for w in MOTIVE_WORDS if w in text.lower()]
         if hit:

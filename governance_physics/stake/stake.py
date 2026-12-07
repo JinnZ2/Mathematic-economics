@@ -131,7 +131,12 @@ def check(case):
                 pass   # reported above
             if any(not _unk(loop.get(f)) for f in LOOP_FIELDS) and _no_src(loop.get("source")):
                 errs.append(f"{at}: a filled loop value needs loop.source")
-            text = " ".join(str(v) for v in (s.get("what"), s.get("basis"), loop.get("note"))).lower()
+            extra = sorted(set(loop) - set(LOOP_FIELDS) - {"source", "note", "error_borne_who"})
+            if extra:
+                errs.append(f"{at}: loop has keys the checker does not read {extra}; an unread field can carry an "
+                            "unsourced claim (Kimi, WO-X18 B1b)")
+            text = " ".join(str(v) for v in (s.get("what"), s.get("basis"), loop.get("note"),
+                                             loop.get("error_borne_who"))).lower()   # Kimi, WO-X18 B1a
             hit = [w for w in MOTIVE_WORDS if w in text]
             if hit:
                 errs.append(f"{at}: reads a motive {hit}; record the fact, not the why")
