@@ -41,6 +41,20 @@ gating sensors in series         start only if all N read good: r^N;   a failed 
                                  start 67% [illustrative]; a failed
                                  start in deep cold leaves the person
                                  to supply the heat
+insulation upgrade               halving U halves the shell term at    not applicable
+                                 most; fresh air is untouched; at -35 C
+                                 breathing air alone takes more heat
+                                 than the body makes, so no insulation
+                                 lets the body hold the cab
+time until help                  UNKNOWN per route; up to 5 days       minutes, in town
+                                 (owner); at -35 C about 400 kWh over
+                                 5 days, from fuel on board or the body
+contract-limited repair          only listed vendors: added distance   facilities staff on site
+                                 and hours UNKNOWN; VOID, never zero
+the downstream chain             no delivery -> rural workforce not    not applicable
+                                 supplied -> mines, mills, timber and
+                                 farms lose their operators; which
+                                 inputs come from rural areas: UNKNOWN
 ```
 
 What this corrects in the as-received page (`../as_received_cab/AUDIT_2026-12-07.md`): the year is seasons, not

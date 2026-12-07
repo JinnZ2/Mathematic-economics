@@ -77,6 +77,31 @@ THE SENSOR ACCOUNT: gating sensors in series (owner, voice 2026-12-07 09:54)
   desk equivalent: building plant runs near steady state; no daily cold-soak cycle on the occupant's
   equipment; its wear is on the building's maintenance budget, not the occupant's night
 
+WHAT AN INSULATION UPGRADE CAN AND CANNOT DO (owner, voice 2026-12-07 09:58: 'this has a bunk heater, this
+has insulation ... that's great, but the physics of it still doesn't change')
+  season                        mid U=3    U=1.5   U=0.75   U for the body alone (125 W) to hold 18 C
+  deep winter  -50..-20 F        3.51kW    1.84kW    1.00kW   none: ventilation alone exceeds the body
+  winter        -20..20 F        2.18kW    1.14kW    0.62kW   0.03 W/m2K
+  shoulder       20..50 F        0.99kW    0.52kW    0.28kW   0.25 W/m2K
+  halving U halves the shell term; the ventilation term (fresh air to breathe) does not move. A cab with
+  glass, doors and seams near U 0.1 does not exist [DERIVED from the arithmetic; curtain and insulation
+  products not measured here]. Insulation lowers the bill; it does not remove the need for bought heat
+
+WHEN NOTHING AROUND THE TRUCK WORKS (owner, voice 2026-12-07 09:58)
+  'when I'm delivering to these areas, there's nobody that's going to come and save me ... if they are coming
+  to save me, they're going to be five days ... only certain people can come and help you if you have a tire
+  blowout' 
+  time until help          UNKNOWN per route; owner reports up to 5 days. At -35 C the cab still needs
+                           3.4 kW: 406 kWh over 5 days, from fuel on board or the body
+  contract-limited repair  only listed vendors may work on the truck: added distance and hours UNKNOWN; a
+                           cost with no line on any bill (VOID, never zero)
+  the downstream chain     freight that cannot reach a rural stop -> the people there are not supplied ->
+                           the mine, the mill, the timber and farm operations, their repair and their software
+                           lose the people who run them. Which raw materials come from the areas served:
+                           UNKNOWN in this file; the question to ask of every supply-chain account is
+                           whether any of its inputs come from rural areas, and if yes, whether the rural
+                           delivery leg is in it
+
 WATER AND AIR
   2.5 L/day over 120 h in the box: 12.5 L carried in and back out
   3.0 L/day over 120 h in the box: 15.0 L carried in and back out

@@ -174,6 +174,38 @@ def main():
     print("  desk equivalent: building plant runs near steady state; no daily cold-soak cycle on the occupant's")
     print("  equipment; its wear is on the building's maintenance budget, not the occupant's night\n")
 
+    print("WHAT AN INSULATION UPGRADE CAN AND CANNOT DO (owner, voice 2026-12-07 09:58: 'this has a bunk heater, this")
+    print("has insulation ... that's great, but the physics of it still doesn't change')")
+    print(f"  {'season':<27}{'mid U=3':>10}{'U=1.5':>9}{'U=0.75':>9}   U for the body alone (125 W) to hold 18 C")
+    m = VENT_M3_H / 3600.0 * RHO * CP_AIR
+    for name, t, rh, *_ in SEASONS[:3]:
+        dT = T_IN_WINTER - t
+        cells = []
+        for u in (3.0, 1.5, 0.75):
+            cells.append(f"{(u * A_SHELL[1] * dT + m * dT) / 1000:8.2f}kW")
+        u_need = (LIGHT - m * dT) / (A_SHELL[1] * dT)
+        need = f"{u_need:.2f} W/m2K" if u_need > 0 else "none: ventilation alone exceeds the body"
+        print(f"  {name:<27}{cells[0]:>10}{cells[1]:>9}{cells[2]:>9}   {need}")
+    print("  halving U halves the shell term; the ventilation term (fresh air to breathe) does not move. A cab with")
+    print("  glass, doors and seams near U 0.1 does not exist [DERIVED from the arithmetic; curtain and insulation")
+    print("  products not measured here]. Insulation lowers the bill; it does not remove the need for bought heat\n")
+
+    print("WHEN NOTHING AROUND THE TRUCK WORKS (owner, voice 2026-12-07 09:58)")
+    print("  'when I'm delivering to these areas, there's nobody that's going to come and save me ... if they are coming")
+    print("  to save me, they're going to be five days ... only certain people can come and help you if you have a tire")
+    print("  blowout' ")
+    w35 = load(-35.0, 0.7, A_SHELL[1])[0]
+    print(f"  time until help          UNKNOWN per route; owner reports up to 5 days. At -35 C the cab still needs")
+    print(f"                           {w35/1000:.1f} kW: {w35*120/1000:,.0f} kWh over 5 days, from fuel on board or the body")
+    print("  contract-limited repair  only listed vendors may work on the truck: added distance and hours UNKNOWN; a")
+    print("                           cost with no line on any bill (VOID, never zero)")
+    print("  the downstream chain     freight that cannot reach a rural stop -> the people there are not supplied ->")
+    print("                           the mine, the mill, the timber and farm operations, their repair and their software")
+    print("                           lose the people who run them. Which raw materials come from the areas served:")
+    print("                           UNKNOWN in this file; the question to ask of every supply-chain account is")
+    print("                           whether any of its inputs come from rural areas, and if yes, whether the rural")
+    print("                           delivery leg is in it\n")
+
     print("WATER AND AIR")
     for lpd in (2.5, 3.0):
         print(f"  {lpd} L/day over {DAYS*24} h in the box: {lpd*DAYS:.1f} L carried in and back out")
