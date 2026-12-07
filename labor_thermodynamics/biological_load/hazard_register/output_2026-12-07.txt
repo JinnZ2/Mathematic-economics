@@ -35,7 +35,7 @@ OPTICAL_RADIATION
 SUPPLY
   H6   body mass lost as water                              [PHYSI NC_CLAUDE] YES    WORKER    | UNKNOWNUNKNOWN  
   H7   energy intake against expenditure over days          [PHYSI UNKNOWN  ] YES    WORKER    | UNKNOWNUNKNOWN  
-  H43  no drinking water supplied at the workplace (H6 is t [PHYSI UNKNOWN  ] YES    WORKER    | UNKNOWNUNKNOWN  
+  H43  no drinking water supplied at the workplace (H6 is t [PHYSI UNKNOWN  ] YES    WORKER    | UNKNOWNEMPLOYER 
   H44  no food access during the shift                      [PHYSI UNKNOWN  ] YES    WORKER    | UNKNOWNUNKNOWN  
   H45  no shelter from weather during breaks                [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
   H46  no secure parking or rest place                      [LEGAL UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
