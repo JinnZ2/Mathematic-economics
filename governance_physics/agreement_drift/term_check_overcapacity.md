@@ -129,7 +129,10 @@ MOFCOM 所谓 "so-called"        contests the US charge (Kimi, 2026-03-13); a di
                               dictionary meaning
 ```
 
-## Pettis in Chinese, in his own voice (WO-X17 part B: Kimi first, Indus beside it)
+## Pettis in Chinese: translated and mediated voices (WO-X17 part B: Kimi first, Indus beside it)
+
+(Title was "in his own voice"; no Chinese text by him exists in what was read, so the title said more than the
+body: GPT, WO-X18.)
 
 ```text
 read depth   no text written by him in Chinese was found by either family; every Chinese piece is a translation his
@@ -143,7 +146,8 @@ sources      the two families read largely DIFFERENT pieces (Kimi: YaleGlobal 20
 the words    one concept, at least seven Chinese carriers, by translator and date (Kimi + Indus):
                储蓄过剩 (2024 title) · 过剩储蓄 (2016) · 储蓄的不平衡 (2021) · 过剩产能 (2009) · 生产能力过剩 (2009,
                Carnegie; Indus) · 生产过剩 (2009 YaleGlobal summary; Kimi; not located by Indus) · 产能过剩 (2009-12-14
-               as the problem he addresses, Indus; 2024 as the pole he denies, both) · 结构性问题 (2025, Guancha)
+               as the problem he addresses, Indus; 2024 as the pole he denies, both) · 结构性问题 (2025, Guancha; "structural problem", generic, not
+               necessarily a rendering of either excess: GPT, WO-X18)
              "one word in English and three in Chinese" was an undercount (Kimi)
 separation   drawn once in Chinese, as in English: the 2024 FT中文网 title "中国的问题是储蓄过剩，而非产能过剩"; standfirst
              puts sector dominance under comparative advantage and the global problem under savings (both families).
@@ -156,6 +160,14 @@ audience     Chinese only: the separation as a headline, sharper than the Englis
              abstract box placed before the 2009-12-14 argument (Indus); the 2021 NBD wage-transfer interview, no
              English original located [NC] (Kimi). English only: Germany and Japan, EVs and solar, Bretton Woods in
              the 2024 column (Indus); the X threads, the books' full argument (both)
+book         ONE Chinese edition: 《大失衡：贸易、冲突和世界经济的危险前路》, 译林出版社 (Yilin), translator 王璟, 2014,
+             ISBN 9787544749169 (licence from Princeton UP). 《伟大的再平衡》 is the article-level rendering of the title
+             (Carnegie Chinese, 纽约时报中文网, getAbstract), not a second edition (Indus, WO-X18; Kimi's read pending).
+             Publisher's blurb only: 储蓄 and 消费, no 产能过剩; the book text is unread
+2024 body    FT中文网 2024-04-30 body: NONE_FOUND (paywalled; Indus, WO-X18). Title and standfirst stand
+M3 (X4)      the comparative-advantage standfirst is not an M-row at all: it denies that sector dominance is a
+             problem; it is not a claim about world demand (Indus, GPT, WO-X18); Pettis separates comparative from
+             "competitive" advantage himself (Carnegie 2024-02, via Indus, CARRIED)
 the earlier  "产能过剩 is NOT his carrier" (Kimi, WO-X14) and "FT中文网 2009-12-14 renders his mechanism as 产能过剩"
 CONFLICT     (Indus): dissolved at T4 of dispatch/DISAGREEMENT_TRIAGE.md, different texts read: the word is present in
              FT中文网 and its polarity differs by date (Indus, WO-X17); both statements stand for the texts each read

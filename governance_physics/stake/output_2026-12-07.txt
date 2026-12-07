@@ -1,24 +1,30 @@
 STAKE MAP: a cold-weather heat estimate for a sleeper cab: the occupant and a desk writer, one scale
-kinds asked of every holder, one scale: MONEY ROLE REPUTATION IDENTITY EXPOSURE CLAIM
+kinds asked of every holder, one scale: MONEY ROLE REPUTATION IDENTITY EXPOSURE CLAIM DEPENDENTS PERMISSION INHERITANCE
 
 cab occupant (field worker)
-  MONEY       minimum pay guarantee: pay does not move with the stop  [VOICE]
-              loop: rewards UNKNOWN · error on UNKNOWN · delay UNKNOWN · strength UNKNOWN · reversible UNKNOWN  -> OPEN [DERIVED]
-  ROLE        UNKNOWN (not asked or not found)
-  REPUTATION  UNKNOWN (not asked or not found)
-  IDENTITY    UNKNOWN (not asked or not found)
-  EXPOSURE    lives in the cab through -50 F nights; a wrong heat estimate is paid in body heat  [VOICE]
-              loop: rewards PHYSICAL_OUTCOME · error on HOLDER · delay UNKNOWN · strength UNKNOWN · reversible NO  -> COUPLED [DERIVED]
-  CLAIM       UNKNOWN (not asked or not found)
+  MONEY        minimum pay guarantee: pay does not move with the stop  [VOICE; DOCUMENTED]
+               loop: rewards UNKNOWN · error on UNKNOWN · delay UNKNOWN · strength UNKNOWN · reversible UNKNOWN  -> OPEN (from rewards, error_borne_by) [DERIVED]
+  ROLE         UNKNOWN (not asked or not found)
+  REPUTATION   UNKNOWN (not asked or not found)
+  IDENTITY     UNKNOWN (not asked or not found)
+  EXPOSURE     lives in the cab through -50 F nights; a wrong heat estimate is paid in body heat  [VOICE; DOCUMENTED]
+               loop: rewards PHYSICAL_OUTCOME · error on HOLDER · delay UNKNOWN · strength UNKNOWN · reversible NO  -> COUPLED (from rewards, error_borne_by) [DERIVED]
+  CLAIM        UNKNOWN (not asked or not found)
+  DEPENDENTS   UNKNOWN (not asked or not found)
+  PERMISSION   UNKNOWN (not asked or not found)
+  INHERITANCE  UNKNOWN (not asked or not found)
 
 desk writer of a cab heat estimate (does not occupy the cab)
-  MONEY       UNKNOWN (not asked or not found)
-  ROLE        UNKNOWN (not asked or not found)
-  REPUTATION  UNKNOWN (not asked or not found)
-  IDENTITY    UNKNOWN (not asked or not found)
-  EXPOSURE    does not live with the cab's temperature  [VOICE]
-              loop: rewards UNKNOWN · error on OTHERS (the cab occupant) · delay UNKNOWN · strength UNKNOWN · reversible UNKNOWN  -> OPEN [DERIVED]
-  CLAIM       UNKNOWN (not asked or not found)
+  MONEY        UNKNOWN (not asked or not found)
+  ROLE         UNKNOWN (not asked or not found)
+  REPUTATION   UNKNOWN (not asked or not found)
+  IDENTITY     UNKNOWN (not asked or not found)
+  EXPOSURE     does not live with the cab's temperature  [VOICE; DOCUMENTED]
+               loop: rewards UNKNOWN · error on OTHERS (the cab occupant) · delay UNKNOWN · strength UNKNOWN · reversible UNKNOWN  -> OPEN (from rewards, error_borne_by) [DERIVED]
+  CLAIM        UNKNOWN (not asked or not found)
+  DEPENDENTS   UNKNOWN (not asked or not found)
+  PERMISSION   UNKNOWN (not asked or not found)
+  INHERITANCE  UNKNOWN (not asked or not found)
 
 MEASURE NEXT (every UNKNOWN cell):
   - cab occupant (field worker): MONEY loop.rewards
@@ -32,6 +38,9 @@ MEASURE NEXT (every UNKNOWN cell):
   - cab occupant (field worker): EXPOSURE loop.delay
   - cab occupant (field worker): EXPOSURE loop.strength
   - cab occupant (field worker): CLAIM not recorded
+  - cab occupant (field worker): DEPENDENTS not recorded
+  - cab occupant (field worker): PERMISSION not recorded
+  - cab occupant (field worker): INHERITANCE not recorded
   - desk writer of a cab heat estimate (does not occupy the cab): MONEY not recorded
   - desk writer of a cab heat estimate (does not occupy the cab): ROLE not recorded
   - desk writer of a cab heat estimate (does not occupy the cab): REPUTATION not recorded
@@ -41,6 +50,9 @@ MEASURE NEXT (every UNKNOWN cell):
   - desk writer of a cab heat estimate (does not occupy the cab): EXPOSURE loop.strength
   - desk writer of a cab heat estimate (does not occupy the cab): EXPOSURE loop.reversible
   - desk writer of a cab heat estimate (does not occupy the cab): CLAIM not recorded
+  - desk writer of a cab heat estimate (does not occupy the cab): DEPENDENTS not recorded
+  - desk writer of a cab heat estimate (does not occupy the cab): PERMISSION not recorded
+  - desk writer of a cab heat estimate (does not occupy the cab): INHERITANCE not recorded
 
 DECOUPLED marks where the loop does not return the error to the holder; it is not a motive and not a
 verdict on the person. A stake of any kind is valid to hold; the loop is what is read.

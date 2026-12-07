@@ -60,7 +60,7 @@ def check(case):
         # attributed: true, with that party's source (the escape the message names now works: Kimi, GPT, WO-X17)
         text = str(c.get("stated_as", "")) + " " + " ".join(
             str(r.get("claim", "")) for r in c.get("claims", [])
-            if not (r.get("attributed") is True and not _unk(r.get("source"))))
+            if not (r.get("attributed") is True and isinstance(r.get("source"), str) and not _unk(r.get("source"))))
         hit = [w for w in MOTIVE_WORDS if w in text.lower()]
         if hit:
             errs.append(f"{cid}: the contention or a claim states a motive {hit}; if it is a party's own words, put it "
@@ -72,12 +72,19 @@ def check(case):
         for t in c.get("scope", []):
             if _unk(t.get("term")):
                 errs.append(f"{cid}: a scope row has no term (Kimi, WO-X16 B2)")
+            elif len(str(t.get("term")).strip()) < 3:
+                errs.append(f"{cid}: scope term {t.get('term')!r} under 3 characters (Indus, WO-X18: the rule held only "
+                            "inside one sort)")
             if t.get("referent") not in REFERENT:
                 errs.append(f"{cid}: scope term {t.get('term')!r} referent {t.get('referent')!r} not in {sorted(REFERENT)}")
         for p in c.get("physical", []):
             for k in ("flow", "unit", "value", "per", "source"):
                 if k not in p:
                     errs.append(f"{cid}: physical row {p.get('flow', '?')!r} missing {k}")
+            v = p.get("value")
+            if isinstance(v, float) and not math.isfinite(v):
+                errs.append(f"{cid}: physical row {p.get('flow', '?')!r} value {v!r} is not finite; write UNKNOWN "
+                            "(Indus, WO-X18)")
         sorts = c.get("sort", [])
         if not sorts:
             errs.append(f"{cid}: sort is empty; write UNKNOWN with a basis")

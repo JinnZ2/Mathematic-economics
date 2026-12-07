@@ -18,7 +18,8 @@
       "reversible": "NO",
       "source": "owner, voice 2026-12-07 ('my body pays the consequence'; 'not something I can do and retain homeostasis'); delay and strength not stated",
       "note": "reversible NO for the deep-cold case only; a mild night is recoverable"
-     }
+     },
+     "status": "DOCUMENTED"
     },
     {
      "kind": "MONEY",
@@ -31,7 +32,8 @@
       "delay": "UNKNOWN",
       "strength": "UNKNOWN",
       "reversible": "UNKNOWN"
-     }
+     },
+     "status": "DOCUMENTED"
     }
    ]
   },
@@ -51,7 +53,8 @@
       "strength": "UNKNOWN",
       "reversible": "UNKNOWN",
       "source": "owner, voice 2026-12-07 (who bears the error); rewards not recorded for any named writer"
-     }
+     },
+     "status": "DOCUMENTED"
     }
    ]
   }
