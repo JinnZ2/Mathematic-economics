@@ -111,7 +111,9 @@ def check(case):
         members = [p for p in parties if rows.get(p, {}).get("drift") != "NOT_A_PARTY"]
         # a baseline needs the agreed text AND a source for it; text with source UNKNOWN is not a sourced commitment
         # (GPT, WO-X17 A2-03)
-        no_baseline = _no_source(t.get("agreed")) or _no_source(t.get("source"))
+        no_text = _no_source(t.get("agreed"))
+        no_baseline = no_text or _no_source(t.get("source"))
+        base_word = "NO_BASELINE" if no_text else "BASELINE_UNSOURCED"   # absent vs present-unsourced (Indus, WO-X18)
         drifted = [p for p in parties if rows.get(p, {}).get("drift") == "DRIFTED"]
         mutual = len(drifted) >= 2 and all(rows[p].get("cause") == "REACTION_TO_OTHER" for p in drifted)
         unknown = [p for p in members if rows.get(p, {}).get("drift", "UNKNOWN") == "UNKNOWN"]
@@ -119,7 +121,7 @@ def check(case):
             kind = "NO_MEMBERS"   # every party NOT_A_PARTY: nothing to score (GPT, WO-X16)
         elif no_baseline:
             # nothing agreed is known, so nothing to drift from (Indus, WO-X14 D3); both reasons shown
-            kind = "NO_BASELINE + NOT_COMPARABLE" if ref == "DIFFERENT" else "NO_BASELINE"
+            kind = f"{base_word} + NOT_COMPARABLE" if ref == "DIFFERENT" else base_word
         elif ref == "DIFFERENT":
             kind = "NOT_COMPARABLE"
         elif ref == "UNKNOWN" and len(drifted) >= 2:
@@ -136,6 +138,9 @@ def check(case):
             kind = "OPEN"
         else:
             kind = "HELD"
+        if kind in ("CROSSING", "MUTUAL_REACTION", "ONE_SIDED") and any(
+                rows[p].get("status") == "PROPOSED" for p in drifted):
+            kind += " [rests on PROPOSED rows]"   # a proposal is not a sourced crossing (GPT, WO-X18)
         report.append({"term": tid, "kind": kind, "referent": ref,
                        "power": {p: rows.get(p, {}).get("power_to_hold", "UNKNOWN") for p in parties},
                        "depth": {p: rows.get(p, {}).get("read_depth", "UNKNOWN") for p in parties},

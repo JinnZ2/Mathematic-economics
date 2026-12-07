@@ -117,7 +117,16 @@ class WoX17(unittest.TestCase):
     def test_unsourced_baseline_is_no_baseline(self):
         c = self._case(); c["terms"][0]["source"] = "UNKNOWN"
         _, rep = drift.check(c)
-        self.assertTrue(rep[0]["kind"].startswith("NO_BASELINE"))
+        self.assertTrue(rep[0]["kind"].startswith("BASELINE_UNSOURCED"))
+
+    def test_proposed_crossing_marked(self):
+        c = self._case(); t = c["terms"][0]; t["referent"] = "SAME"; t["source"] = "a source"
+        t["agreed"] = t.get("agreed") or "x"
+        for r in t["rows"]:
+            r.update({"drift": "DRIFTED", "cause": "UNKNOWN", "source": "", "measure": "kg", "status": "PROPOSED"})
+        errs, rep = drift.check(c)
+        self.assertEqual(errs, [])
+        self.assertIn("PROPOSED", rep[0]["kind"])
 
 if __name__ == "__main__":
     unittest.main()

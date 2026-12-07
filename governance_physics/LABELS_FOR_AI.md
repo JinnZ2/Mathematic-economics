@@ -25,7 +25,7 @@ if any of the three is unknown, say so; do not repeat the label as a finding
 ```text
 legal (WTO SCM Agreement, Art. 1.1)   "a financial contribution by a government or any public body" and
                                       "a benefit is thereby conferred". Contributions listed:
-                                      (i)   "direct transfer of funds (e.g. grants, loans, and equity infusion)"
+                                      (i)   "a government practice involves a direct transfer of funds (e.g. grants, loans, and equity infusion)"
                                             and "potential direct transfers ... (e.g. loan guarantees)"
                                       (ii)  "government revenue that is otherwise due is foregone or not
                                             collected (e.g. fiscal incentives such as tax credits)"
@@ -50,7 +50,10 @@ functional definition (owner)         any movement of pooled public money (taxes
                                       appropriated"
 where the gap matters                 a government purchase of goods confers a benefit, in the usual reading, only
                                       when it pays more than adequate remuneration (Art. 14(d), not re-read
-                                      here), so a purchase at a market price alone is not a "subsidy" in law; a separate
+                                      here), so a purchase at a market price alone is not a "subsidy" in law; and
+                                      a price alone does not settle adequate remuneration, which is judged
+                                      against prevailing market conditions (quality, availability,
+                                      transport) (GPT, WO-X18); a separate
                                       contribution in the same program (a below-market loan, a guarantee) is
                                       judged on its own (GPT, WO-X17: the earlier blanket line overreached), and
                                       purchases of services are not in (iii). Procurement can still build whole

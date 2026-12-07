@@ -44,7 +44,11 @@ class Stake(unittest.TestCase):
         self.assertEqual(sk.reading({"rewards": "PHYSICAL_OUTCOME", "error_borne_by": "HOLDER"}), "COUPLED")
         self.assertEqual(sk.reading({"rewards": "BELIEF", "error_borne_by": "OTHERS"}), "DECOUPLED")
         self.assertEqual(sk.reading({"rewards": "UNKNOWN", "error_borne_by": "OTHERS"}), "OPEN")
-        self.assertEqual(sk.reading({"rewards": "BOTH", "error_borne_by": "SHARED"}), "PARTLY_COUPLED")
+        self.assertEqual(sk.reading({"rewards": "BOTH", "error_borne_by": "SHARED"}), "MIXED")
+        self.assertEqual(sk.reading({"rewards": "PHYSICAL_OUTCOME", "error_borne_by": "OTHERS"}), "PHYSICAL_ELSEWHERE")
+        self.assertEqual(sk.reading({"rewards": "BELIEF", "error_borne_by": "HOLDER"}), "BELIEF_SELF")
+        self.assertEqual(sk.reading({"rewards": "PHYSICAL_OUTCOME", "error_borne_by": "HOLDER", "delay": "NEVER"}),
+                         "COUPLED_IN_FORM")
 
     def test_one_scale_every_kind_printed(self):
         out = sk.render(CASE)
@@ -53,6 +57,18 @@ class Stake(unittest.TestCase):
             for k in sk.KINDS:
                 self.assertIn(k, seg)
         self.assertIn("MEASURE NEXT", out)
+
+    def test_wo_x18_sources_and_delay(self):
+        c = copy.deepcopy(CASE); c["holders"][0]["stakes"][1]["loop"]["rewards"] = "BELIEF"
+        for bad in (0, [], " "):
+            c["holders"][0]["stakes"][1]["loop"]["source"] = bad
+            self.assertTrue(any("loop.source" in e for e in sk.check(c)), bad)
+        c = copy.deepcopy(CASE); c["holders"][0]["stakes"][0]["loop"]["delay"] = {"value": 1, "unit": "bananas"}
+        self.assertTrue(any("loop.delay" in e for e in sk.check(c)))
+        c = copy.deepcopy(CASE); c["holders"][1]["stakes"][0]["what"] = "his conclusion follows his funder's interest"
+        self.assertTrue(any("motive" in e for e in sk.check(c)))
+        c = copy.deepcopy(CASE); c["holders"][0]["stakes"][0]["status"] = "LIKELY"
+        self.assertTrue(any("status" in e for e in sk.check(c)))
 
     def test_empty_refused(self):
         self.assertTrue(sk.check({"holders": []}))
