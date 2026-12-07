@@ -54,4 +54,9 @@ weaknesses
   W5  instrumented only   the physical-row gate can exclude lived experience that has not yet been instrumented;
                           the map then under-weights the field conditions it was meant to surface (Grok, WO-X16)
 
+  W6  closed list         UNKNOWN did double duty ("not measured" and "fits no kind"); an OTHER sort now holds a kind
+                          the list lacks, with its basis (Kimi, WO-X16)
+  W7  shape, not content  the gates check that a field is filled, not that it is true; a source string is not a
+                          source (Kimi, WO-X16 B1-B4; partly closed by WO-X16 fixes)
+
 Add to this list when a family or a reader finds another; keep the first wording when a line is corrected.
