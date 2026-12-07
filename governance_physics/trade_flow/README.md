@@ -61,6 +61,33 @@ Testing it needs cycle counts, alternative paths and congestion attribution (GPT
 5 count goods and days stopped, and who waits and who pays, not only money
 ```
 
+## Hold ledger: what held goods spend, why they are held, who gains (`hold_ledger.py`, PROPOSED)
+
+Owner, voice 2026-12-07: the map counts whether each office met its own clock, not what the goods and
+people waiting on it spend; "contract" and "administrative" must be defined exactly; and delay has an
+incentive ("having something stored for a delay ... knowing that somebody else will have to pay ... it adds
+to apparently the GDP or the stock market value") that "has to be allocated and at least noted".
+
+```text
+hold ──► cause    one kind: STATUTE · REGULATION · ADMIN_PROCESSING · CONTRACT · EXPORT_CONTROL ·
+                  SANCTION · COURT_ORDER · PHYSICAL · UNKNOWN, each with the fields it must name
+                  CONTRACT: form WRITTEN / VERBAL / IMPLIED / UNKNOWN · parties · clause ·
+                            stated purpose COMMERCIAL / POLITICAL / SECURITY / SAFETY / UNKNOWN · release by
+                  ADMIN_PROCESSING: office · step · legal clock · release by
+                  a bare word ("contract", "administrative", "red tape", "policy") is refused
+     ├──► spend   per row: billed · pays_physically {value, unit, per what of what} · clock to harm ·
+     │            clock to relief; energy units totalled in MJ, other units never summed;
+     │            no known bill and no known physical figure = VOID, never zero; money only as a proxy
+     │            row naming the physical flow under it
+     └──► gain    who holds the goods or the release · what they gain · where it is counted as value
+                  (inventory in GDP, book or market value) · source. Required, even if UNKNOWN.
+                  An incentive noted, not a cause claimed.
+```
+
+`holds_example.json` has two skeletons (magnets awaiting an export licence; a reefer held under an
+unnamed contract) and one hold refused on purpose. Their values are UNKNOWN until a real hold is read from a
+source. Tests: `python3 -m unittest test_hold_ledger` (the numbers in the test fixture are CONSTRUCTED).
+
 ## Same scale check
 
 ```text

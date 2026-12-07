@@ -1,0 +1,346 @@
+[
+ {
+  "id": "H1_magnets_awaiting_licence",
+  "status": "PROPOSED skeleton; values UNKNOWN until a hold is read from a source",
+  "goods": "rare-earth magnets, quantity UNKNOWN",
+  "where": "exporter's staging, China",
+  "since": "UNKNOWN",
+  "cause": {
+   "kind": "EXPORT_CONTROL",
+   "instrument": "PRC Dual-Use Items Export Control Regulations, Art. 17 (45 working days after acceptance, some intervals excluded)",
+   "issuing_state": "China",
+   "release_by": "MOFCOM licence"
+  },
+  "spend": [
+   {
+    "what": "magnets in storage",
+    "billed": "UNKNOWN",
+    "pays_physically": "EMPTY",
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "45 working days after acceptance (legal clock)",
+    "source": ""
+   },
+   {
+    "what": "downstream line stopped (EU plants, CLEPA June 2025)",
+    "billed": "EMPTY",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "line-hours",
+     "per": "per day of one stopped line"
+    },
+    "clock_to_harm": "when buffer stock runs out (UNKNOWN)",
+    "clock_to_relief": "licence + transit",
+    "source": "Indus WO-X13 (CARRIED)"
+   },
+   {
+    "what": "workers idled on that line",
+    "billed": "UNKNOWN",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "person-hours",
+     "per": "per day of one stopped line"
+    },
+    "clock_to_harm": "first unpaid shift",
+    "clock_to_relief": "UNKNOWN",
+    "source": ""
+   }
+  ],
+  "delay_gain": [
+   {
+    "who": "UNKNOWN",
+    "holds": "the release (licence) and the magnets",
+    "gains": "UNKNOWN: negotiating leverage is reported by MERICS ('a powerful negotiating tool'), price effect UNKNOWN",
+    "counted_as": "magnets held as exporter inventory (in China's output when produced); UNKNOWN beyond that",
+    "source": "MERICS (CARRIED)",
+    "status": "INFERRED",
+    "own_cost": "exporter: magnets held as unsold stock; storage UNKNOWN"
+   }
+  ]
+ },
+ {
+  "id": "H2_reefer_held_under_a_contract",
+  "status": "PROPOSED skeleton: shows that a contract cause must say which contract",
+  "goods": "perishable food, one 40ft reefer container",
+  "where": "port terminal",
+  "since": "UNKNOWN",
+  "cause": {
+   "kind": "CONTRACT",
+   "form": "UNKNOWN",
+   "parties": "UNKNOWN",
+   "clause": "UNKNOWN",
+   "stated_purpose": "UNKNOWN",
+   "release_by": "UNKNOWN"
+  },
+  "spend": [
+   {
+    "what": "reefer power",
+    "billed": "UNKNOWN (plug-in charge)",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "kWh",
+     "per": "per day of one 40ft reefer"
+    },
+    "clock_to_harm": "power loss or set point drift",
+    "clock_to_relief": "UNKNOWN",
+    "source": ""
+   },
+   {
+    "what": "load quality",
+    "billed": "EMPTY",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "fraction of shelf life",
+     "per": "per day of the load held"
+    },
+    "clock_to_harm": "shelf life left at arrival",
+    "clock_to_relief": "UNKNOWN",
+    "source": ""
+   },
+   {
+    "what": "demurrage or detention",
+    "billed": "UNKNOWN",
+    "pays_physically": "EMPTY",
+    "money_proxy": true,
+    "physical_under": "terminal ground slot, chassis and container out of use",
+    "clock_to_harm": "free time ends (UNKNOWN)",
+    "clock_to_relief": "UNKNOWN",
+    "source": ""
+   },
+   {
+    "what": "people who would have eaten it",
+    "billed": "EMPTY",
+    "pays_physically": "EMPTY",
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "UNKNOWN",
+    "source": ""
+   },
+   {
+    "what": "worker_wait (Aisha)",
+    "billed": "UNKNOWN (paid, unpaid, reduced)",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "person-hours",
+     "per": "per shift of the terminal and warehouse workers waiting on this load"
+    },
+    "clock_to_harm": "first lost or unpaid shift",
+    "clock_to_relief": "UNKNOWN",
+    "source": "Aisha, WO-X14 Q1"
+   },
+   {
+    "what": "community_load: truck queue (Aisha)",
+    "billed": "EMPTY",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "truck-hours",
+     "per": "per day of the queue at this terminal"
+    },
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "UNKNOWN",
+    "source": "Aisha, WO-X14 Q1"
+   },
+   {
+    "what": "community_load: idling emissions and road wear (Aisha)",
+    "billed": "EMPTY",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "kg CO2; axle passes",
+     "per": "per day of the queue at this terminal"
+    },
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "UNKNOWN",
+    "source": "Aisha, WO-X14 Q1 (two units, never summed)"
+   },
+   {
+    "what": "buyer_dependency (Aisha)",
+    "billed": "UNKNOWN (penalty clauses)",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "stoppage days",
+     "per": "per buyer of this load; alternate source yes / no / UNKNOWN"
+    },
+    "clock_to_harm": "buyer's stock runs out",
+    "clock_to_relief": "UNKNOWN",
+    "source": "Aisha, WO-X14 Q1"
+   },
+   {
+    "what": "financing_carry (Aisha)",
+    "billed": "UNKNOWN",
+    "pays_physically": "EMPTY",
+    "money_proxy": true,
+    "physical_under": "goods out of use while capital is tied up",
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "UNKNOWN",
+    "source": "Aisha, WO-X14 Q1"
+   }
+  ],
+  "delay_gain": [
+   {
+    "who": "UNKNOWN",
+    "holds": "UNKNOWN",
+    "gains": "UNKNOWN (e.g. demurrage income to the terminal, price on scarce stock elsewhere)",
+    "counted_as": "demurrage as terminal revenue; UNKNOWN beyond that",
+    "source": "",
+    "status": "UNKNOWN",
+    "own_cost": "UNKNOWN"
+   }
+  ]
+ },
+ {
+  "id": "EG_2021_arrest",
+  "status": "OBSERVED court arrest and ship departure reported by interested insurer; quantities and gain unmeasured · filled by GPT, WO-X14 part C (credit the runner)",
+  "goods": "Ever Given container cargo, quantity UNKNOWN",
+  "where": "Great Bitter Lake, Suez Canal, Egypt",
+  "since": "2021-04-13 (arrest distinct from March grounding)",
+  "cause": {
+   "kind": "COURT_ORDER",
+   "court": "Ismailia court of first instance, Egypt",
+   "case": "Ever Given vessel and cargo arrest arising from SCA grounding compensation claim; case number UNKNOWN",
+   "release_by": "Egyptian arrest order release after settlement; exact releasing authority instrument UNKNOWN",
+   "source": "UK P&I media statement, 13 April and 5 May 2021 updates https://www.ukpandi.com/news-and-resources/news/article/press-release-articles/2021/ever-given-media-statement/"
+  },
+  "spend": [
+   {
+    "what": "vessel idle interval under arrest",
+    "billed": "UNKNOWN",
+    "pays_physically": {
+     "value": 85,
+     "unit": "vessel-days",
+     "per": "per arrest interval of one Ever Given vessel"
+    },
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "ship departed 2021-07-07; cargo delivery UNKNOWN",
+    "source": "UK P&I 13 April and 7 July updates; 85 calendar date differences [R], not hours or outage of canal"
+   },
+   {
+    "what": "crew time restricted aboard",
+    "billed": "UNKNOWN",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "person-hours",
+     "per": "per arrest interval of crew"
+    },
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "two departed by 23 April; later crew departure schedule UNKNOWN",
+    "source": "UK P&I 23 April: 23 of original 25 remained with two additional crew; not assume unpaid or compute uniform person-days"
+   },
+   {
+    "what": "onboard energy and refrigeration",
+    "billed": "UNKNOWN",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "kWh",
+     "per": "per arrest interval of vessel"
+    },
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "UNKNOWN",
+    "source": "UNKNOWN"
+   },
+   {
+    "what": "cargo buyer disruption and spoilage",
+    "billed": "UNKNOWN",
+    "pays_physically": "UNKNOWN",
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "General Average security and delivery dates distinct from vessel release",
+    "source": "Evergreen statement 24 June 2021 https://www.evergreen-marine.com/news/202106/CMS_NEWS2021062400008843_20210624125018_A1AF365FFB504295960FA5AEF7208497.pdf"
+   },
+   {
+    "what": "compensation claim, not measured delay loss",
+    "billed": "UNKNOWN",
+    "pays_physically": "UNKNOWN",
+    "money_proxy": true,
+    "physical_under": "UNKNOWN portion attributable to actual damage or goods held; disputed claim, not invoice or payment",
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "settlement amount UNKNOWN",
+    "source": "UK P&I 13 April and 5 May updates"
+   }
+  ],
+  "delay_gain": [
+   {
+    "who": "Suez Canal Authority",
+    "holds": "claim and sought arrest; court exercised legal authority",
+    "gains": "UNKNOWN incremental gain from delay; requested compensation is not gain from waiting",
+    "counted_as": "UNKNOWN",
+    "source": "UK P&I statements (interested insurer); settlement amount UNKNOWN",
+    "status": "UNKNOWN",
+    "own_cost": "canal closed to traffic during the March grounding; salvage and claim costs UNKNOWN"
+   },
+   {
+    "who": "UNKNOWN",
+    "holds": "UNKNOWN",
+    "gains": "UNKNOWN",
+    "counted_as": "UNKNOWN",
+    "source": "UNKNOWN",
+    "status": "UNKNOWN",
+    "own_cost": "UNKNOWN"
+   }
+  ],
+  "evidence": {
+   "quote": "the ship and her crew have departed The Great Bitter Lake",
+   "locator": "UK P&I 7 July 2021 12:00 UTC update; 13 April 15:00 UTC arrest update; 5 May court decision; 23 April crew snapshot",
+   "depth": "party primary contemporary statement, not court order; Evergreen carrier statement page 1 primary; no court docket read",
+   "elapsed_rule": "calendar end date minus start date = 85, excludes March grounding and downstream delivery. No inference about fault or gains."
+  }
+ },
+ {
+  "id": "H_UFLPA_presumption_FY2026",
+  "goods": "goods stopped under the UFLPA rebuttable presumption; commodity mix not published in the aggregate series",
+  "where": "US ports of entry (all)",
+  "since": "UNKNOWN per shipment; the published series is a fiscal year (FY2026 = 2025-10-01 to 2026-09-30)",
+  "status": "OBSERVED for counts and value (CBP); physics UNKNOWN · filled by Indus, WO-X14 part C (credit the runner)",
+  "cause": {
+   "kind": "STATUTE",
+   "citation": "19 U.S.C. 1307, applied through the Uyghur Forced Labor Prevention Act (P.L. 117-78), rebuttable presumption in force 2022-06-21",
+   "release_by": "CBP: a detention notice, with 30 days for the importer to respond through the Forced Labor Portal"
+  },
+  "spend": [
+   {
+    "what": "value of goods stopped (money proxy)",
+    "billed": "UNKNOWN (the $326.55m is the value of goods stopped, CBP FY2026, not a bill)",
+    "pays_physically": "EMPTY",
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "30 days to respond to a detention notice",
+    "source": "CBP, Forced Labor Enforcement statistics, FY2026",
+    "money_proxy": true,
+    "physical_under": "UNKNOWN"
+   },
+   {
+    "what": "warehouse or terminal storage while stopped",
+    "billed": "UNKNOWN",
+    "pays_physically": "UNKNOWN",
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "UNKNOWN",
+    "source": "not published"
+   },
+   {
+    "what": "power, spoilage, idle labour on a shipment physically detained",
+    "billed": "UNKNOWN",
+    "pays_physically": "UNKNOWN",
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "UNKNOWN",
+    "source": "CBP publishes no physical unit and states that 'not all shipments stopped resulted in a physical detention of cargo'"
+   }
+  ],
+  "delay_gain": [
+   {
+    "who": "UNKNOWN",
+    "holds": "CBP holds the release",
+    "gains": "UNKNOWN",
+    "counted_as": "UNKNOWN",
+    "source": "the published series records no gain to any party",
+    "status": "UNKNOWN",
+    "own_cost": "UNKNOWN"
+   }
+  ],
+  "note": "CBP: 4,079 shipments stopped in FY2026; 'not all shipments stopped resulted in a physical detention of cargo' (Indus): the state counts flags and dollars, never goods sitting"
+ },
+ {
+  "id": "H3_refused_bare_word",
+  "status": "a hold the ledger refuses on purpose",
+  "goods": "UNKNOWN",
+  "where": "UNKNOWN",
+  "since": "UNKNOWN",
+  "cause": "contract",
+  "spend": [],
+  "delay_gain": []
+ }
+]
