@@ -8,11 +8,11 @@
    "role": "negotiates agreements; runs Section 301 investigations",
    "mandate_state": "ACTIVE",
    "resource_input": "Salaries and Expenses FTE 186 (FY2025 actual), 230 (FY2026 enacted), 301 requested FY2027; with the Trade Enforcement Trust Fund 211 / 274 / 301, so the requested rise is 27, not 71 [R GPT, Indus]; total appropriation $74M / $88M / $95M [R GPT]. FTE is a resource, not service capacity · Kimi: S&E FTE and dollars match the budget tables verbatim",
-   "arrivals": "Section 301 track 1: 60 investigations opened 2026-03-12, one procedural campaign, not one case [GPT]. Track 2, 'structural excess capacity': 16 economies, initiated 2026-03-11, determinations for 14 on 2026-11-25, proposed 20% on China [Indus, one family]. Track 3: Brazil, 25%, determination 2026-06-01, final 2026-07-15 [Indus, one family] · Kimi confirms two separate March dockets (16-economy overcapacity 2026-03-11; 60-economy forced labour 2026-03-12). CONFLICT: forced-labour determinations dated 2026-06-02 (GPT, Indus) vs published 2026-06-05, 91 FR 34272 (Kimi, from secondary coverage); kept both",
-   "throughput": "track 1: initiation to finding 82 days, to action 133, to duties effective 134 [R GPT, Indus]; track 2: 259 days to determinations [Indus]",
+   "arrivals": "Section 301 track 1: 60 investigations opened 2026-03-12, one procedural campaign, not one case [GPT]. Track 2, 'structural excess capacity': 16 economies, initiated 2026-03-11, determinations for 14 of the 16 on 2026-11-25 (Mexico and Norway excluded) [GPT WO-X14], proposed 20% on China [Indus, one family]. Track 3: Brazil, 25%, determination 2026-06-01, final 2026-07-15 [Indus, one family] · Kimi confirms two separate March dockets (16-economy overcapacity 2026-03-11; 60-economy forced labour 2026-03-12). RESOLVED (GPT, WO-X14, official Federal Register notice of 2026-07-28): determination 2026-06-02, publication 2026-06-05; two events, not two readings",
+   "throughput": "track 1: initiation to finding 82 days, to action 133, to duties effective 134 [R GPT, Indus]; track 2: 259 days to determinations [Indus] · these are elapsed days between stages, not service throughput [GPT WO-X14]",
    "queue_stock": "UNKNOWN",
-   "observed_delay": "both 2026 tracks finished inside the 12-month clock [Indus]: thin staffing did not show as a missed deadline",
-   "legal_clock": "12 months after initiation for non-agreement investigations (19 U.S.C. 2414(a)(2)(B); 15 CFR 2006.12(b)); 18 months for trade-agreement cases [Indus, GPT]",
+   "observed_delay": "track 1 finished inside the 12-month clock; track 2: 14 of 16 determinations inside the clock, 2 economies not determined as of 2026-11-25, so track 2 is not finished [GPT WO-X14, correcting 'both tracks finished' from Indus WO-X13 as applied by Claude]",
+   "legal_clock": "12 months after initiation for non-agreement investigations (19 U.S.C. 2414(a)(2)(B); 15 CFR 2006.12(b)); 18 months for trade-agreement cases [Indus, GPT] · implementation: within 30 days of the determination, delay up to 180 days (19 U.S.C. 2415) [Kimi WO-X13, GPT WO-X14]",
    "as_of": "2026-11-25",
    "who_waits": "UNKNOWN",
    "who_pays": "UNKNOWN",
@@ -26,6 +26,7 @@
    "read_depth": "CARRIED (families' targeted excerpts; Indus could not download the personnel tables)",
    "found_by": [
     "GPT",
+    "GPT WO-X14",
     "Indus",
     "Kimi"
    ]
@@ -89,7 +90,7 @@
    "node": "IEEPA tariffs, the Section 122 bridge, and refunds",
    "side": "US",
    "role": "a tariff authority removed; a 150-day bridge; refunds owed",
-   "mandate_state": "IEEPA tariffs REMOVED: Supreme Court 6-3 (2026-02-20). Section 122 bridge 2026-02-24 to 2026-07-24 = 150 days, the statutory ceiling: the one clock in the map that ran out [Indus] · the 6-3 split is not in the CFR article; cite the opinion (Supreme Court No. 24-1287) [Kimi]",
+   "mandate_state": "IEEPA tariffs REMOVED: Supreme Court 6-3 (2026-02-20). Section 122 bridge 2026-02-24 to 2026-07-24: its scheduled window ran to the 150-day statutory end [Indus]; a scheduled end, not a measured processing delay; operation on every day between NC [GPT WO-X14] · the 6-3 split is not in the CFR article; cite the opinion (Supreme Court No. 24-1287) [Kimi]",
    "resource_input": "UNKNOWN",
    "arrivals": "UNKNOWN",
    "throughput": "UNKNOWN",
@@ -118,7 +119,7 @@
    "role": "licenses exports by company and shipment",
    "mandate_state": "ACTIVE; general licences for some exporters from 2025-12-18 (holders and count unconfirmed) [Indus]",
    "resource_input": "MERICS describes the licensing team as small at first; that is the authors' inference, not measured staffing [GPT]; the quoted sentence could not be located in the source by Indus. Kept as CARRIED, unverified",
-   "arrivals": "UNKNOWN: MOFCOM was asked for counts (press conference 2025-12-04) and gave none: 'all compliant export applications for civilian purposes have been promptly approved' [Indus, GPT]. The absence of a published count is the finding",
+   "arrivals": "UNKNOWN: MOFCOM was asked for counts (press conference 2025-12-04) and gave none: 'all compliant export applications for civilian purposes have been promptly approved' [Indus, GPT]. No count located in the sources checked (Indus, GPT, Kimi); stated as not located, not as never published [GPT WO-X14]",
    "throughput": "secondary only: CLEPA (European car-parts makers), June 2025, about a quarter of hundreds of applications approved [Indus, one family, CARRIED] · rare-earth exports Jan-Sep 2026: 43,711 t, -9.6% year on year [Kimi]; a flow figure, not a licence count",
    "queue_stock": "UNKNOWN",
    "observed_delay": "'can stretch to months' (MERICS, qualitative). With working days and excluded intervals, that does not establish a missed statutory clock [GPT]",
@@ -177,11 +178,11 @@
    "role": "trade defence investigations; responses to coercion",
    "mandate_state": "ACTIVE; anti-coercion instrument in force 2023-12-27, never used [Indus, GPT]",
    "resource_input": "about 140 DG Trade officials on trade defence (one secondary attribution, CARRIED) [Indus]",
-   "arrivals": "start of 2025: 32 new investigations, 21 reviews initiated, 67 ongoing; 232 measures in force at year end (in force, not pending) [GPT]",
+   "arrivals": "during 2025: 32 new investigations and 21 reviews initiated; 67 ongoing at the start of 2025; 232 measures in force at year end (in force, not pending) [GPT WO-X13, wording corrected WO-X14]",
    "throughput": "UNKNOWN",
    "queue_stock": "UNKNOWN",
    "observed_delay": "UNKNOWN",
-   "legal_clock": "trade defence investigations up to 18 months [Indus, CARRIED]; anti-coercion: examination normally 4 months, Council 8 weeks, 10 at most with reasons [Indus, GPT, PRIMARY_TEXT Regulation (EU) 2023/2675] · CONFLICT: anti-dumping investigations limited to 14 months, provisional measures at 7-8 months (ec.europa.eu, primary) [Kimi] vs 'up to 18 months' (one secondary attribution) [Indus]; primary first. The anti-coercion instrument was weighed in January 2026 over Greenland and not activated [Kimi]",
+   "legal_clock": "anti-dumping investigations: 14 months (Regulation (EU) 2018/825 amending Art. 6(9); the 2016 text said 15) [GPT WO-X14, Kimi WO-X13]; anti-subsidy: 13 months [GPT WO-X13; fresh reread NC]. The '18 months' (one secondary attribution, Indus WO-X13) is not a clock found in the regulations: removed. Anti-coercion: examination normally 4 months, Council 8 weeks, 10 at most [Indus, GPT, PRIMARY_TEXT Regulation (EU) 2023/2675]; weighed in January 2026 over Greenland, not activated [Kimi]",
    "as_of": "2026-11-30",
    "who_waits": "UNKNOWN",
    "who_pays": "UNKNOWN",
@@ -195,8 +196,9 @@
    ],
    "read_depth": "PRIMARY_TEXT for clocks; CARRIED for staffing",
    "found_by": [
-    "Indus",
     "GPT",
+    "GPT WO-X14",
+    "Indus",
     "Kimi"
    ]
   },
@@ -206,7 +208,7 @@
    "role": "answer consultations, negotiate, dispute",
    "mandate_state": "UNKNOWN",
    "resource_input": "UNKNOWN",
-   "arrivals": "India: written rebuttal 2026-04-17, hearing testimony 2026-07-08 (Joint Secretary, Department of Commerce). Brazil: five high-level meetings 2026-05-07 to 2026-07-14, then WTO consultations. EU: placed in the 10% tier [Indus]. Canada, Japan, UK: roles and clocks in GPT's B_slots.json [GPT] · Kimi (count rule: located public responses): China MOFCOM rejections 2026-03-13 and 03-16; Japan METI evaluating; India assessing; EU spokesperson 'partner, not the source'",
+   "arrivals": "India: written rebuttal 2026-04-17, hearing testimony 2026-07-08 (Joint Secretary, Department of Commerce). Brazil: five high-level meetings 2026-05-07 to 2026-07-14, then WTO consultations. EU: placed in the 10% tier [Indus]. Canada, Japan, UK: roles and clocks are in GPT's WO-X13 B_slots.json and NOT yet carried here as rows with their own locators (gap named by GPT, WO-X14) · Kimi (count rule: located public responses): China MOFCOM rejections 2026-03-13 and 03-16; Japan METI evaluating; India assessing; EU spokesperson 'partner, not the source'",
    "throughput": "UNKNOWN",
    "queue_stock": "UNKNOWN",
    "observed_delay": "India: 97 days from rebuttal to final measures; proposed 12.5%, final 10%, about 45% of exports outside the tariff. Brazil: 44 days from determination to final, 12 more to the WTO request [Indus, CARRIED]",
@@ -229,7 +231,7 @@
  ],
  "physical_series": [
   {
-   "measure": "import container port dwell, median days",
+   "measure": "import container port dwell, median days (means: US 7.2, China 5.5; TradeLens observations of import containers, not all trade)",
    "US": 5.1,
    "China": 3.7,
    "window": "May-Oct 2022",
@@ -241,7 +243,7 @@
    "US": 3.4,
    "China": 4.0,
    "window": "2024",
-   "source": "World Bank indicator CT_DT_M / LPI 2.0 (2025)",
+   "source": "World Bank indicator CT_DT_M / LPI 2.0 (2025) (values reproduced from a secondary page; World Bank method read, primary data rows not retrieved; GPT WO-X14)",
    "found_by": "Indus"
   },
   {
@@ -269,5 +271,5 @@
    "found_by": "Kimi"
   }
  ],
- "physical_note": "the two dwell readings disagree in direction between windows (2022: US longer; 2024: China longer). Both kept; neither is a 2026 measure or proof of regulatory delay; dwell includes storage and logistics. Kimi's two rows are different measures on each side; they do not compare across sides and are listed so the slot is not dropped."
+ "physical_note": "the two dwell readings point opposite ways (2022: US longer; 2024: China longer), from different providers and populations: a sign reversal between two samples, not a controlled trend (GPT WO-X14). Both kept; neither is a 2026 measure or proof of regulatory delay; dwell includes storage and logistics. Kimi's two rows are different measures on each side; they do not compare across sides and are listed so the slot is not dropped."
 }

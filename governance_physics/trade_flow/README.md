@@ -5,8 +5,8 @@ Status: PROPOSED second iteration, 2026-12-07, after reads by four other model f
 Indus, Grok, Kimi). Co-authored (Kavik + Claude). A map of where trade policy queues, built from
 sources read through fetch tools (CARRIED depth unless `nodes.json` says PRIMARY_TEXT). Nothing measured
 here. **Not established:** that any node is the bottleneck. The one claim the first iteration started from
-(USTR as the bottleneck) is not supported by the clock field: both 2026 Section 301 tracks finished inside
-their 12-month statutory clock. No verdict on any country or party, and no blame.
+(USTR as the bottleneck) is not supported by the clock field: the 2026 Section 301 determinations made so far
+fell inside their 12-month statutory clock (track 1 complete; track 2, 14 of 16 economies determined). No verdict on any country or party, and no blame.
 
 Owner, voice 2026-12-07: "Instead of the rhetoric going back and forth and trying to point out fingers as
 who's to blame, let's just solve the damn bottleneck." And: apply the same scale both ways.
@@ -15,15 +15,16 @@ who's to blame, let's just solve the damn bottleneck." And: apply the same scale
 
 ```text
 policy ──► USTR  S&E FTE 186 → 230; with trust fund 211 → 274 → 301 requested
-  │          track 1: 60 investigations, 82 → 134 days to duties   ┐ both inside the
-  │          track 2: "structural excess capacity", 259 days        ┘ 12-month clock
+  │          track 1: 60 investigations, 82 → 134 days to duties   ┐ inside the
+  │          track 2: "structural excess capacity", 259 days,       ┘ 12-month clock
+  │                   14 of 16 determined (Mexico, Norway not yet)
   │
   ├──► Commerce 232 exclusions: CLOSED 2025-02-10 (not cleared: 17,064 pending in 2021, fate UNKNOWN)
-  ├──► IEEPA removed (court) → Section 122 bridge ran its full 150-day ceiling → refunds:
+  ├──► IEEPA removed (court) → Section 122 bridge scheduled to its 150-day end → refunds:
   │      $127.7bn certified to Treasury by 2026-10-23; per-importer wait UNKNOWN
   ├──► China MOFCOM licences: 45 WORKING days with excluded intervals; "months" observed (qualitative);
   │      counts not published (asked, none given); EU plants report lines stopped
-  ├──► EU: trade defence up to 18 months; anti-coercion tool in force, never used
+  ├──► EU: anti-dumping 14 months, anti-subsidy 13; anti-coercion tool in force, never used
   ├──► partners: India 97 days rebuttal → final (12.5% → 10%); Brazil → WTO consultations 2026-07-27
   └──► WTO: panels work; Appellate Body cannot sit since 2019-12-11 (last member out 2020-11-30)
 ```
@@ -31,11 +32,11 @@ policy ──► USTR  S&E FTE 186 → 230; with trust fund 211 → 274 → 301 
 ## Where the flow actually stops (DERIVED from the nodes; each line is a reading, not a measurement)
 
 ```text
-measured as a clock run out       the Section 122 bridge (150 of 150 days)
+a scheduled window to its end      the Section 122 bridge (150 of 150 days; scheduled, not a processing delay)
 stopped with nothing behind it    WTO appeals (no body to hear them); 232 pending requests (process ended,
                                   their fate unknown)
 slow by report, count withheld    MOFCOM licences (no published counts; a clock in working days)
-not shown as a delay              USTR (deadlines met); EU (no delay figures found)
+not shown as a delay              USTR (determinations so far inside the clock; 2 of 16 open); EU (no delay figures)
 ```
 
 ## The loop (PROPOSED hypothesis, not measured)
@@ -99,5 +100,11 @@ two March 2026 dockets confirmed, determination date 06-02 vs 06-05 in conflict;
 6-3 needs the opinion as its source; refunds begun (second family); EU anti-dumping limit 14 months (primary) vs 18
 (secondary); China's reciprocal investigations 2026-03-27; MOFCOM's 所谓 "so-called"; G20 trade ministers without an
 outcome document; port and clearance series on different measures per side.
+
+WO-X14 (GPT, first return of the reread): track 2 is 14 of 16, not finished ("both finished" was Claude's
+applying of Indus's finding); the 06-02 / 06-05 conflict resolved as determination and publication; EU 18
+months removed, anti-dumping 14 and anti-subsidy 13; Section 122 a scheduled end, not a measured delay; MOFCOM
+counts "not located", not "never published"; dwell readings are two samples, not a trend; Canada, Japan and UK
+rows still to carry with their own locators. Kimi, Indus and Grok WO-X14 returns pending.
 
 Claude's error, recorded: the order pinned a JinnZ2 head (4c2ffca) that did not contain the order itself.
