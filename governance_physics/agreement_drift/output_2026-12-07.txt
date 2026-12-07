@@ -1,0 +1,10 @@
+case: US-China trade order, first pass
+status: PROPOSED skeleton, 2026-12-07. Co-authored. CARRIED = Claude's or a fetch-tool summary's statement, not re-read at source; [NC] in a note = not checked. Rows nobody has filled stay UNKNOWN. Filled by WO-X13 returns and later orders.
+
+T1_dispute_appeals       OPEN (other side UNKNOWN)   US=DRIFTED/UNKNOWN  China=UNKNOWN/UNKNOWN
+T2_accession_terms       OPEN                        US=UNKNOWN/UNKNOWN  China=UNKNOWN/UNKNOWN
+T3_export_buildup        OPEN                        US=UNKNOWN/UNKNOWN  China=UNKNOWN/UNKNOWN
+T4_sea_lanes_for_access  OPEN                        US=UNKNOWN/UNKNOWN  China=UNKNOWN/UNKNOWN
+T5_tariff_authority      OPEN (other side UNKNOWN)   US=DRIFTED/TERM_MEANING_SHIFTED  China=UNKNOWN/NOT_APPLICABLE
+
+terms by kind (count rule: one per term; no blame total): {"OPEN": 3, "OPEN (other side UNKNOWN)": 2}
