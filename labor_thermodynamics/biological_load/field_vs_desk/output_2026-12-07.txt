@@ -20,6 +20,13 @@ THE YEAR, BY SEASON (mid shell area)    + = heat to add, - = heat to remove
 
 THE DESK, SAME UNITS
   1,560-3,120 kWh/yr per occupant at design load all 2080 h (an upper bound: buildings run below design most hours)
+  the 15 m2/person above is [NC]; CBECS 2018 offices imply about 47 m2 per worker counting common space (Indus,
+  WO-X19), so the line above under-counts the desk. Three readings of CBECS, each its own basis [CARRIED]:
+    site energy per worker, all end uses        9,759 kWh/yr (Indus: 33.3 MBtu/worker; 1.13x the cab's figure)
+    of which space heating 30% + ventilation 20% 4,880 kWh/yr (Indus)
+    heating only at 15 m2/person                 0.9-1.7 MWh/yr (Kimi); at 100 ft2: 589 heating, 1,923 total (GPT)
+  not the same quantity as the cab row: site energy bought vs heat moved; the comparison needs one basis (T2,
+  WO-X19). On the payer the readings agree: the desk's heat is a premises bill
   who pays: desk -> the building's bill; cab -> fuel bought for the truck; when it is not run the deficit is
   unsupplied and the person bears the exposure (the body does not pay it: Indus, WO-X18)
 
@@ -135,6 +142,16 @@ WHEN NOTHING AROUND THE TRUCK WORKS (owner, voice 2026-12-07 09:58)
                            3.4 kW net: 406 kWh over 5 days. The body cannot supply it:
                            at 80 W it makes about 10 kWh in 120 h; asleep the net is 411 kWh (one basis per line, GPT WO-X17); the rest comes from fuel on
                            board, or is not supplied and the cab and the person cool (GPT, WO-X16 A2f)
+  communities, same scale (WO-X19 F; Aisha's rows) [CARRIED]
+    grocery distance   USDA ERS 2010, nearest large grocery: all US median 0.8 mi, tribal areas 3.3 mi; 80th
+                       percentile 2.2 vs 9.9 mi (Indus). Clinic, repair shop, fuel in hours, beside non-Native
+                       towns of the same size: UNKNOWN (no matched source; GPT, Indus, Grok)
+    hospital time      Alaska ACCAP modelled multimodal time, e.g. Aleknagik 43 min, Allakaket 2 h, Adak
+                       'unreachable' in the model network (GPT); a model, not a rescue clock
+    collective cost    Alaska: search and rescue costs reimbursable by the state (AS 18.60.130); the labour is
+                       community volunteers and village public safety officers, in no budget line (GPT, Indus)
+    seasonal skill     recognized as observation and credit (Sea Ice for Walrus Outlook with Native ice
+                       observers: GPT), as curriculum, not as pay (Indus)
   contract-limited repair  only listed vendors may work on the truck: added distance and hours UNKNOWN; a
                            cost with no line on any bill (VOID, never zero)
   the downstream chain     freight that cannot reach a rural stop -> the people there are not supplied ->
@@ -210,8 +227,33 @@ these conditions')
                        needed beyond ordinary weather gear; employer status (an owner-operator is their own
                        employer). Grok read the rule as leaving outdoor extreme cold under the exception; it
                        read the rule and secondary pages, not the preamble (triage T4, WO-X18)
+    which agency       FMCSA rules reach the cab in parts: sleeper-berth size, exits, ventilation and bedding
+                       (49 CFR 393.76), heater construction (393.77), ELD mounting (395.22(g)); none sets a cab
+                       temperature range or seat or control ergonomics (GPT, Indus, Kimi, WO-X19). OSHA yields only
+                       where FMCSA has exercised authority over that condition (OSH Act 4(b)(1); 1989 OSHA memo,
+                       Kimi; Chao v. Mallard Bay Drilling 2002, GPT). Cab climate: no rule from either [CARRIED]
+    heat and cold      OSHA heat rule: proposed 2024-08-30, hearings June-July 2025, no final rule as of
+                       2026-12 (all four families); triggers heat index 80 F / 90 F; a vehicle is covered unless
+                       air conditioning holds it below 80 F. Cold: no OSHA standard, none proposed (all)
+    ergonomics         OSHA's 2000 standard, repealed by Congress 2001 (Pub. L. 107-5); nothing mandatory since
     reefer             cold from a refrigerated trailer the worker loads or enters is artificial cold, the
                        freezer case; whether that applies to a given task: UNKNOWN [DERIVED from the preamble]
+    'unusually severe', against what (WO-X19; Aisha's four baselines; GPT, Indus, Kimi, Grok wrote them out)
+      the preamble, the directive and the state plans give no comparator: NONE_FOUND (all four)
+      station data [R, GPT and Kimi on NOAA records, 30 winters 1991-2020]: 1-in-10 coldest night
+        International Falls -45 F (both) · Marquette -28 F (both) · Rhinelander -30 to -32 F · Duluth -31 F
+        days at or below -40 F per winter: International Falls 0.5 (GPT) / 0.7 (Kimi); the others 0
+        -50 F ambient at these stations in 1991-2020: 0 (GPT, Kimi). State records: MN -60 F (Tower 1996)
+      owner: -50 F on her routes 'sometimes' [VOICE]. Not the same measurement as four airport stations (route vs
+        station; air temperature vs wind chill or a dash reading: which, UNKNOWN). Kept side by side (T2), not
+        settled for either
+      two axes, not one (GPT): how rare the weather is, and whether ordinary gear can control the exposure;
+        a frequent extreme can still need employer-paid gear
+      the job's-own-exposure baseline read as rarity: the more routine the extreme, the less the employer owes;
+        a perverse incentive in the rule's silence (Indus). Read as insufficiency of ordinary gear it does not
+        have that flaw (GPT): two different rules under one name (T1)
+      regional baseline: the coldest address is owed least for the cold it lives with (Indus); Canada's isolated-
+        post allowance is keyed to place, not measured conditions (GPT, Indus)
     desk, same scale    a winter coat for the walk from the car; the building holds the rest
                        Desk-side rows: Claude, PROPOSED; values and costs on both sides: UNKNOWN
   billed to            worker, unless the carrier reimburses: per carrier, UNKNOWN; an unreimbursed meal or
