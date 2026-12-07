@@ -70,26 +70,40 @@ Coon Creek dams, 2018 [CARRIED: NRCS 2019 forensic report, NRCS PEIS 2024; Indus
              principal 100-yr; others undocumented (GPT). Original rainfall data and station years UNKNOWN. "TP-40"
              is Kimi's and Grok's label; GPT: not shown without the original plan
   event      radar rainfall 9.4-11 in / 24 h (300-600 yr assigned), 7.1-7.8 in / 6 h (~400 yr) at the five dams
-             (NRCS tables 3-4, rainfall not river flow); overtopped / failed counts differ by source: 15 / 9 / 4+1
-             (Indus) vs 12 / 5 (Kimi, NRCS 2026 deck): OPEN
-  cause      CORRECTED (G7). NRCS 2019 p20: "There is no evidence that the five dams breached because the hydrologic
-             design criteria was insufficient." Four of five exceeded design capacity (and "in every case where a
-             breach occurred, the dam had already exceeded its hydrologic design limits", Indus); WFK1 did not
-             overtop. Mechanisms named: abutment and spillway erosion, weak fractured sandstone, seepage. This file
-             earlier read exceedance as the cause; the record does not support that
+             (NRCS tables 3-4, rainfall not river flow)
+  counts     NRCS 2019 p5, both watersheds (GPT WO-X24 C2 [C]): 15 dams with auxiliary (emergency) spillway flow;
+             9 overtopped; 5 breached = 4 overtopped and breached (CC21, CC23, CC29, Mlsna) + WFK1 breached on
+             auxiliary spillway flow without overtopping; 5 overtopped without breaching. Coon Creek alone (Vernon
+             County resolution 2024-09-19): 7 overtopped, 3 failed. The "12 / 5" (Kimi, NRCS 2026 deck): deck not
+             located by GPT; Indus reads it as Coon Creek overtopped-or-exceeded plus the five breaches. 12: OPEN
+  cause      two separate statements, kept apart (Indus, GPT WO-X24 A3):
+             (1) NRCS 2019 p20: "There is no evidence that the five dams breached because the hydrologic design
+                 criteria was insufficient." An absence of evidence about hydrology, not a cause named
+             (2) the report elsewhere names breach mechanisms: abutment and spillway erosion, weak or fractured
+                 sandstone, seepage
+             Four of five exceeded design capacity; WFK1 did not overtop (auxiliary spillway flow only). The earlier
+             line here read exceedance as the cause, and the correction after it read (1) as naming a geotechnical
+             cause; neither is the report's sentence. Whether "in every case ... exceeded its hydrologic design
+             limits" (Indus's quote) holds for WFK1 depends on which limit: OPEN
   coarse     the coarse input the forensic record does show is spatial: at CC23 the geotechnical borings sat ~900 ft
   input      upstream of the dam axis (GPT). Remote samples standing in for the site, the same shape as an airport
              standing in for a pocket
-  age        many past their 50-year O&M agreements; Atlas 14 (2013) raised the 100-yr 24-h rainfall 24-36.5%
-             over TP-40 (1961) across Wisconsin counties (Kimi)
-  outcome    NRCS RODs 2024: decommission all 14 Coon Creek and 9 West Fork Kickapoo dams; the decommission notch is
-             sized to pass "up to the 100-year flood event" (Kimi: the same stationary class)
+  age        planned 50-year service life exceeded (NRCS); O&M agreements per dam NC. Atlas 14 (2013) above TP-40
+             (1961) for the 100-yr 24-h rainfall: Kimi gives +24 to +36.5% by county; GPT finds a draft 2013
+             comparison with Ashland +38% and no statewide range: the range is OPEN
+  outcome    NRCS RODs 2024: decommission all 14 Coon Creek (county resolution confirms) and 9 West Fork Kickapoo
+             dams; the decommission notch is sized to pass "up to the 100-year flood event" (Kimi). Whether that is
+             the same stationary method: check the hydrology first (GPT)
   holder     roles split (GPT): SCS/NRCS designed (PL-566); counties sponsor; WI DNR oversees hazard; the Corps'
              National Inventory of Dams holds inventory records. The owner's Army Corps recollection is one of those
              roles, not the designer
-  2007       15.10 in / 24 h, 1.95x the published 100-yr depth (Kimi); 2008: 21 USGS record gauges (Kimi, GPT)
+  2007       15.10 in / 24 h at Hokah, MINNESOTA (MN DNR daily observation, 19 Aug; rainfall, not a Wisconsin
+             gauge; GPT); "1.95x the published 100-yr depth" (Kimi): comparator UNKNOWN. 2008: 21 peak-of-record in
+             32 USGS southern WI gauges (Kimi, GPT), not all 500-yr
 "three 500-year floods in a decade" [R: Indus, Kimi, GPT WO-X23]
-  one gauge, ~10 yr   P(>=3) ~1e-6: not chance; the baseline moved or the record is wrong
+  one gauge, ~10 yr   P(>=3) ~1.7e-6 under a stationary, independent model: very unlikely, not impossible; it does
+                      not by itself prove the baseline moved (GPT WO-X24 A4, corrected G7). Region and window were
+                      chosen after the events, so no exact p-value exists
   a region            depends on gauge count and correlation: N=32 independent 0.034, N=64 0.17 (GPT); N=60-120
                       15-49% (Kimi). Same watersheds hit in 2007 and 2018: ~2.2e-4 (Kimi)
   stage is not flow   Steuben 2018 crested higher than 2008 on less discharge (GPT); rainfall return periods are not
@@ -103,22 +117,41 @@ AMOC and model resolution [CARRIED: Indus G3]
   trend       higher resolution declines faster (Roberts 2020) vs no obvious influence of resolution on the forced
               response (Jackson 2022): OPEN, both kept; the owner's resolution point is documented for the mean
 ERCOT, February 2021 [CARRIED: Kimi WO-X22 G4, Doss-Gollin 2021; one family]
-  extreme winter planning figure 67,208 MW vs 76,819 MW realized no-shed peak; 1989 was colder at several stations;
-  deaths 111+ (Doss-Gollin) vs official 246 (Kimi, WO-X23): two counts, both kept
+  extreme winter planning figure 67,208 MW vs 76,819 MW ESTIMATED no-shed demand (not load served; GPT WO-X24);
+  1989 more severe by local temperature or estimated heating demand per capita, not at every station; deaths "at
+  least 111" (June report) and 246 (Texas DSHS, as of Oct 27, certifier records, direct, indirect and possible):
+  an earlier and a later count by different methods (T3, GPT), both kept
 Edenville / Sanford dams, Michigan, 2020 [CARRIED: GPT WO-X23 G4, independent forensic team final report p S-6]
   a 25-50 yr rainfall produced a 100-200 yr flood (35% runoff vs 12% in 1986); the embankment failed by static
-  liquefaction at a section not analysed: two sections evaluated on a ~6,000 ft embankment. Coarse sampling of the
-  ground, not of the weather
-the cold tail itself [CARRIED: Indus, Kimi, GPT WO-X23 H]
-  the coldest night warms faster than the winter mean at most stations since ~1980 and is flat at others (Intl Falls,
-  Hibbing, Embarrass, Grand Forks AP). One regional number would hide which places carry which trend
+  liquefaction at a section not analysed: two sections evaluated on a ~6,000 ft embankment. Sanford downstream then
+  overtopped (a different mechanism; GPT WO-X24, report sec 3.3 p34). Coarse sampling of the ground, not of the
+  weather; the 35% / 12% runoff figures are the ones to verify first (Indus)
+the cold tail itself [R: Indus, GPT WO-X24 C1]
+  absolute level: annual minimum and 2nd percentile warm 1.2-1.5x the DJF mean (medians, 31 stations); relative to
+  the mean (spread): less. Near-zero point estimates at several stations (Intl Falls, Grand Forks AP, Hibbing), 
+  negative at two short records. 19 of 31 positive, 12 negative on GPT's relative measure. One regional number would
+  hide which places carry which trend. T5 OPEN: level or spread
 the completeness filter [CARRIED: Kimi WO-X22 C]
-  a "complete winters only" rule removes the record winters; an averaging rule applied to time
+  a "complete winters only" rule CAN remove the record winters (it did at Tower, Embarrass, Cotton); an averaging rule
+  applied to time. Keep observed extremes regardless of a year's fit eligibility (GPT)
 
-Outside engineering: the sheltered station in people [Aisha WO-X24, all NC, candidates until primary texts are read]
-  pulse oximeters calibrated on lighter skin; eGFR race coefficient (dropped 2021); trial sites at academic centres;
-  King v. Ann Arbor (1979) on home language. Same shape: the instrument or the sample sits where measuring is easy,
-  and the result is applied to everyone
+Outside engineering: the sheltered station in people [Aisha WO-X24 candidates; primary text by GPT, Indus WO-X24 E]
+  pulse oximetry   Sjoding et al., NEJM 2020;383:2477 [C]: among SpO2 92-96%, arterial < 88% in 11.7% of
+                   MEASUREMENTS in Black vs 3.6% in White patients (Michigan; 17.0 vs 6.2% in a 178-hospital
+                   cohort); measurements, not patients; FDA 2025-01-07 draft guidance (non-disparate performance,
+                   Monk scale), not final
+  eGFR             NKF-ASN 2021: race-free CKD-EPI equation REFITTED (not the coefficient deleted); OPTN race-neutral
+                   rule 2022-07-27; waiting-time modification effective 2023-01-05 for eligible Black candidates with
+                   documentation, not automatic [C, GPT]
+  trial enrolment  FDA Drug Trials Snapshots 2020: 8% Black, 75% White, 6% Asian, 11% Hispanic, 32,000 participants,
+                   53 approvals [C]; that cohort only; the site-location mechanism UNSOURCED
+  home language    King v. Ann Arbor, 473 F.Supp. 1371, 1382-83 (E.D. Mich. 1979), under 20 USC 1703(f): failure to
+                   account for the home language in teaching standard English reading can be a barrier [C]; the
+                   court required appropriate action, not one program
+  housing          FHA Underwriting Manual 1938 para 937 [C, GPT]: neighbourhood racial composition and "change in
+                   occupancy" treated as negative risk in valuation: a group-level rule applied to each property; a
+                   rule, not a fitted average
+  shape            the instrument or the sample sits where measuring is easy, and the result is applied to everyone
 ```
 
 ## Absorbed cost: when prevention works, the record shows nothing (2026-12-07)
