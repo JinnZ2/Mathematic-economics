@@ -76,6 +76,12 @@ class Drift(unittest.TestCase):
             r.update(drift="DRIFTED", cause="REACTION_TO_OTHER", source="x", measure="m")
         self.assertEqual(drift.check(c)[1][0]["kind"], "MUTUAL_REACTION")                   # spiral vs collision
 
+    def test_read_depth(self):
+        c = copy.deepcopy(CASE); c["terms"][0]["rows"][0]["read_depth"] = "PRIMARY_TEXT"
+        self.assertEqual(drift.check(c)[0], [])
+        c["terms"][0]["rows"][0]["status"] = "PRIMARY_TEXT"
+        self.assertTrue(any("put it in read_depth" in e for e in drift.check(c)[0]))       # Kimi B3
+
     def test_bad_cause_refused(self):
         c = copy.deepcopy(CASE); c["terms"][0]["rows"][0]["cause"] = "BLAME"
         self.assertTrue(drift.check(c)[0])

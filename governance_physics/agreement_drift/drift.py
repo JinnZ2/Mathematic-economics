@@ -30,6 +30,9 @@ ROW_KEYS = {"party", "drift", "cause", "now", "since", "source", "status"}
 POWER = {"HIGH", "LOW", "COMPARABLE", "UNKNOWN"}
 # Aisha, WO-X14 Q3: many agreements are spoken or customary
 FORM = {"WRITTEN", "SPOKEN", "CUSTOMARY", "IMPLIED", "UNKNOWN"}
+# how far the source was read, kept apart from the claim's status so rows can move between this tool and the
+# trade_flow map (Kimi, WO-X14 fixcheck B3)
+READ_DEPTH = {"PRIMARY_TEXT", "CARRIED", "NC", "UNKNOWN"}
 
 
 def _no_source(v):
@@ -84,6 +87,11 @@ def check(case):
                 errs.append(f"{tid}/{p}: NOT_A_PARTY takes cause NOT_APPLICABLE")
             if r.get("status") not in STATUS:
                 errs.append(f"{tid}/{p}: status {r.get('status')!r}")
+            if r.get("read_depth", "UNKNOWN") not in READ_DEPTH:
+                errs.append(f"{tid}/{p}: read_depth {r.get('read_depth')!r} not in {sorted(READ_DEPTH)} "
+                            "(read depth is its own field; status says what kind of claim it is)")
+            if r.get("status") in READ_DEPTH - {"UNKNOWN"}:
+                errs.append(f"{tid}/{p}: {r.get('status')!r} is a read depth: put it in read_depth")
             if r.get("power_to_hold", "UNKNOWN") not in POWER:
                 errs.append(f"{tid}/{p}: power_to_hold {r.get('power_to_hold')!r} not in {sorted(POWER)}")
             if ref == "SAME" and _no_source(r.get("measure")):
