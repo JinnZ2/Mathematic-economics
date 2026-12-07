@@ -6,5 +6,8 @@ T2_accession_terms       OPEN                        US=UNKNOWN/UNKNOWN  China=U
 T3_export_buildup        OPEN                        US=UNKNOWN/UNKNOWN  China=UNKNOWN/UNKNOWN
 T4_sea_lanes_for_access  OPEN                        US=UNKNOWN/UNKNOWN  China=UNKNOWN/UNKNOWN
 T5_tariff_authority      OPEN (other side UNKNOWN)   US=DRIFTED/TERM_MEANING_SHIFTED  China=UNKNOWN/NOT_APPLICABLE
+T6_overcapacity_term     NOT_COMPARABLE              US=UNKNOWN/UNKNOWN  China=UNKNOWN/UNKNOWN
 
-terms by kind (count rule: one per term; no blame total): {"OPEN": 3, "OPEN (other side UNKNOWN)": 2}
+excluded as NOT_COMPARABLE (parties mean different things by the term): 1
+
+terms by kind (count rule: one per term; no blame total): {"NOT_COMPARABLE": 1, "OPEN": 3, "OPEN (other side UNKNOWN)": 2}

@@ -22,7 +22,9 @@ term (what was agreed · when · source)
 
 cause   MISUNDERSTANDING · GOAL_CHANGED · OUTSIDE_SHOCK · TERM_MEANING_SHIFTED ·
         CAPACITY_LOST · REACTION_TO_OTHER · NOT_APPLICABLE · UNKNOWN
-kind    CROSSING (both drifted) · ONE_SIDED · OPEN (a side UNKNOWN) · HELD
+kind    NOT_COMPARABLE (referent DIFFERENT) · CROSSING (both drifted) · ONE_SIDED · OPEN · HELD
+referent SAME | DIFFERENT | UNKNOWN per term: the term-identity gate (Indus, WO-X13); a comparison prints
+        how many terms it excluded
 ```
 
 ## Rules the checker enforces

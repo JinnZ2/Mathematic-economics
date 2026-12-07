@@ -23,6 +23,8 @@ DRIFT = {"HELD", "DRIFTED", "UNKNOWN"}
 CAUSE = {"MISUNDERSTANDING", "GOAL_CHANGED", "OUTSIDE_SHOCK", "TERM_MEANING_SHIFTED",
          "CAPACITY_LOST", "REACTION_TO_OTHER", "NOT_APPLICABLE", "UNKNOWN"}
 STATUS = {"OBSERVED", "DERIVED", "PROPOSED", "CARRIED"}
+# term-identity gate (Indus, WO-X13 part E): do both parties mean the same thing by the term?
+REFERENT = {"SAME", "DIFFERENT", "UNKNOWN"}
 ROW_KEYS = {"party", "drift", "cause", "now", "since", "source", "status"}
 
 
@@ -40,6 +42,9 @@ def check(case):
                 errs.append(f"{tid}: missing {k}")
         if t.get("status") not in STATUS:
             errs.append(f"{tid}: status {t.get('status')!r} not in {sorted(STATUS)}")
+        ref = t.get("referent", "UNKNOWN")
+        if ref not in REFERENT:
+            errs.append(f"{tid}: referent {ref!r} not in {sorted(REFERENT)}")
         rows = {r.get("party"): r for r in t.get("rows", [])}
         if set(rows) != set(parties):
             errs.append(f"{tid}: rows for {sorted(rows)} but parties are {sorted(parties)} "
@@ -62,7 +67,9 @@ def check(case):
                 errs.append(f"{tid}/{p}: a drift reading needs a source (or status PROPOSED)")
         drifted = [p for p in parties if rows.get(p, {}).get("drift") == "DRIFTED"]
         unknown = [p for p in parties if rows.get(p, {}).get("drift", "UNKNOWN") == "UNKNOWN"]
-        if len(drifted) >= 2:
+        if ref == "DIFFERENT":
+            kind = "NOT_COMPARABLE"
+        elif len(drifted) >= 2:
             kind = "CROSSING"
         elif drifted and unknown:
             kind = "OPEN (other side UNKNOWN)"
@@ -72,7 +79,7 @@ def check(case):
             kind = "OPEN"
         else:
             kind = "HELD"
-        report.append({"term": tid, "kind": kind,
+        report.append({"term": tid, "kind": kind, "referent": ref,
                        "rows": {p: (rows.get(p, {}).get("drift"), rows.get(p, {}).get("cause"))
                                 for p in parties}})
     return errs, report
@@ -87,6 +94,8 @@ def render(case, report):
     kinds = {}
     for r in report:
         kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1
+    nc = kinds.get("NOT_COMPARABLE", 0)
+    out += ["", f"excluded as NOT_COMPARABLE (parties mean different things by the term): {nc}"]
     out += ["", "terms by kind (count rule: one per term; no blame total): "
             + json.dumps(kinds, sort_keys=True)]
     return "\n".join(out)

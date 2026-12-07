@@ -1,27 +1,181 @@
 {
  "case": "US-China trade order, first pass",
  "status": "PROPOSED skeleton, 2026-12-07. Co-authored. CARRIED = Claude's or a fetch-tool summary's statement, not re-read at source; [NC] in a note = not checked. Rows nobody has filled stay UNKNOWN. Filled by WO-X13 returns and later orders.",
- "parties": ["US", "China"],
+ "parties": [
+  "US",
+  "China"
+ ],
  "terms": [
-  {"id": "T1_dispute_appeals", "agreed": "WTO members keep the Appellate Body staffed (DSU Article 17: vacancies filled as they arise)", "when": "1995", "source": "https://www.piie.com/blogs/realtime-economics/2026/can-rule-law-be-restored-world-trading-system", "status": "CARRIED",
+  {
+   "id": "T1_dispute_appeals",
+   "agreed": "WTO members keep the Appellate Body staffed (DSU Article 17: vacancies filled as they arise)",
+   "when": "1995",
+   "source": "https://www.piie.com/blogs/realtime-economics/2026/can-rule-law-be-restored-world-trading-system",
+   "status": "CARRIED",
    "rows": [
-    {"party": "US", "drift": "DRIFTED", "cause": "UNKNOWN", "now": "blocked appointments; body without members since 2019-12-11", "since": "2019-12-11", "source": "https://www.piie.com/blogs/realtime-economics/2026/can-rule-law-be-restored-world-trading-system", "status": "CARRIED", "note": "the US states objections to Appellate Body overreach; cause class left UNKNOWN until those statements are read: GOAL_CHANGED vs TERM_MEANING_SHIFTED is the open question"},
-    {"party": "China", "drift": "UNKNOWN", "cause": "UNKNOWN", "now": "MPIA participant [NC]", "since": "", "source": "", "status": "CARRIED"}]},
-  {"id": "T2_accession_terms", "agreed": "China's WTO accession protocol: market-access and subsidy commitments; Section 15 non-market-economy method for 15 years", "when": "2001-12-11", "source": "", "status": "CARRIED",
+    {
+     "party": "US",
+     "drift": "DRIFTED",
+     "cause": "UNKNOWN",
+     "now": "blocked appointments; body without members since 2019-12-11",
+     "since": "2019-12-11",
+     "source": "https://www.piie.com/blogs/realtime-economics/2026/can-rule-law-be-restored-world-trading-system",
+     "status": "CARRIED",
+     "note": "the US states objections to Appellate Body overreach; cause class left UNKNOWN until those statements are read: GOAL_CHANGED vs TERM_MEANING_SHIFTED is the open question"
+    },
+    {
+     "party": "China",
+     "drift": "UNKNOWN",
+     "cause": "UNKNOWN",
+     "now": "MPIA participant [NC]",
+     "since": "",
+     "source": "",
+     "status": "CARRIED"
+    }
+   ]
+  },
+  {
+   "id": "T2_accession_terms",
+   "agreed": "China's WTO accession protocol: market-access and subsidy commitments; Section 15 non-market-economy method for 15 years",
+   "when": "2001-12-11",
+   "source": "",
+   "status": "CARRIED",
    "rows": [
-    {"party": "US", "drift": "UNKNOWN", "cause": "UNKNOWN", "now": "kept non-market-economy treatment after 2016 [NC]", "since": "", "source": "", "status": "CARRIED", "note": "whether Section 15 expiry required ending that treatment is itself disputed: candidate TERM_MEANING_SHIFTED"},
-    {"party": "China", "drift": "UNKNOWN", "cause": "UNKNOWN", "now": "subsidy and state-enterprise practice contested by partners [NC]", "since": "", "source": "", "status": "CARRIED"}]},
-  {"id": "T3_export_buildup", "agreed": "UNKNOWN which agreed term covers state-directed export capacity; slot kept", "when": "UNKNOWN", "source": "", "status": "PROPOSED",
+    {
+     "party": "US",
+     "drift": "UNKNOWN",
+     "cause": "UNKNOWN",
+     "now": "kept non-market-economy treatment after 2016 [NC]",
+     "since": "",
+     "source": "",
+     "status": "CARRIED",
+     "note": "whether Section 15 expiry required ending that treatment is itself disputed: candidate TERM_MEANING_SHIFTED"
+    },
+    {
+     "party": "China",
+     "drift": "UNKNOWN",
+     "cause": "UNKNOWN",
+     "now": "subsidy and state-enterprise practice contested by partners [NC]",
+     "since": "",
+     "source": "",
+     "status": "CARRIED"
+    }
+   ]
+  },
+  {
+   "id": "T3_export_buildup",
+   "agreed": "UNKNOWN which agreed term covers state-directed export capacity; slot kept",
+   "when": "UNKNOWN",
+   "source": "",
+   "status": "PROPOSED",
    "rows": [
-    {"party": "US", "drift": "UNKNOWN", "cause": "UNKNOWN", "now": "", "since": "", "source": "", "status": "PROPOSED", "note": "owner, voice 2026-12-07: America 'going into over financialization for a specific purpose'"},
-    {"party": "China", "drift": "UNKNOWN", "cause": "UNKNOWN", "now": "", "since": "", "source": "", "status": "PROPOSED", "note": "owner, voice 2026-12-07: China 'did go into overproduction for a purpose' (security, building up inside a Western method)"}]},
-  {"id": "T4_sea_lanes_for_access", "agreed": "postwar trade: US protects sea lanes and opens markets; partners give bases, military access, dollar use", "when": "UNKNOWN (no single instrument; read as an unwritten bargain)", "source": "", "status": "PROPOSED",
+    {
+     "party": "US",
+     "drift": "UNKNOWN",
+     "cause": "UNKNOWN",
+     "now": "",
+     "since": "",
+     "source": "",
+     "status": "PROPOSED",
+     "note": "owner, voice 2026-12-07: America 'going into over financialization for a specific purpose'"
+    },
+    {
+     "party": "China",
+     "drift": "UNKNOWN",
+     "cause": "UNKNOWN",
+     "now": "",
+     "since": "",
+     "source": "",
+     "status": "PROPOSED",
+     "note": "owner, voice 2026-12-07: China 'did go into overproduction for a purpose' (security, building up inside a Western method)"
+    }
+   ]
+  },
+  {
+   "id": "T4_sea_lanes_for_access",
+   "agreed": "postwar trade: US protects sea lanes and opens markets; partners give bases, military access, dollar use",
+   "when": "UNKNOWN (no single instrument; read as an unwritten bargain)",
+   "source": "",
+   "status": "PROPOSED",
    "rows": [
-    {"party": "US", "drift": "UNKNOWN", "cause": "UNKNOWN", "now": "", "since": "", "source": "", "status": "PROPOSED"},
-    {"party": "China", "drift": "UNKNOWN", "cause": "UNKNOWN", "now": "", "since": "", "source": "", "status": "PROPOSED", "note": "China outside the alliance side of this bargain; whether it is a party to T4 at all is open"}]},
-  {"id": "T5_tariff_authority", "agreed": "US tariffs rest on authority Congress delegated", "when": "UNKNOWN", "source": "https://www.cfr.org/articles/the-supreme-court-clipped-trumps-tariff-powers-and-opened-new-trade-battle-fronts", "status": "CARRIED",
+    {
+     "party": "US",
+     "drift": "UNKNOWN",
+     "cause": "UNKNOWN",
+     "now": "",
+     "since": "",
+     "source": "",
+     "status": "PROPOSED"
+    },
+    {
+     "party": "China",
+     "drift": "UNKNOWN",
+     "cause": "UNKNOWN",
+     "now": "",
+     "since": "",
+     "source": "",
+     "status": "PROPOSED",
+     "note": "China outside the alliance side of this bargain; whether it is a party to T4 at all is open"
+    }
+   ]
+  },
+  {
+   "id": "T5_tariff_authority",
+   "agreed": "US tariffs rest on authority Congress delegated",
+   "when": "UNKNOWN",
+   "source": "https://www.cfr.org/articles/the-supreme-court-clipped-trumps-tariff-powers-and-opened-new-trade-battle-fronts",
+   "status": "CARRIED",
    "rows": [
-    {"party": "US", "drift": "DRIFTED", "cause": "TERM_MEANING_SHIFTED", "now": "Supreme Court 6-3: IEEPA does not authorize tariffs; duties moved to Section 122, then 301", "since": "2026-02-20", "source": "https://www.cfr.org/articles/the-supreme-court-clipped-trumps-tariff-powers-and-opened-new-trade-battle-fronts", "status": "CARRIED", "note": "drift inside one party (executive vs Congress and court); recorded so a domestic drift is not read as the other side's doing"},
-    {"party": "China", "drift": "UNKNOWN", "cause": "NOT_APPLICABLE", "now": "", "since": "", "source": "", "status": "CARRIED", "note": "the term is internal to the US; China's equivalent (who may set tariffs) is a separate slot not yet made"}]}
+    {
+     "party": "US",
+     "drift": "DRIFTED",
+     "cause": "TERM_MEANING_SHIFTED",
+     "now": "Supreme Court 6-3: IEEPA does not authorize tariffs; duties moved to Section 122, then 301",
+     "since": "2026-02-20",
+     "source": "https://www.cfr.org/articles/the-supreme-court-clipped-trumps-tariff-powers-and-opened-new-trade-battle-fronts",
+     "status": "CARRIED",
+     "note": "drift inside one party (executive vs Congress and court); recorded so a domestic drift is not read as the other side's doing"
+    },
+    {
+     "party": "China",
+     "drift": "UNKNOWN",
+     "cause": "NOT_APPLICABLE",
+     "now": "",
+     "since": "",
+     "source": "",
+     "status": "CARRIED",
+     "note": "the term is internal to the US; China's equivalent (who may set tariffs) is a separate slot not yet made"
+    }
+   ]
+  },
+  {
+   "id": "T6_overcapacity_term",
+   "agreed": "UNKNOWN: no agreed definition between the parties; slot kept because both use the word",
+   "when": "UNKNOWN",
+   "source": "",
+   "status": "CARRIED",
+   "referent": "DIFFERENT",
+   "note": "Indus, WO-X13 part D (attempted, not native): in Chinese official text 产能过剩 is a sectoral condition the state concedes and says it is cutting (供强需弱, 部分行业产能过剩); USTR's 2026 determinations use 'structural excess capacity' as a defined legal term for a national tariff. Kimi's native read pending",
+   "rows": [
+    {
+     "party": "US",
+     "drift": "UNKNOWN",
+     "cause": "UNKNOWN",
+     "now": "'structural excess capacity' as a legal term in Section 301 determinations, 2026-11-25",
+     "since": "",
+     "source": "Indus WO-X13 return",
+     "status": "CARRIED"
+    },
+    {
+     "party": "China",
+     "drift": "UNKNOWN",
+     "cause": "UNKNOWN",
+     "now": "产能过剩 conceded as sectoral; capacity monitoring and early-warning mechanism in the 15th Five-Year Plan",
+     "since": "",
+     "source": "Indus WO-X13 return",
+     "status": "CARRIED"
+    }
+   ]
+  }
  ]
 }
