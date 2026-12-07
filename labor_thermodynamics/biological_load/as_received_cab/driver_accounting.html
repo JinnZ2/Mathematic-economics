@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Physical Accounting of a Driver — five days a week in a cab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f4ef; --surface:#fdfcfa; --surface-2:#efece5;
+  --ink:#171b21; --ink-dim:#5d636c; --ink-faint:#8a8f97;
+  --steel:#26506e; --steel-dim:#dfe8ef;
+  --oxide:#9d3f26; --oxide-dim:#f2e2db;
+  --amber:#8a6212; --amber-dim:#f4ecd8;
+  --rule:rgba(23,27,33,0.13); --rule-strong:rgba(23,27,33,0.28);
+  --grid:rgba(38,80,110,0.055);
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  --sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#101418; --surface:#161b21; --surface-2:#1d232a;
+    --ink:#e6e3dd; --ink-dim:#9aa1a9; --ink-faint:#6d747c;
+    --steel:#7fa9c8; --steel-dim:#1c2b36;
+    --oxide:#d47c58; --oxide-dim:#2e1d17;
+    --amber:#cfa04a; --amber-dim:#2a2317;
+    --rule:rgba(230,227,221,0.13); --rule-strong:rgba(230,227,221,0.3);
+    --grid:rgba(127,169,200,0.06);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--sans); font-weight:400; line-height:1.55;
+  font-size:16px;
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:28px 28px;
+  background-position:-1px -1px;
+}
+.wrap{max-width:1000px; margin:0 auto; padding:0 22px 90px}
+header.top{
+  padding:64px 0 34px; border-bottom:2px solid var(--rule-strong); margin-bottom:38px;
+}
+.eyebrow{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--steel); font-weight:500; display:flex; gap:12px; align-items:center; flex-wrap:wrap;
+}
+.eyebrow .sq{width:8px;height:8px;background:var(--oxide); display:inline-block}
+h1{
+  font-size:clamp(30px,5.2vw,52px); line-height:1.04; letter-spacing:-.022em;
+  font-weight:600; margin:20px 0 0; max-width:19ch;
+}
+h1 em{font-style:normal; color:var(--oxide)}
+.standfirst{
+  margin:22px 0 0; max-width:62ch; font-size:17.5px; color:var(--ink-dim); font-weight:300;
+}
+.standfirst strong{color:var(--ink); font-weight:500}
+
+/* hero metrics */
+.hero{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+  border:1px solid var(--rule-strong); background:var(--surface);
+  margin:38px 0 54px;
+}
+.hero .cell{padding:22px 20px; border-right:1px solid var(--rule)}
+.hero .cell:last-child{border-right:none}
+.hero .n{
+  font-family:var(--mono); font-size:clamp(24px,3.4vw,34px); font-weight:600;
+  letter-spacing:-.02em; line-height:1; color:var(--ink); font-variant-numeric:tabular-nums;
+}
+.hero .n .u{font-size:.52em; color:var(--ink-dim); font-weight:400; margin-left:2px}
+.hero .lab{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-faint); margin-top:11px; line-height:1.45;
+}
+.hero .cell.accent{background:var(--oxide-dim)}
+.hero .cell.accent .n{color:var(--oxide)}
+
+section{margin:0 0 52px}
+.slabel{
+  display:flex; align-items:baseline; gap:12px; margin-bottom:16px;
+  font-family:var(--mono); font-size:11px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--ink-faint); border-bottom:1px solid var(--rule); padding-bottom:9px;
+}
+.slabel .num{color:var(--steel); font-weight:600}
+.slabel .t{color:var(--ink); font-weight:500; letter-spacing:.09em}
+h2{
+  font-size:clamp(20px,2.6vw,26px); font-weight:600; letter-spacing:-.015em;
+  margin:0 0 14px; line-height:1.22;
+}
+p{margin:0 0 15px; max-width:68ch}
+p.wide{max-width:78ch}
+small.src{display:block; font-size:12.5px; color:var(--ink-faint); margin-top:8px; max-width:68ch}
+
+/* tables */
+.tw{overflow-x:auto; margin:20px 0 8px; border:1px solid var(--rule); background:var(--surface)}
+table{border-collapse:collapse; width:100%; font-size:14.5px; min-width:520px}
+thead th{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.09em; text-transform:uppercase;
+  text-align:left; color:var(--ink-dim); font-weight:500;
+  padding:11px 14px; border-bottom:1px solid var(--rule-strong); background:var(--surface-2);
+  white-space:nowrap;
+}
+tbody td{padding:10px 14px; border-bottom:1px solid var(--rule); vertical-align:top}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:rgba(38,80,110,0.022)}
+tbody tr:hover{background:rgba(38,80,110,0.05)}
+td.n,th.n{text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums; white-space:nowrap}
+td.k{font-weight:500}
+code{font-family:var(--mono); font-size:.9em; background:var(--surface-2); padding:1px 5px; border-radius:2px}
+
+/* sliver bar: the body's share of the heat */
+.share{display:flex; align-items:center; gap:9px; min-width:130px}
+.share .track{
+  position:relative; flex:1; height:9px; background:var(--steel-dim);
+  border:1px solid var(--rule); min-width:64px;
+}
+.share .fill{position:absolute; inset:0 auto 0 0; background:var(--oxide)}
+.share .pc{font-family:var(--mono); font-size:11.5px; color:var(--oxide); font-variant-numeric:tabular-nums; min-width:34px; text-align:right}
+
+/* cards */
+.cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(228px,1fr)); gap:14px; margin:20px 0}
+.card{
+  background:var(--surface); border:1px solid var(--rule); padding:17px 17px 15px;
+  border-left:3px solid var(--steel);
+}
+.card.ox{border-left-color:var(--oxide)}
+.card.am{border-left-color:var(--amber)}
+.card h3{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--ink-faint); margin:0 0 8px; font-weight:500;
+}
+.card .v{font-family:var(--mono); font-size:22px; font-weight:600; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+.card .v small{font-size:.5em; font-weight:400; color:var(--ink-dim)}
+.card p{font-size:13.5px; color:var(--ink-dim); margin:8px 0 0; max-width:none}
+
+/* the inversion block */
+.invert{
+  border:1px solid var(--rule-strong); background:var(--surface);
+  display:grid; grid-template-columns:1fr 1fr; margin:22px 0 8px;
+}
+.invert > div{padding:20px}
+.invert > div:first-child{border-right:1px solid var(--rule)}
+.invert h4{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  margin:0 0 12px; color:var(--ink-faint); font-weight:500;
+}
+.invert ul{margin:0; padding-left:16px; font-size:14px; color:var(--ink-dim)}
+.invert li{margin-bottom:7px}
+.invert li b{color:var(--ink); font-weight:500; font-family:var(--mono); font-variant-numeric:tabular-nums}
+
+/* callout */
+.callout{
+  border-left:3px solid var(--oxide); background:var(--oxide-dim);
+  padding:17px 19px; margin:22px 0; font-size:15px; max-width:none;
+}
+.callout p{margin:0; max-width:none}
+.callout p + p{margin-top:10px}
+.callout .tag{
+  font-family:var(--mono); font-size:10px; letter-spacing:.11em; text-transform:uppercase;
+  color:var(--oxide); display:block; margin-bottom:7px; font-weight:600;
+}
+
+/* three-way choice */
+.three{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--rule-strong); margin:20px 0}
+.three > div{padding:18px 16px; border-right:1px solid var(--rule)}
+.three > div:last-child{border-right:none}
+.three .t{font-family:var(--mono); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--oxide); font-weight:600; margin-bottom:9px}
+.three p{font-size:13.5px; color:var(--ink-dim); margin:0; max-width:none}
+
+/* assumptions */
+.assump{border:1px solid var(--rule); background:var(--surface-2); padding:20px 22px; margin-top:8px}
+.assump dl{display:grid; grid-template-columns:190px 1fr; gap:7px 18px; margin:0; font-size:13.5px}
+.assump dt{font-family:var(--mono); font-size:11.5px; color:var(--steel); letter-spacing:.02em}
+.assump dd{margin:0; color:var(--ink-dim)}
+.assump .note{font-size:12.5px; color:var(--ink-faint); margin:16px 0 0; padding-top:13px; border-top:1px solid var(--rule); max-width:none}
+
+footer{
+  margin-top:56px; padding-top:20px; border-top:2px solid var(--rule-strong);
+  font-family:var(--mono); font-size:11.5px; color:var(--ink-faint); line-height:1.7;
+  display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;
+}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:repeat(2,1fr)}
+  .hero .cell:nth-child(2){border-right:none}
+  .hero .cell:nth-child(1),.hero .cell:nth-child(2){border-bottom:1px solid var(--rule)}
+  .invert{grid-template-columns:1fr}
+  .invert > div:first-child{border-right:none; border-bottom:1px solid var(--rule)}
+  .three{grid-template-columns:1fr}
+  .three > div{border-right:none; border-bottom:1px solid var(--rule)}
+  .three > div:last-child{border-bottom:none}
+  .assump dl{grid-template-columns:1fr; gap:2px 0}
+  .assump dd{margin-bottom:9px}
+  header.top{padding-top:42px}
+}
+@media print{
+  body{background:#fff; background-image:none; font-size:11pt}
+  .wrap{max-width:none; padding:0}
+  section{margin-bottom:26px; break-inside:avoid}
+  .hero,.tw,.cards,.invert,.three,.callout,.assump{break-inside:avoid}
+  .hero .cell.accent{background:#f2e2db !important}
+  thead th{background:#efece5 !important}
+  footer{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow"><span class="sq"></span><span>Physical accounting · five days a week · northern winter</span></div>
+  <h1>What a driver is, in <em>joules and degrees</em></h1>
+  <p class="standfirst">Every number here is an engineering estimate with its assumption printed beside it. The purpose is not to describe a feeling. It is to put a person into the same units as the machine — so that a cost which is currently paid in body heat appears, for once, as a line item.</p>
+</header>
+
+<div class="hero">
+  <div class="cell"><div class="n">120<span class="u">h</span></div><div class="lab">in the box per week<br>70 on the clock · 50 "rest"</div></div>
+  <div class="cell accent"><div class="n">3.7<span class="u">kW</span></div><div class="lab">heat the box loses<br>at −50 °F</div></div>
+  <div class="cell"><div class="n">3.4<span class="u">%</span></div><div class="lab">of that supplied<br>by the body</div></div>
+  <div class="cell"><div class="n">2.1<span class="u">×</span></div><div class="lab">a house's annual heat<br>for 4 m² of floor</div></div>
+</div>
+
+<section>
+  <div class="slabel"><span class="num">01</span><span class="t">The envelope</span></div>
+  <h2>The living space is not the deprivation. The building around it is.</h2>
+  <p class="wide">A sleeper cab is roughly the size of an office cubicle. That matters, because it removes the easy objection. The problem is not that the space is small. The problem is that a cubicle sits inside a heated building and a cab sits inside the weather.</p>
+  <div class="tw"><table>
+    <thead><tr><th>measure</th><th class="n">value</th><th>note</th></tr></thead>
+    <tbody>
+      <tr><td class="k">habitable floor</td><td class="n">3.8 m²</td><td>2.0 × 1.9 m</td></tr>
+      <tr><td class="k">bunk</td><td class="n">1.8 m²</td><td>0.9 × 2.0 m</td></tr>
+      <tr><td class="k">shell area exposed</td><td class="n">≈18 m²</td><td>2 sides + roof + floor + front + rear</td></tr>
+      <tr><td class="k">headroom</td><td class="n">1.8–2.1 m</td><td>at the highest point only; no standing for 120 h</td></tr>
+      <tr><td class="k">rig length</td><td class="n">24.4 m</td><td>80 ft, cow guard to rear bumper</td></tr>
+      <tr><td class="k">cargo volume carried</td><td class="n">≈115 m³</td><td>53 ft trailer interior</td></tr>
+      <tr><td class="k">responsibility : habitable space</td><td class="n">30 : 1</td><td>115 m³ of asset per 4 m³ of person</td></tr>
+      <tr><td class="k">office cubicle, for comparison</td><td class="n">≈2.3 m²</td><td>1.5 × 1.5 m — smaller than the cab</td></tr>
+    </tbody>
+  </table></div>
+  <small class="src">The cubicle is the point: the cab is not a smaller box than the one an office worker sits in. It is the same box, with the building removed.</small>
+</section>
+
+<section>
+  <div class="slabel"><span class="num">02</span><span class="t">The time budget</span></div>
+  <h2>Fifty of the hours are legally rest. All of them are spent in the box.</h2>
+  <p class="wide">The ten-hour break does not remove the driver from the cab. It removes the driver from the clock. The person stays with the 80 feet and the cargo, at the same ambient temperature, responsible for both.</p>
+  <div class="tw"><table>
+    <thead><tr><th>account</th><th class="n">per week</th><th class="n">per year</th><th>what it is</th></tr></thead>
+    <tbody>
+      <tr><td class="k">occupancy of the box</td><td class="n">120 h</td><td class="n">6,240 h</td><td>5 days × 24 h</td></tr>
+      <tr><td class="k">on duty / driving</td><td class="n">70 h</td><td class="n">3,640 h</td><td>58% of the time in the box</td></tr>
+      <tr><td class="k">"off duty" but in the box</td><td class="n">50 h</td><td class="n">2,600 h</td><td>custodial, unpaid, unclocked</td></tr>
+      <tr><td class="k">a full-time job, for comparison</td><td class="n">40 h</td><td class="n">2,080 h</td><td>the custodial hours alone exceed it</td></tr>
+    </tbody>
+  </table></div>
+  <small class="src">Rule for the count: 5 days × 24 h occupancy; 70 h is the on-duty cycle over those 5 days; the remainder is break time spent in the same box.</small>
+</section>
+
+<section>
+  <div class="slabel"><span class="num">03</span><span class="t">The thermal budget</span></div>
+  <h2>The body supplies about one thirtieth of what the box needs.</h2>
+  <p class="wide">Heat loss through a steel shell with single glazing, thermal bridges and door seals, plus the outdoor air a person must breathe. Body output is a light-work average of 125 W. The sliver is the body.</p>
+  <div class="tw"><table>
+    <thead><tr><th>ambient</th><th class="n">box loses</th><th class="n">body gives</th><th>body's share</th><th class="n">bought : own</th></tr></thead>
+    <tbody>
+      <tr><td class="k">−50 °F / −45.6 °C</td><td class="n">2.5–4.8 kW</td><td class="n">125 W</td><td><div class="share"><div class="track"><div class="fill" style="width:3.4%"></div></div><span class="pc">3.4%</span></div></td><td class="n">20–38×</td></tr>
+      <tr><td class="k">−30 °F / −34.4 °C</td><td class="n">2.1–4.0 kW</td><td class="n">125 W</td><td><div class="share"><div class="track"><div class="fill" style="width:4.1%"></div></div><span class="pc">4.1%</span></div></td><td class="n">17–32×</td></tr>
+      <tr><td class="k">−20 °F / −28.9 °C</td><td class="n">1.9–3.5 kW</td><td class="n">125 W</td><td><div class="share"><div class="track"><div class="fill" style="width:4.6%"></div></div><span class="pc">4.6%</span></div></td><td class="n">15–28×</td></tr>
+      <tr><td class="k">0 °F / −17.8 °C</td><td class="n">1.4–2.7 kW</td><td class="n">125 W</td><td><div class="share"><div class="track"><div class="fill" style="width:6.1%"></div></div><span class="pc">6.1%</span></div></td><td class="n">11–22×</td></tr>
+      <tr><td class="k">freezing / 0 °C</td><td class="n">0.7–1.4 kW</td><td class="n">125 W</td><td><div class="share"><div class="track"><div class="fill" style="width:12%"></div></div><span class="pc">12%</span></div></td><td class="n">6–11×</td></tr>
+    </tbody>
+  </table></div>
+  <small class="src">Range is the shell U-value band, 2.0–4.0 W/m²K. Body share shown at the mid case. At −50 °F, <strong>96.6% of the driver's homeostasis is a cash transaction.</strong></small>
+</section>
+
+<section>
+  <div class="slabel"><span class="num">04</span><span class="t">The fuel budget</span></div>
+  <h2>Only the engine can deliver the week's heat. That is the whole problem.</h2>
+  <div class="tw"><table>
+    <thead><tr><th>supply</th><th class="n">output</th><th class="n">run time needed</th><th class="n">fuel / week</th><th>feasible in a 120-hour week?</th></tr></thead>
+    <tbody>
+      <tr><td class="k">engine idle, 15 L Class 8</td><td class="n">6.0 kW</td><td class="n">73 h</td><td class="n">220 L · 58 gal</td><td>yes — the expensive, dirty one</td></tr>
+      <tr><td class="k">APU</td><td class="n">2.5 kW</td><td class="n">176 h</td><td class="n">176 L · 47 gal</td><td><strong>no — more hours than the week contains</strong></td></tr>
+      <tr><td class="k">diesel bunk heater</td><td class="n">2.0 kW</td><td class="n">220 h</td><td class="n">88 L · 23 gal</td><td><strong>no — more hours than the week contains</strong></td></tr>
+    </tbody>
+  </table></div>
+  <div class="cards">
+    <div class="card ox"><h3>Cost of the only feasible route</h3><div class="v">$232 <small>/ week</small></div><p>58 gallons at $4.00 — about <strong>$12,087 a year</strong> to not freeze while parked.</p></div>
+    <div class="card"><h3>Energy to warm the engine itself</h3><div class="v">91 <small>MJ</small></div><p>1,200 kg block + 43 kg coolant to 80 °C from −20 °F. At −50 °F it is 105 MJ — up to 4.8 h at 6 kW of coolant heat.</p></div>
+    <div class="card am"><h3>Time before the cab sees heat</h3><div class="v">2.3–4.8 <small>h</small></div><p>At idle, 3 L/h is 108 MJ/h of fuel, of which 30–40% reaches coolant. The first hours warm the iron, not the person.</p></div>
+  </div>
+  <div class="callout">
+    <span class="tag">The design contradiction</span>
+    <p>The two efficient heat sources cannot deliver the week's heat inside the week. So the equipment pushes the driver onto the engine — and the anti-idling rule penalises the only option that works.</p>
+  </div>
+</section>
+
+<section>
+  <div class="slabel"><span class="num">05</span><span class="t">The reliability account</span></div>
+  <h2>Equipment hours are a fixed account. The driver pays into it with body heat.</h2>
+  <p class="wide">Every hour on the APU or the bunk heater is an hour off its service life. So the driver runs them as little as possible — which means absorbing the temperature difference personally, so the machine is available on the night it is actually needed.</p>
+  <div class="tw"><table>
+    <thead><tr><th>service interval</th><th class="n">consumed at 120 h/week</th><th>consequence</th></tr></thead>
+    <tbody>
+      <tr><td class="k">500 h</td><td class="n">4.2 weeks</td><td>a season of comfort is a month of running</td></tr>
+      <tr><td class="k">1,000 h</td><td class="n">8.3 weeks</td><td>about two months</td></tr>
+      <tr><td class="k">2,000 h</td><td class="n">16.7 weeks</td><td>about four months</td></tr>
+      <tr><td class="k">5,000 h</td><td class="n">41.7 weeks</td><td>about ten months</td></tr>
+    </tbody>
+  </table></div>
+  <div class="three">
+    <div><div class="t">Option A — cold</div><p>Do not run the heat. The body absorbs a deficit it cannot make up. At −20 °F, breaking even requires about 5.8 clo; at −50 °F, about 7.3. An ordinary winter bag is 3–5.</p></div>
+    <div><div class="t">Option B — breakdown</div><p>Run the heat. Spend the service life. Risk that the APU or heater is not there on the night it is needed, at the temperature where it cannot be substituted.</p></div>
+    <div><div class="t">Option C — fire</div><p>Run a diesel-fired heater in the bunk through its life. Bunk-heater fires are a real failure mode, and the risk rises with use.</p></div>
+  </div>
+  <small class="src">These are not preferences. They are the three failure modes the architecture leaves available, and choosing one each night is the only degree of freedom in the system.</small>
+</section>
+
+<section>
+  <div class="slabel"><span class="num">06</span><span class="t">The air constraint</span></div>
+  <h2>The box has to leak to be breathable, and leaking is what makes it cold.</h2>
+  <div class="cards">
+    <div class="card"><h3>CO₂, sealed 4 m³ cab, one person</h3><div class="v">+4,680 <small>ppm/h</small></div><p>Crosses 5,000 ppm — a common indoor air quality limit — in about <strong>1 hour</strong>.</p></div>
+    <div class="card"><h3>Ventilation required</h3><div class="v">9 <small>m³/h</small></div><p>About 2.5 L/s of outdoor air. Heating it from −45 °C costs another 232 W.</p></div>
+    <div class="card ox"><h3>The contradiction</h3><div class="v">∅</div><p>Seal it and you suffocate in an hour. Open it and the shell loss stands. The occupant is the thermostat in a system with no correct setting.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="slabel"><span class="num">07</span><span class="t">Water, and what the body must carry</span></div>
+  <h2>Every litre must be carried in, kept above freezing, and come back out.</h2>
+  <div class="tw"><table>
+    <thead><tr><th>item</th><th class="n">value</th><th>consequence</th></tr></thead>
+    <tbody>
+      <tr><td class="k">water through the body, 70 h</td><td class="n">7.3–8.8 L</td><td>2.5–3.0 L/day over 2.9 days, with no toilet</td></tr>
+      <tr><td class="k">carried supply, 20 L can</td><td class="n">8 days</td><td>at 2.5 L/day — and it must not freeze</td></tr>
+      <tr><td class="k">freezing point</td><td class="n">0 °C</td><td>below freezing, water is a thermal load inside the thermal budget</td></tr>
+      <tr><td class="k">DEF, for contrast</td><td class="n">≈−11 °C</td><td>the truck's own fluid freezes at 12 °F, which is why the APU runs at all</td></tr>
+    </tbody>
+  </table></div>
+  <p class="wide">Keeping water liquid at −30 °F means putting it where the body's own heat is. That is why the water goes into the bunk. It is not sentiment. It is the only heat source available that is not on the fuel bill.</p>
+</section>
+
+<section>
+  <div class="slabel"><span class="num">08</span><span class="t">The comparison</span></div>
+  <h2>Same box, same physics, different contract.</h2>
+  <div class="invert">
+    <div>
+      <h4>Office occupant</h4>
+      <ul>
+        <li><b>750–1,500 W</b> of heat, supplied by building HVAC at 21 °C</li>
+        <li>Paid on the <b>employer's utility bill</b> — so it appears in no document as a cost</li>
+        <li>Water, toilet, food, and a door to leave by</li>
+        <li>Homeostasis <b>guaranteed</b>, and therefore invisible to the analysis</li>
+        <li>Author of the account of what a driver is</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Driver</h4>
+      <ul>
+        <li><b>2.5–4.8 kW</b> of heat needed; <b>125 W</b> available from the body</li>
+        <li>Paid at a <b>pump</b>, by the driver, and the receipts are kept</li>
+        <li>Water carried and kept liquid; no toilet; food pre-loaded</li>
+        <li>Homeostasis <b>purchased</b> — 96.6% of it, in cash</li>
+        <li>Subject of that account, and rarely its author</li>
+      </ul>
+    </div>
+  </div>
+  <p class="wide">The office occupant's thermal comfort is <em>more</em> purchased energy than the cab requires. The difference is not the energy. It is whose bill it lands on, and whether the person paying keeps books.</p>
+</section>
+
+<section>
+  <div class="slabel"><span class="num">09</span><span class="t">What the documents count</span></div>
+  <h2>The clock measures the engine. The person appears in it as a term.</h2>
+  <p class="wide">The emissions rule counts <em>hours of non-idle engine operation</em> — 0, 6, 12, 20, 86, 119, 144, 164 — and the release condition is a scan tool, at a dealer, with the vehicle not in motion. The hours-of-service rule counts rest. Neither counts the person.</p>
+  <div class="callout">
+    <span class="tag">The void row</span>
+    <p>In a hold ledger, a cost with no bill and no meter is recorded as VOID — never as zero. The driver's absorbed deficit is exactly that row: real, continuous, and unmeasured by every document in the chain.</p>
+    <p><strong>Not billed is not "costs nothing."</strong></p>
+  </div>
+  <p class="wide">Two constraints remain unquantified here and are marked as such rather than estimated: the number of pull-ins per corridor that will accept an 80-foot combination, and the distance to the nearest one. Measuring those is a count of legal stopping places within a stated radius, per route — and it is the constraint that determines whether any of the budgets above can be met at all.</p>
+</section>
+
+<section>
+  <div class="slabel"><span class="num">10</span><span class="t">Method</span></div>
+  <h2>Assumptions, so they can be attacked.</h2>
+  <div class="assump">
+    <dl>
+      <dt>shell area</dt><dd>18 m² wetted surface — 2 sides, roof, floor, front, rear of a sleeper cab</dd>
+      <dt>U-value</dt><dd>2.0–4.0 W/m²K overall. Single glazing ≈5.8; foam panel ≈0.5; the real shell is a mix plus thermal bridges and door seals. This is the largest single uncertainty.</dd>
+      <dt>indoor target</dt><dd>18 °C — sitting still without heavy clothing</dd>
+      <dt>ventilation</dt><dd>9 m³/h outdoor air, ≈2.5 L/s per person, ASHRAE minimum</dd>
+      <dt>body output</dt><dd>125 W — light-work daily average (≈2,600 kcal/day). BMR alone is ≈80 W.</dd>
+      <dt>engine mass</dt><dd>1,200 kg block + 43 kg coolant, +20% for oil and head</dd>
+      <dt>idle fuel</dt><dd>3 L/h ≈ 108 MJ/h; 30–40% to coolant</dd>
+      <dt>diesel price</dt><dd>$4.00/gal, for the annual figure only</dd>
+      <dt>house baseline</dt><dd>≈11,000 kWh/yr space heating for ≈150 m² — US average order of magnitude</dd>
+    </dl>
+    <p class="note">Not modelled: wind (raises shell loss on a sealed steel box), whether the trailer is refrigerated (a second engine at the head of the sleeper), food and its storage, and the pull-in count above. All figures are order-of-magnitude engineering estimates, not measurements. Every one is regenerated by <code>cab_account.py</code>, which prints its assumptions alongside its output.</p>
+  </div>
+</section>
+
+<footer>
+  <div>Physical accounting of a driver · compiled 2026-12-07<br>All figures reproducible: <code>python3 cab_account.py</code></div>
+  <div>Prints to PDF: Ctrl/Cmd + P<br>Units: SI, °C/°F both shown, currency USD</div>
+</footer>
+
+</div>
+</body>
+</html>
