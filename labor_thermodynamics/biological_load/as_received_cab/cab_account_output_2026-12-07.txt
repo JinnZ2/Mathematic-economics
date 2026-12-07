@@ -1,0 +1,97 @@
+==============================================================================
+ASSUMPTIONS
+==============================================================================
+  shell 18 m2 | U 2.0-4.0 W/m2K (mid 3.0) | indoor 18 C
+  ventilation 9 m3/h | body BMR 80 W, light-work average 125 W
+  occupancy 5 days x 24 h = 120 h/week; 70 h on duty; 50 h break in the box
+
+==============================================================================
+01  THE ENVELOPE
+==============================================================================
+  habitable floor 3.8 m2 | bunk 1.8 m2 | rig 24.4 m | cargo 115 m3
+  responsibility : habitable = 30 : 1
+  office cubicle 2.25 m2 -> the cab is LARGER
+
+==============================================================================
+02  THE TIME BUDGET
+==============================================================================
+  occupancy 120 h/wk = 6240 h/yr
+  on duty   70 h/wk = 3640 h/yr (58% of the time in the box)
+  break     50 h/wk = 2600 h/yr  vs a full-time job's 2080 h
+
+==============================================================================
+03  THE THERMAL BUDGET   (row values are printed verbatim into the table)
+==============================================================================
+  ambient                      box loses  body share    bought:own
+  -50 F / -45.6 C         2.5- 4.8 kW      3.4%   20- 38x
+  -30 F / -34.4 C         2.1- 4.0 kW      4.1%   17- 32x
+  -20 F / -28.9 C         1.9- 3.5 kW      4.6%   15- 28x
+  0 F / -17.8 C           1.4- 2.7 kW      6.1%   11- 22x
+  freezing / 0 C          0.7- 1.4 kW     12.0%    6- 11x
+
+  at -50 F, mid case: 3666 W needed; body covers 3.4%; 96.6% is a cash transaction
+
+==============================================================================
+04  THE FUEL BUDGET
+==============================================================================
+  heat needed over 120 h at -50 F, mid case: 440 kWh
+  supply                         kW   run h       L     gal  feasible?
+  engine idle, 15 L Class 8     6.0      73     220    58.1  yes
+  APU                           2.5     176     176    46.5  NO - more hours than the week holds
+  diesel bunk heater            2.0     220      88    23.2  NO - more hours than the week holds
+
+  engine route: 220 L = 58.1 gal = $232/week = $12087/year
+
+  energy to bring the engine to operating temperature (fuel burned before the cab sees heat):
+    -50 F      105 MJ   ->  2.9 h at 10 kW,  4.8 h at 6 kW
+    -20 F       91 MJ   ->  2.5 h at 10 kW,  4.2 h at 6 kW
+    -10 F       86 MJ   ->  2.4 h at 10 kW,  4.0 h at 6 kW
+    0 F         81 MJ   ->  2.3 h at 10 kW,  3.8 h at 6 kW
+    idle fuel 108 MJ/h; 30%-40% to coolant = 32-43 MJ/h
+
+==============================================================================
+05  THE RELIABILITY ACCOUNT
+==============================================================================
+    500 h service interval -> consumed in  4.2 weeks ( 1.0 months) if run continuously
+   1000 h service interval -> consumed in  8.3 weeks ( 1.9 months) if run continuously
+   2000 h service interval -> consumed in 16.7 weeks ( 3.8 months) if run continuously
+   5000 h service interval -> consumed in 41.7 weeks ( 9.6 months) if run continuously
+
+  insulation a resting body needs to break even with no cab heat (1 clo = 0.155 m2K/W):
+    -50 F     7.3 clo
+    -30 F     6.3 clo
+    -20 F     5.8 clo
+    -10 F     5.2 clo
+    0 F       4.7 clo
+    freezing  3.1 clo
+    (typical winter sleeping bag 3-5 clo; expedition 6-8)
+
+==============================================================================
+06  THE AIR CONSTRAINT
+==============================================================================
+  4 m3 cab: +4680 ppm/h; 5000 ppm reached in 1.0 h
+  6 m3 cab: +3120 ppm/h; 5000 ppm reached in 1.5 h
+  heating 9 m3/h of outdoor air from -45.6 C costs 232 W
+
+==============================================================================
+07  WATER
+==============================================================================
+  2.5 L/day x 2.92 days = 7.3 L through the body, no toilet
+  3.0 L/day x 2.92 days = 8.8 L through the body, no toilet
+  a 20 L can lasts 8.0 days at 2.5 L/day; DEF freezes at about -11 C / 12 F
+
+==============================================================================
+08  THE COMPARISON
+==============================================================================
+  office occupant: 750-1500 W purchased by the employer, 21 C
+  driver: 3666 W purchased by the driver, 125 W produced by the body
+  ratio purchased : own = 29.3x
+
+  annual heat: 22,876 kWh for 3.8 m2 = 2.1x a house's 11,000 kWh
+  per m2: 6,020 kWh/m2.yr vs a house's 73 -> 82x worse
+
+==============================================================================
+Not modelled: wind (raises shell loss), a refrigerated trailer (a second engine at the
+sleeper), food and its storage, and the count of pull-ins per corridor that accept an
+80-ft combination. Those are marked UNKNOWN in the page, not estimated.
+==============================================================================

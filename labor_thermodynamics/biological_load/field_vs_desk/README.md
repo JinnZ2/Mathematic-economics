@@ -1,0 +1,79 @@
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+# field_vs_desk: the same week, in the same units, in a cab and at a desk
+
+Status: PROPOSED, 2026-12-07. Co-authored (Kavik + Claude). `field_vs_desk.py` (stdlib) prints its assumptions before
+its results; output in `output_2026-12-07.txt`. Order-of-magnitude engineering estimates, not measurements. The year
+is a CONSTRUCTED season profile until station normals for a route replace it; office figures are [NC].
+
+Owner, voice 2026-12-07: "the most blasé energy accounting aspect. So when they compare my job with an office job,
+somebody who is in the field actually living these conditions for this many hours versus somebody writing about
+these conditions from outside." And: "about how much time I get at home ... for social maneuvering or ... scheduling
+appointments or doctor's visits or ... errands ... so many things that people take for granted and yet are a massive
+amount of my constraints."
+
+```text
+                                 cab                                   desk
+hours in the workplace           120 h/week (70 on duty, 50 off duty   40 h/week
+                                 in the same box)
+climate held                     -50 F to 100+ F, humid unless frozen  building, about 21 C
+heat moved per year (mid)        about 8,600 kWh (7,500-9,800 over     1,560-3,120 kWh at design load all
+                                 the shell-area band)                  hours (an upper bound) [NC]
+who pays                         fuel for the truck, or the body when  the building's bill
+                                 the heat is not run
+body's share at -35 C            3.6%; asleep needs about 10 clo       not applicable
+volume per person                4-6 m3, answering for 115 m3 of cargo  not compared
+water carried in and out         12.5-15 L over the 120 h              not applicable
+awake and not working            32 h/week (2 home days, before travel  67 h/week
+                                 to the truck)
+at home at all                   48 h of 168                           123 h of 168
+business hours reachable         0 h if home days fall on a weekend;   0 h without leave, but in town every
+                                 up to 16 h if on weekdays             weekday
+thermal cycles on the equipment  one per drop (cool down, start up):   near steady state, on the building's
+                                 at -35 C a full cycle is about 120 K, maintenance budget
+                                 about 6x the fatigue of a 50 K cycle
+                                 [n = 2, NC]; boards pass the dew
+                                 point each cold start
+heater and APU hours             each hour spent now is gone for the   not applicable
+                                 night it is needed (owner)
+gating sensors in series         start only if all N read good: r^N;   a failed sensor = a service ticket in a
+                                 at r = 0.99 per cold start, 20        heated building
+                                 sensors start 82% of the time, 40
+                                 start 67% [illustrative]; a failed
+                                 start in deep cold leaves the person
+                                 to supply the heat
+insulation upgrade               halving U halves the shell term at    not applicable
+                                 most; fresh air is untouched; at -35 C
+                                 breathing air alone takes more heat
+                                 than the body makes, so no insulation
+                                 lets the body hold the cab
+time until help                  UNKNOWN per route; up to 5 days       minutes, in town
+                                 (owner); at -35 C about 400 kWh over
+                                 5 days, from fuel on board or the body
+contract-limited repair          only listed vendors: added distance   facilities staff on site
+                                 and hours UNKNOWN; VOID, never zero
+the downstream chain             no delivery -> rural workforce not    not applicable
+                                 supplied -> mines, mills, timber and
+                                 farms lose their operators; which
+                                 inputs come from rural areas: UNKNOWN
+```
+
+What this corrects in the as-received page (`../as_received_cab/AUDIT_2026-12-07.md`): the year is seasons, not
+fifty-two coldest weeks (B1); desk and cab on one scale, so no claim that the desk uses more (B2); volume over volume,
+19-29 : 1 (B3); shell area as a band (B4); a resting body at 80 W (B5); water over all 120 h (B6). Added: summer,
+with heat and the moisture the ventilation brings in to remove (98% relative humidity at dawn, peak heat in the
+afternoon, at different hours); and the time account.
+
+Added after the owner's voice note (09:53): the reliability account, thermal cycles per drop, condensation on
+each cold start, heater hours as a spent reserve. Drops per day are UNKNOWN; 4, 8, 12 are shown only for the shape.
+
+Corrected after WO-X16 (GPT, Indus, Grok): heating 18 C and cooling 24 C now a deadband, not a switch on outdoor
+temperature; sun only on summer days; humidity ratio from vapour pressure (ASHRAE Fundamentals Ch.1); solder exponent
+shown for SnPb 1.9 and SAC305 2.65 (lead-free roughly 1.75x more damage per deep cycle); condensation on a board
+"possible", needing the board's own temperature; r^N marked as an independence assumption; the five-day wait's heat
+marked as fuel or an unsupplied deficit, not "the body" (80 W makes about 10 kWh in 120 h); the clo figure marked as
+a dry-resistance estimate, not a safety rating; "no cab near U 0.1 is known here", not "does not exist". The year
+total moved from about 9,300 to about 8,600 kWh.
+
+Not modelled: wind; a running reefer beside the sleeper; outdoor hours at pre-trip, fuelling and unloading (UNKNOWN);
+travel to the truck (UNKNOWN); whether a float route's home days are known far enough ahead to book (UNKNOWN); real
+cab geometry and U-value; office occupancy density and load per m2 (assumed, [NC]).
