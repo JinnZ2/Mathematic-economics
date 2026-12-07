@@ -58,7 +58,7 @@ ACCESS_RECOVERY
 EVENT
   H47  fire, flood and washout on the route                 [PHYSI UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
   H48  road crash exposure, including the commute           [EPIDE UNKNOWN  ] YES    UNKNOWN   | YES    UNKNOWN  
-  H49  equipment failure with no repair option              [PHYSI UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+  H49  equipment failure with no repair option              [PHYSI UNKNOWN  ] YES    WORKER    | UNKNOWNUNKNOWN  
   H51  first responder on rural roads: own trailer tire and [PHYSI UNKNOWN  ] YES    WORKER    | UNKNOWNPUBLIC   
 
 count per class: YES / UNKNOWN (never one total; lines, not harm; co-linked lines are not independent)

@@ -152,6 +152,21 @@ WHEN NOTHING AROUND THE TRUCK WORKS (owner, voice 2026-12-07 09:58)
                        community volunteers and village public safety officers, in no budget line (GPT, Indus)
     seasonal skill     recognized as observation and credit (Sea Ice for Walrus Outlook with Native ice
                        observers: GPT), as curriculum, not as pay (Indus)
+  FIELD CASES, first-hand (owner, voice 2026-12-07 15:00-15:04) [OBSERVED, owner]
+    Fargo, about two winters ago: three days stuck in a blizzard at -20 F; the DEF system would not regen, warned it
+      would fail, and shut the truck off. 'My warmth kept my truck alive and able to turn back on and do its regen'
+      - with gear 'way beyond its ratings' she warmed the system until it registered DEF. Help for a forced regen
+      would have had to come from Grand Rapids, in a blizzard, with the roads shut
+    Green Bay, last winter: three days stuck in a blizzard while the roads were plowed out; 'not on the records'
+    Wisconsin: a tornado that was 'not even on the forecast anywhere'
+    range planned for: the Canadian border to Iowa, the Driftless, North Dakota, South Dakota at times; every event
+      in that range, covered in the cab, with the driver as 'the warmer maintainer of whatever goes wrong'
+    the rescue cost an unprepared truck transfers [DERIVED from her words]: 'if the adaptation is that everybody's
+      going to save you, then you're putting the people's lives that are going to save you ... at risk. Then pretty
+      soon, who's going to save anybody?' A kit sized to the average does not remove the risk; it moves it onto the
+      rescuers, in the same storm, on the same shut roads. In the stake terms: the error lands on OTHERS
+    a DEF interlock built for the machine's compliance stopped the truck at -20 F, within the -40 C ratings; the person
+      was the backup. Event dates and NDDOT/WisDOT closure records for these storms: to source
   contract-limited repair  only listed vendors may work on the truck: added distance and hours UNKNOWN; a
                            cost with no line on any bill (VOID, never zero)
   the downstream chain     freight that cannot reach a rural stop -> the people there are not supplied ->
