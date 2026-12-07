@@ -28,6 +28,11 @@ class Drift(unittest.TestCase):
 
     def test_crossing(self):
         c = copy.deepcopy(CASE); r = c["terms"][0]["rows"][1]; r.update(drift="DRIFTED", cause="REACTION_TO_OTHER", source="x")
+        # a crossing needs the referent shown SAME, with each side's measure (GPT, WO-X14 B01, B03)
+        c["terms"][0]["referent"] = "SAME"
+        for row in c["terms"][0]["rows"]:
+            row["measure"] = "appeals heard within 90 days"
+        self.assertEqual(drift.check(c)[0], [])
         self.assertEqual(drift.check(c)[1][0]["kind"], "CROSSING")
 
     def test_referent_gate(self):
@@ -37,6 +42,22 @@ class Drift(unittest.TestCase):
         self.assertEqual(drift.check(c)[1][0]["kind"], "NOT_COMPARABLE")
         c["terms"][0]["referent"] = "MAYBE"
         self.assertTrue(drift.check(c)[0])
+
+    def test_wo_x14_probes(self):
+        c = copy.deepcopy(CASE); t = c["terms"][-1]; t["referent"] = "UNKNOWN"
+        for r in t["rows"]:
+            r.update(drift="DRIFTED", cause="UNKNOWN", source="x")
+        self.assertEqual(drift.check(c)[1][-1]["kind"], "OPEN (referent UNKNOWN)")          # B01
+        c = copy.deepcopy(CASE); c["terms"][0]["rows"].insert(0, dict(c["terms"][0]["rows"][0]))
+        self.assertTrue(any("duplicate rows" in e for e in drift.check(c)[0]))               # B02
+        c = copy.deepcopy(CASE); t = c["terms"][-1]; t["referent"] = "SAME"
+        self.assertTrue(any("cannot be self-certified" in e for e in drift.check(c)[0]))    # B03
+        t["rows"][0]["measure"] = "mill utilization %"; t["rows"][1]["measure"] = "global solar need TW"
+        self.assertTrue(any("measure different things" in e for e in drift.check(c)[0]))
+        c = copy.deepcopy(CASE); c["terms"] = []
+        self.assertTrue(drift.check(c)[0])                                                  # B04
+        c = copy.deepcopy(CASE); c["terms"][0]["rows"][1].update(drift="DRIFTED", source="UNKNOWN", status="CARRIED")
+        self.assertTrue(any("needs a source" in e for e in drift.check(c)[0]))
 
     def test_bad_cause_refused(self):
         c = copy.deepcopy(CASE); c["terms"][0]["rows"][0]["cause"] = "BLAME"

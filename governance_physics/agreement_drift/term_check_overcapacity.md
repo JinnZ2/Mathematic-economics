@@ -1,7 +1,35 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # Term check: "overcapacity" (产能过剩), and whether Pettis separates its meanings
 
-Status: first pass, 2026-12-07, by Claude (Opus 5.5), read through a fetch tool (CARRIED). Co-authored.
+Status: first pass, 2026-12-07, by Claude (Opus 5.5), read through a fetch tool (CARRIED); CORRECTED the same day
+by GPT's WO-X14 part E (primary text, below). Co-authored.
+
+## Correction first (GPT, WO-X14 E; first pass kept below)
+
+```text
+Pettis DID address the confusion   X thread 2024-04-20 (1781550049689837581), post 1 discusses the confusion; post 11:
+                                   "excess savings and excess capacity in the overall Chinese economy, driven mainly by
+                                   policies that suppress domestic consumption"; he separates economy-wide excess from
+                                   strategic sector dominance, says sector dominance alone is not evidence of excess, and
+                                   applies the same reasoning to Germany and Japan (read through a third-party unroll;
+                                   the original X posts not verified)
+books                              The Great Rebalancing (2013) p92-93 and Trade Wars Are Class Wars (2020, with Klein) p67,
+                                   p78: mechanism and utilization uses both appear; a formal definition NONE_FOUND in the
+                                   passages read (third-party transcriptions, not page scans)
+he does NOT, in what was read      separate M1 numeric utilization thresholds or M3 global physical need explicitly
+USTR's report                      published 2026-11-25 (not 11-13). fn136 quotes Pettis for a mechanism ("If consumption is
+                                   taxed and production is subsidized, net exports are likely to rise"), not a definition.
+                                   The report has its own definition at p57: capacity or production "in excess of what would
+                                   result under market conditions", caused or sustained by government action. That is a
+                                   fourth meaning, M4 (legal, counterfactual), not Pettis's M2
+so the hygiene gap sits at         the citing report, not Pettis: it quotes his mechanism next to its own M4 definition
+                                   without saying the two are different
+Chinese-language arm               NOT_RUN in GPT's return (Kimi's part E4 pending)
+```
+
+The first pass below said "separates M2 from M1 / M3: NOT_FOUND in the 3 pieces read". That was true of those three
+pieces and wrong as a reading of Pettis: the 2024 thread separates his meaning from sector dominance. Kept as written.
+
 Owner, voice 2026-12-07: Pettis "should have known about this aspect of this kind of confusion"; "We need to
 check him"; and when USTR quotes him, "why aren't they making it more apparent in their reports ... I don't
 care what the reason is, but it is a data hygiene problem." No reading of anyone's motive here.

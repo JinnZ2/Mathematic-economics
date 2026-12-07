@@ -26,6 +26,14 @@ STATUS = {"OBSERVED", "DERIVED", "PROPOSED", "CARRIED"}
 # term-identity gate (Indus, WO-X13 part E): do both parties mean the same thing by the term?
 REFERENT = {"SAME", "DIFFERENT", "UNKNOWN"}
 ROW_KEYS = {"party", "drift", "cause", "now", "since", "source", "status"}
+# Aisha, WO-X14 Q3/Q4: power to hold the agreement differs; a "both drifted" reading must show it
+POWER = {"HIGH", "LOW", "COMPARABLE", "UNKNOWN"}
+# Aisha, WO-X14 Q3: many agreements are spoken or customary
+FORM = {"WRITTEN", "SPOKEN", "CUSTOMARY", "IMPLIED", "UNKNOWN"}
+
+
+def _no_source(v):
+    return v in (None, "") or str(v).strip().upper().startswith("UNKNOWN")
 
 
 def check(case):
@@ -35,7 +43,9 @@ def check(case):
     if len(parties) < 2:
         errs.append("a case needs at least two parties")
     report = []
-    for t in case.get("terms", []):
+    if not case.get("terms"):
+        errs.append("a case with no terms measures nothing; write NOT_RUN instead of an empty case (GPT, WO-X14 B04)")
+    for t in case.get("terms", []) or []:
         tid = t.get("id", "?")
         for k in ("id", "agreed", "when", "source", "status", "rows"):
             if k not in t:
@@ -45,6 +55,12 @@ def check(case):
         ref = t.get("referent", "UNKNOWN")
         if ref not in REFERENT:
             errs.append(f"{tid}: referent {ref!r} not in {sorted(REFERENT)}")
+        if t.get("form", "UNKNOWN") not in FORM:
+            errs.append(f"{tid}: form {t.get('form')!r} not in {sorted(FORM)}")
+        names = [r.get("party") for r in t.get("rows", [])]
+        dup = sorted({n for n in names if names.count(n) > 1})
+        if dup:
+            errs.append(f"{tid}: duplicate rows for {dup} (one row per party, exactly; GPT, WO-X14 B02)")
         rows = {r.get("party"): r for r in t.get("rows", [])}
         if set(rows) != set(parties):
             errs.append(f"{tid}: rows for {sorted(rows)} but parties are {sorted(parties)} "
@@ -63,12 +79,23 @@ def check(case):
                 errs.append(f"{tid}/{p}: DRIFTED needs a cause or UNKNOWN")
             if r.get("status") not in STATUS:
                 errs.append(f"{tid}/{p}: status {r.get('status')!r}")
-            if r.get("drift") != "UNKNOWN" and not r.get("source") and r.get("status") != "PROPOSED":
+            if r.get("power_to_hold", "UNKNOWN") not in POWER:
+                errs.append(f"{tid}/{p}: power_to_hold {r.get('power_to_hold')!r} not in {sorted(POWER)}")
+            if ref == "SAME" and _no_source(r.get("measure")):
+                errs.append(f"{tid}/{p}: referent SAME needs each row's measure (what is counted, in what unit); "
+                            "SAME cannot be self-certified (GPT, WO-X14 B03)")
+            if r.get("drift") != "UNKNOWN" and _no_source(r.get("source")) and r.get("status") != "PROPOSED":
                 errs.append(f"{tid}/{p}: a drift reading needs a source (or status PROPOSED)")
+        if ref == "SAME":
+            ms = {str(rows.get(p, {}).get("measure", "")).strip().lower() for p in parties}
+            if len(ms) > 1:
+                errs.append(f"{tid}: referent SAME but the rows measure different things {sorted(ms)}")
         drifted = [p for p in parties if rows.get(p, {}).get("drift") == "DRIFTED"]
         unknown = [p for p in parties if rows.get(p, {}).get("drift", "UNKNOWN") == "UNKNOWN"]
         if ref == "DIFFERENT":
             kind = "NOT_COMPARABLE"
+        elif ref == "UNKNOWN" and len(drifted) >= 2:
+            kind = "OPEN (referent UNKNOWN)"   # a crossing needs the same thing on both sides (GPT, WO-X14 B01)
         elif len(drifted) >= 2:
             kind = "CROSSING"
         elif drifted and unknown:
@@ -80,6 +107,7 @@ def check(case):
         else:
             kind = "HELD"
         report.append({"term": tid, "kind": kind, "referent": ref,
+                       "power": {p: rows.get(p, {}).get("power_to_hold", "UNKNOWN") for p in parties},
                        "rows": {p: (rows.get(p, {}).get("drift"), rows.get(p, {}).get("cause"))
                                 for p in parties}})
     return errs, report
@@ -91,6 +119,9 @@ def render(case, report):
     for r in report:
         cells = "  ".join(f"{p}={d}/{c}" for p, (d, c) in r["rows"].items())
         out.append(f"{r['term']:<{w}}  {r['kind']:<26}  {cells}")
+        if r["kind"] == "CROSSING":
+            out.append(" " * (w + 2) + "power to hold: " + "  ".join(f"{p}={v}" for p, v in r["power"].items())
+                       + "  (a crossing is not an even split of fault; Aisha, WO-X14)")
     kinds = {}
     for r in report:
         kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1

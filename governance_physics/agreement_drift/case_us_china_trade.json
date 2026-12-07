@@ -17,11 +17,12 @@
      "party": "US",
      "drift": "DRIFTED",
      "cause": "UNKNOWN",
-     "now": "blocked appointments; body without members since 2019-12-11",
+     "now": "blocked appointments; the Appellate Body could not form three-member divisions from 2019-12-11; the last member's term ended 2020-11-30 (WTO page; GPT, WO-X13 and WO-X14)",
      "since": "2019-12-11",
      "source": "https://www.piie.com/blogs/realtime-economics/2026/can-rule-law-be-restored-world-trading-system",
      "status": "CARRIED",
-     "note": "the US states objections to Appellate Body overreach; cause class left UNKNOWN until those statements are read: GOAL_CHANGED vs TERM_MEANING_SHIFTED is the open question"
+     "note": "the US states objections to Appellate Body overreach; cause class left UNKNOWN until those statements are read: GOAL_CHANGED vs TERM_MEANING_SHIFTED is the open question",
+     "power_to_hold": "UNKNOWN"
     },
     {
      "party": "China",
@@ -30,9 +31,11 @@
      "now": "MPIA participant [NC]",
      "since": "",
      "source": "",
-     "status": "CARRIED"
+     "status": "CARRIED",
+     "power_to_hold": "UNKNOWN"
     }
-   ]
+   ],
+   "form": "UNKNOWN"
   },
   {
    "id": "T2_accession_terms",
@@ -49,7 +52,8 @@
      "since": "",
      "source": "",
      "status": "CARRIED",
-     "note": "whether Section 15 expiry required ending that treatment is itself disputed: candidate TERM_MEANING_SHIFTED"
+     "note": "whether Section 15 expiry required ending that treatment is itself disputed: candidate TERM_MEANING_SHIFTED",
+     "power_to_hold": "UNKNOWN"
     },
     {
      "party": "China",
@@ -58,9 +62,11 @@
      "now": "subsidy and state-enterprise practice contested by partners [NC]",
      "since": "",
      "source": "",
-     "status": "CARRIED"
+     "status": "CARRIED",
+     "power_to_hold": "UNKNOWN"
     }
-   ]
+   ],
+   "form": "UNKNOWN"
   },
   {
    "id": "T3_export_buildup",
@@ -77,7 +83,8 @@
      "since": "",
      "source": "",
      "status": "PROPOSED",
-     "note": "owner, voice 2026-12-07: America 'going into over financialization for a specific purpose'"
+     "note": "owner, voice 2026-12-07: America 'going into over financialization for a specific purpose'",
+     "power_to_hold": "UNKNOWN"
     },
     {
      "party": "China",
@@ -87,9 +94,11 @@
      "since": "",
      "source": "",
      "status": "PROPOSED",
-     "note": "owner, voice 2026-12-07: China 'did go into overproduction for a purpose' (security, building up inside a Western method)"
+     "note": "owner, voice 2026-12-07: China 'did go into overproduction for a purpose' (security, building up inside a Western method)",
+     "power_to_hold": "UNKNOWN"
     }
-   ]
+   ],
+   "form": "UNKNOWN"
   },
   {
    "id": "T4_sea_lanes_for_access",
@@ -105,7 +114,8 @@
      "now": "",
      "since": "",
      "source": "",
-     "status": "PROPOSED"
+     "status": "PROPOSED",
+     "power_to_hold": "UNKNOWN"
     },
     {
      "party": "China",
@@ -115,9 +125,11 @@
      "since": "",
      "source": "",
      "status": "PROPOSED",
-     "note": "China outside the alliance side of this bargain; whether it is a party to T4 at all is open"
+     "note": "China outside the alliance side of this bargain; whether it is a party to T4 at all is open",
+     "power_to_hold": "UNKNOWN"
     }
-   ]
+   ],
+   "form": "UNKNOWN"
   },
   {
    "id": "T5_tariff_authority",
@@ -134,7 +146,8 @@
      "since": "2026-02-20",
      "source": "https://www.cfr.org/articles/the-supreme-court-clipped-trumps-tariff-powers-and-opened-new-trade-battle-fronts",
      "status": "CARRIED",
-     "note": "drift inside one party (executive vs Congress and court); recorded so a domestic drift is not read as the other side's doing"
+     "note": "drift inside one party (executive vs Congress and court); recorded so a domestic drift is not read as the other side's doing",
+     "power_to_hold": "UNKNOWN"
     },
     {
      "party": "China",
@@ -144,9 +157,11 @@
      "since": "",
      "source": "",
      "status": "CARRIED",
-     "note": "the term is internal to the US; China's equivalent (who may set tariffs) is a separate slot not yet made"
+     "note": "the term is internal to the US; China's equivalent (who may set tariffs) is a separate slot not yet made",
+     "power_to_hold": "UNKNOWN"
     }
-   ]
+   ],
+   "form": "UNKNOWN"
   },
   {
    "id": "T6_overcapacity_term",
@@ -161,10 +176,11 @@
      "party": "US",
      "drift": "UNKNOWN",
      "cause": "UNKNOWN",
-     "now": "'structural excess capacity' as a legal term in Section 301 determinations, 2026-11-25",
+     "now": "'structural excess capacity' defined as M4 in USTR's China report (published 2026-11-25, p57) [GPT WO-X14]",
      "since": "",
      "source": "Indus WO-X13 return",
-     "status": "CARRIED"
+     "status": "CARRIED",
+     "power_to_hold": "UNKNOWN"
     },
     {
      "party": "China",
@@ -173,9 +189,18 @@
      "now": "产能过剩 conceded as sectoral; capacity monitoring and early-warning mechanism in the 15th Five-Year Plan; to the US, MOFCOM calls it 所谓 'so-called' overcapacity (2026-03-13) [Kimi]",
      "since": "",
      "source": "Indus WO-X13 return",
-     "status": "CARRIED"
+     "status": "CARRIED",
+     "power_to_hold": "UNKNOWN"
     }
-   ]
+   ],
+   "form": "UNKNOWN",
+   "meanings": {
+    "M1": "sector capacity utilization below a normal threshold",
+    "M2": "domestic capacity growing faster than domestic demand, demand incl. investment (Pettis 2023-12-04)",
+    "M3": "capacity against world need (Sachs)",
+    "M4": "USTR legal: capacity or production 'in excess of what would result under market conditions', caused or sustained by government action (USTR China report, 2026-11-25, p57; GPT WO-X14)",
+    "other": "UNKNOWN: open slot for a meaning not yet found (Aisha, WO-X14 Q4)"
+   }
   }
  ]
 }
