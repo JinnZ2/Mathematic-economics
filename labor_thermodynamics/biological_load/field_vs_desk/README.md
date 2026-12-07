@@ -72,6 +72,13 @@ the downstream chain             no delivery -> rural workforce not    not appli
                                  inputs come from rural areas: UNKNOWN
 ```
 
+Corrected after WO-X18 (GPT, Indus, Grok): the printed assumptions and payer line now match the README (Indus);
+"captive pricing" narrowed to few alternatives, the price gap unmeasured (GPT, Indus); the OSHA question answered
+by the 2007 preamble: extraordinary clothing for unusually severe weather is the employer's cost, artificial cold
+(freezers) is outside the weather exception; open: whether -50 F here is "unusually severe" (GPT, Indus; Grok read
+the rule without the preamble); heat recovery measured on a truck cab (Aalto 2022, via Indus) and its effect on the
+crossover; DEF behaviour in cold, no rate found; parking density per state (FHWA); a 2013 price basket, n = 1.
+
 What this corrects in the as-received page (`../as_received_cab/AUDIT_2026-12-07.md`): the year is seasons, not
 fifty-two coldest weeks (B1); desk and cab on one scale, so no claim that the desk uses more (B2); volume over volume,
 19-29 : 1 (B3); shell area as a band (B4); a resting body at 80 W (B5); water over all 120 h (B6). Added: summer,
