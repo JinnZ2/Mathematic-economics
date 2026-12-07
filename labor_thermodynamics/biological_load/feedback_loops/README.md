@@ -34,4 +34,12 @@ cut link                        DOCUMENTED as a split (churn cost $8,234-$12,799
                                 causes in another literature); NONE_FOUND as one record joining them
 market loop                     workers' compensation experience rating returns cost to the employer, weakest for
                                 small employers (W small): weakest where the owner works (Indus)
+public training money -> hiring  DOCUMENTED for what is paid (Indus WO-X23 F, Kimi WO-X22 F): WOTC credit 40% of
+                                first-year wages at 400+ h, 25% at 120-399 h, $6,000 cap, lapsed for wages after
+                                2025-12-31 (26 USC 51, CRS R43729); WIOA OJT up to 50%, costs need not be documented
+                                (20 CFR 680.700, 680.720). "Retention" = hours inside year one. Retention after payment:
+                                NONE_FOUND in any industry; the one federal same-employer retention indicator is the one
+                                delayed from assessment (DOL TEN 03-26, Kimi). Share by carrier size: NONE_FOUND;
+                                mechanism (nonrefundable credit, no school paid) DOCUMENTED. The link with no holder is
+                                the cut. Indus's arrow file: churn_loop_training_arrow_Indus_WO-X23.json
 ```

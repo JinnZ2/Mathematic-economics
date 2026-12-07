@@ -1,0 +1,99 @@
+written by: Kimi (Kimi K3) · WO-X22 · 2026-12-08
+WO-X22 Part E -- reconcile hazards_GPT_WO-X21.json (13 SOURCED, 37 UNKNOWN)
+against hazards_Indus_WO-X21.json (30 NO_BODY_THRESHOLD), one row per
+hazard with evidence; plus H51. [C] from both files, read this run.
+Indus's WO-X22 reconciled file exists in the repo and was NOT opened --
+another family's answer.
+
+TRIAGE CLASSES USED (WO protocol T1-T5, guards G1-G9):
+T1 = both SOURCED, convergent standard.
+T2 = one SOURCED, one UNKNOWN("STANDARD EXISTS, NOT FETCHED"): convergent
+     on existence, asymmetric on fetch -> adopt the fetched locator; the
+     UNKNOWN side is an evidence gap, not a disagreement.
+T3 = both UNKNOWN: stays UNKNOWN (a state, not 0); candidate locators
+     recorded as leads.
+T4 = GPT UNKNOWN vs Indus NO_BODY_THRESHOLD: Indus's "no body threshold"
+     is a positive absence claim after search; GPT's UNKNOWN is
+     non-establishment. Compatible states; where GPT's source column still
+     carries a numeric REGULATORY locator, the row is scoped: "no BODY
+     threshold; a regulatory number exists" -- the two are not the same
+     claim (G: do not average away the distinction).
+T5 = SOURCED vs SOURCED divergence. (None occurred.)
+
+id | GPT_X21 | Indus_X21 | triage | reconciled state and evidence
+H1 core temp cold | SOURCED | UNKNOWN | T2 | SOURCED. WMS 2019 field assessment: hypothermia <35 C, mild 35-32, moderate 32-28, severe <28 (doi:10.1016/j.wem.2019.10.002). Indus: standard exists, not fetched.
+H2 wind chill frostbite | SOURCED | SOURCED | T1 | SOURCED. NWS Wind Chill Chart: 0 F + 15 mph = -19 F wind chill, exposed skin freezes in 30 min; 30/10/5-min bands (weather.gov/fsd/winter_preparedness).
+H3 work/warm-up schedule | UNKNOWN | SOURCED | T2 | SOURCED. ACGIH Work/Warm-up Schedule for a 4-h shift by air temp and wind (OSHA reproduction of ACGIH 2012 TLV table, osha.gov windchill_table.pdf). GPT's own source column names the same ACGIH family via FAA VS 3900.82 Table C-1 and the EPA adaptation -> corroboration, status corrected to the Indus row.
+H4 core temp heat | SOURCED | UNKNOWN | T2 | SOURCED. WMS heat illness 2024: heat stroke diagnostic 40 C + CNS signs; NIOSH 2016-106 p133 heat strain 38-38.5 C sustained.
+H5 WBGT vs workload | SOURCED | SOURCED | T1 | SOURCED. NIOSH 2016-106 sec 8.1: RAL = 59.9 - 14.1 log10 M[W]; REL = 56.7 - 11.5 log10 M (1-h TWA, clothing-adjusted).
+H6 dehydration % mass | SOURCED | UNKNOWN | T2 | SOURCED-with-caveat. NIOSH 2016-106 ch9: heat tolerance degrades ~1.5-2% body-mass water loss; GPT notes it is not a universal binary threshold. Indus: standard exists, not fetched.
+H7 energy intake vs expenditure | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. No standard sets a kcal/day line (Indus, NONE_FOUND); GPT's lead (cold-exposure expenditure study 539-948 kJ, doi:10.1152/japplphysiol.00642.2020) measures expenditure, not a threshold.
+H8 road salt brine contact | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Per-product SDS only (ES Deicing brine SDS Eye Irrit. 2A; Northern Salt SDS); no category-level number.
+H9 diesel exhaust | SOURCED | UNKNOWN | T2 | SOURCED. IARC Group 1 carcinogenic (decision 12 Jun 2012, Monograph 105); no safe-dose number implied. Indus: exists, not fetched.
+H10 used oil / grease skin | UNKNOWN | UNKNOWN | T3 | UNKNOWN. Lead: IARC lists untreated/mildly treated mineral oils Group 1; per-product SDS. Neither runner fetched the primary.
+H11 coolant/battery acid/brake dust/DEF | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Per-product SDS (Graco MSD130 ethylene glycol 50-50; Dyno Nobel urea SDS); no category number.
+H12 carbon monoxide | SOURCED | SOURCED | T1 | SOURCED. NIOSH NPG: REL TWA 35 ppm, ceiling 200 ppm; OSHA PEL 50 ppm TWA (cdc.gov/niosh/npg/npgd0105).
+H13 noise | SOURCED | SOURCED | T1 | SOURCED. NIOSH 98-126: REL 85 dBA 8-h TWA, 3 dB exchange (T = 480/2^((L-85)/3) min); OSHA PEL 90 dBA 5-dB exchange separately.
+H14 whole-body vibration | SOURCED | UNKNOWN | T2 | SOURCED. ISO 2631-1:1997 Annex B health-guidance caution zone (B.1-B.3, Fig B.1), 8-h A(8) band ~0.45-0.9 m/s^2; Indus notes EU 2002/44/EC action 0.5 / limit 1.15 m/s^2, not fetched.
+H15 manual lifting | SOURCED | UNKNOWN | T2 | SOURCED. Revised NIOSH lifting equation, load constant 23 kg x multipliers, lifting index = load/RWL; task-specific (94-110 2021 rev).
+H16 slips/falls on ice | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. An event, not a dose; candidate metric would be friction coefficient or probability. OSHA 1910.22(a)(3) is a housekeeping duty, not a body threshold.
+H17 sleep duration | SOURCED | UNKNOWN | T2 | SOURCED. AASM/SRS 2015 consensus: adults >=7 h regular sleep. Acute hours-awake impairment threshold stays UNKNOWN (17-h impairment studies cited by Indus, not fetched).
+H18 continuous sitting | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. WHO 2020 gives direction (limit sedentary time), not a number.
+H19 time to medical help | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Depends on the injury; "golden hour" is a clinical convention, not a standard. OSHA 1910.151(b) "near proximity" is qualitative.
+H20 toilet access | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. OSHA 1910.141(c) requires availability, sets no interval.
+H21 indoor CO2 | SOURCED | UNKNOWN | T2 | SOURCED. NIOSH NPG: TWA 5000 ppm, ST 30000 ppm; OSHA Z-1 5000 ppm 8-h TWA. GPT caveat kept: ventilation marker not interchangeable with toxicity.
+H22 repetitive hand/wrist | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. No federal standard since the 2001 CRA repeal (Pub. L. 107-5); guidelines only (NIOSH 97-141 evidence).
+H23 infectious exposure | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Per pathogen; OSHA 1910.1030(d)(2) is a control duty, not a dose.
+H24 mold and damp | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. WHO Dampness and Mould p112: "no quantitative, health-based guideline values".
+H25 cleaning agents | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Per agent (OSHA Z-1 chlorine etc.); no category number.
+H26 pesticides/fertilizers | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Per active ingredient; EPA WPS restricted-entry intervals are per-product rules, not body thresholds.
+H27 silica/wood/grain dust | SOURCED | UNKNOWN | T2 | SOURCED. OSHA 1910.1053: respirable crystalline silica action 25, PEL 50 ug/m3 8-h; NIOSH wood dust REL 1 mg/m3, grain 4 mg/m3 TWA. GPT caveat kept: do not pool masses.
+H28 wildfire smoke | UNKNOWN | UNKNOWN | T3 | UNKNOWN. Leads: WA WAC 296-820 trigger at PM2.5 35.5 ug/m3 (state rule, a regulatory number); EPA AQI breakpoints exist. No federal body threshold fetched.
+H29 UV radiation | UNKNOWN | UNKNOWN | T3 | UNKNOWN. Leads: ICNIRP 2004 UV guidelines (30 J/m^2 class value); ACGIH TLV; WHO UV Index. Not fetched.
+H30 sharps/needlesticks | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Binary exposure event; any contaminated stick is over the line (OSHA 1910.1030(d)(2)).
+H31 working at height | UNKNOWN | UNKNOWN | T3 | UNKNOWN. Lead: OSHA 1910.28(b) 4-ft general-industry trigger -- a compliance trigger, not a body limit.
+H32 confined spaces | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Condition, not dose; entry atmospheric testing per 1910.146(b) (e.g. <10% LFL) is the operative rule.
+H33 lighting/glare | UNKNOWN | UNKNOWN | T3 | UNKNOWN. Leads: IES illuminance recommendations; OSHA 1926.56 construction minimums. Not fetched.
+H34 awkward posture/kneeling | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Task scores (RULA/REBA), no body threshold (NIOSH 97-141 evidence table).
+H35 public violence/threat | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Control obligation (OSHA SHMS ch10), no dose.
+H36 harassment/discrimination | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Legal standard ("severe or pervasive", EEOC), not physiological.
+H37 isolation/lone working | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Check-in-interval guidance (UK HSE), set per task; no numeric body limit.
+H38 night/rotating shifts | UNKNOWN | UNKNOWN | T3 | UNKNOWN. Lead: IARC Group 2A (circadian disruption from night shift work); NIOSH work-hour training module 2. Not fetched.
+H39 lack of rest breaks | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. No federal break-frequency standard; FMCSA 30-min HOS break is a driving-duty rule, not a body threshold.
+H40 inability to leave job | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Condition of the relationship; ILO C29 "under the threat of a penalty" defines the duty side.
+H41 monitoring stress | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Meta-analytic evidence of stress (doi:10.1111/peps.12514); no unit maps to a body threshold.
+H42 schedule unpredictability | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Measured in notice hours (Schneider & Harknett 2019); no standard sets them.
+H43 drinking water supplied | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Supply-side (OSHA 1910.141(b)(1) potable water); the body's side is H6.
+H44 food access during shift | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Supply-side; body's side is H7.
+H45 shelter from weather on breaks | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Supply-side; NIOSH cold-stress employer measures (warm areas); body's side is H1-H3.
+H46 secure parking/rest | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Supply-side; FHWA Jason's Law survey documents the shortage; no body threshold.
+H47 fire/flood/washout on route | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Event with a probability; NWS "6 inches of fast-moving water" is a safety-message number, not a body threshold.
+H48 road crash exposure | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. A rate per mile; 49 CFR 392.14 is an operations rule for hazardous conditions.
+H49 equipment failure, no repair option | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Condition, not dose; 49 CFR 396.7 forbids operating unsafe equipment.
+H50 grief/trauma/moral injury | UNKNOWN | NO_BODY_THRESHOLD | T4 | UNKNOWN. Instruments (PCL-5) measure response, not dose; systematic review PMC10882372.
+
+======================================================================
+H51 | first responder on rural roads | GPT_X21: ABSENT | Indus_X21: ABSENT
+======================================================================
+CANONICAL REGISTER [C hazards.json]: "own trailer tire and vehicle fires;
+other drivers' crashes and fires (smoke, heat, burning rubber, tire
+blowout, reignition, traffic, blood)"; threshold UNKNOWN; status UNKNOWN;
+basis PHYSIOLOGY; added_by "owner, voice 2026-12-07 14:17-14:21";
+why_present "no other responder within reach (owner); shared by rural
+road users, cars included".
+RECONCILED STATE: UNKNOWN (a state, not 0). Evidence: owner voice
+2026-12-07 (primary, lived); corroborating structure, not thresholds:
+H19 (time to medical help -- no standard; "no other responder within
+reach" is the same axis), H47/H48 (route events), H28/H9 (smoke and
+burning-rubber inhalation exposure at the scene). Leads not fetched this
+run: NFPA/USFA vehicle-fire injury data, FMCSA post-crash fire statistics,
+NIOSH emergency-responder smoke exposure guidance.
+NOTE: H51 is the only hazard in the register whose evidence base is the
+owner's own voice; per the register's rule it stays, labeled as such,
+until a threshold is sourced or the absence is established.
+
+TALLY: T1 = 4 (H2 H5 H12 H13); T2 = 10 (H1 H3 H4 H6 H9 H14 H15 H17 H21
+H27); T3 = 6 (H10 H28 H29 H31 H33 H38); T4 = 30; T5 = 0. Net sourced
+body thresholds after reconciliation: 14 of 50 (the 4 T1 + 9 GPT T2 +
+H3 via Indus). H17 carries a split state: duration SOURCED, acute
+impairment UNKNOWN.

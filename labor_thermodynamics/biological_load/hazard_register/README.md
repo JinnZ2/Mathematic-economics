@@ -52,6 +52,10 @@ polarity       supply lines H43-H46 now read YES = the supply is missing (GPT)
 thresholds     a fourth state, NO_BODY_THRESHOLD (Indus: 30 of 50 rows have none in any standard). H3 sourced: the
                ACGIH schedule stops work at -43 C with no wind (via Indus, CARRIED). GPT's and Indus's sourced files
                are in sourced_candidates/, not merged: their methods differ; reconcile next
+reconciled     two families now: Indus (WO-X22) and Kimi (WO-X22 E, 0 divergent rows): 14 of 50 net sourced body
+               thresholds; 30 rows UNKNOWN vs NO_BODY_THRESHOLD are compatible states, scoped "no body threshold; a
+               regulatory number exists" where one does (H28, H31, H39, H47). Both files in sourced_candidates/;
+               hazards.json not yet updated row by row (next: apply, then a third read)
 tolerance      cold tolerance varies by about 10 F in shivering onset and 8-fold in onset time in healthy groups
                (Indus); no heat-side distribution found
 ```

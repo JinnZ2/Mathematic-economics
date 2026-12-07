@@ -61,3 +61,37 @@ UNKNOWN, queued.
 
 The same shape as the hazard register's "unusually severe": a rarity read off a coarse or stale record decides who
 pays. Counterpart: design standards that size to a tail event (WO-X22 A).
+
+## Added 2026-12-07 from WO-X22 (Kimi), WO-X23 (Indus), WO-X24 (Aisha)
+
+```text
+Coon Creek dams, 2018 [CARRIED: Indus WO-X23 G1, NRCS 2019 investigation, NRCS PEIS April 2024; Kimi WO-X22 G]
+  design     principal spillway design storm 4.6 in (West Fork Kickapoo 3.9 in), mid-20th-century statistics
+  event      9+ in in about six hours (Kimi: 12 in / ~6 h); 15 dams over principal spillway capacity, 9 overtopped,
+             4 overtopped and breached, 1 breached without overtopping; "in every case where a breach occurred, the dam
+             had already exceeded its hydrologic design limits"; many past their 50-year O&M agreements
+  outcome    NRCS decision (2024) to decommission all 14 PL-566 dams in the watershed
+  holder     USDA NRCS (formerly SCS), PL-566. The owner recalled the Army Corps: T4, the NRCS plan is the record;
+             her point (structures sized to old statistics failed) stands on the NRCS record
+  2007       15.10 in / 24 h, 1.95x the published 100-yr depth (Kimi); 2008: 21 USGS record gauges (Kimi)
+"three 500-year floods in a decade" [R: Indus G2, Kimi G2]
+  one gauge, 10 yr      P(>=3) = 9.5e-7: not chance; the baseline moved or the record is wrong
+  region of 100 gauges  about 2 per decade expected: unremarkable
+  so                    the sentence is regional unless it names a gauge; gauge identities and their labels UNKNOWN
+AMOC and model resolution [CARRIED: Indus G3]
+  mean state  eddy-rich models 3-4 Sv stronger (20-25%) than ~100 km models (Hirschi 2020)
+  trend       higher resolution declines faster (Roberts 2020) vs no obvious influence of resolution on the forced
+              response (Jackson 2022): OPEN, both kept; the owner's resolution point is documented for the mean
+ERCOT, February 2021 [CARRIED: Kimi WO-X22 G4, Doss-Gollin 2021; one family]
+  extreme winter planning figure 67,208 MW vs 76,819 MW realized no-shed peak; 1989 was colder at several stations
+the cold tail itself [CARRIED: Indus WO-X23 H]
+  the coldest night warms ~3x faster than the winter mean (1980-2024) and the airport shows no change in -40 F days
+  while Tower's halved: the airport misses the trend as well as the pocket
+the completeness filter [CARRIED: Kimi WO-X22 C]
+  a "complete winters only" rule removes the record winters; an averaging rule applied to time
+
+Outside engineering: the sheltered station in people [Aisha WO-X24, all NC, candidates until primary texts are read]
+  pulse oximeters calibrated on lighter skin; eGFR race coefficient (dropped 2021); trial sites at academic centres;
+  King v. Ann Arbor (1979) on home language. Same shape: the instrument or the sample sits where measuring is easy,
+  and the result is applied to everyone
+```
