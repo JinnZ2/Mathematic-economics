@@ -6,31 +6,55 @@ cause: EXPORT_CONTROL  instrument=PRC Dual-Use Items Export Control Regulations,
   downstream line stopped (EU plants, CLEPA June 2025)  billed none · physical yes, amount unknown     harm when buffer stock runs out (UNKNOWN)  ·  relief licence + transit
   workers idled on that line                            billed unknown · physical yes, amount unknown  harm first unpaid shift  ·  relief UNKNOWN
 
-energy rows totalled: 0 MJ (joule-convertible rows only)
+energy, totalled only within one basis: UNKNOWN (no measured energy row)
 other units, never summed across units: none
 VOID rows (no known bill and no known physical figure; not zero): 1
 
-who gains from the delay (an incentive noted, not a cause claimed):
-  UNKNOWN · holds the release (licence) and the magnets · gains UNKNOWN: negotiating leverage is reported by MERICS ('a powerful negotiating tool'), price effect UNKNOWN · counted as magnets held as exporter inventory (in China's output when produced); UNKNOWN beyond that
+who gains from the delay (an incentive noted, not a cause claimed; each beside that party's own cost):
+  [INFERRED] UNKNOWN · holds the release (licence) and the magnets · gains UNKNOWN: negotiating leverage is reported by MERICS ('a powerful negotiating tool'), price effect UNKNOWN · counted as magnets held as exporter inventory (in China's output when produced); UNKNOWN beyond that · own cost exporter: magnets held as unsold stock; storage UNKNOWN
 
 hold: H2_reefer_held_under_a_contract · perishable food, one 40ft reefer container · port terminal · since UNKNOWN
 status: PROPOSED skeleton: shows that a contract cause must say which contract
 cause: CONTRACT  form=UNKNOWN  parties=UNKNOWN  clause=UNKNOWN  stated_purpose=UNKNOWN  release_by=UNKNOWN
 
-  reefer power                    billed unknown · physical yes, amount unknown  harm power loss or set point drift  ·  relief UNKNOWN
-  load quality                    billed none · physical yes, amount unknown     harm shelf life left at arrival  ·  relief UNKNOWN
-  demurrage or detention          VOID (billed unknown, physical none)           harm free time ends (UNKNOWN)  ·  relief UNKNOWN
-  people who would have eaten it  VOID (billed none, physical none)              harm UNKNOWN  ·  relief UNKNOWN
+  reefer power                                            billed unknown · physical yes, amount unknown  harm power loss or set point drift  ·  relief UNKNOWN
+  load quality                                            billed none · physical yes, amount unknown     harm shelf life left at arrival  ·  relief UNKNOWN
+  demurrage or detention                                  VOID (billed unknown, physical none)           harm free time ends (UNKNOWN)  ·  relief UNKNOWN
+  people who would have eaten it                          VOID (billed none, physical none)              harm UNKNOWN  ·  relief UNKNOWN
+  worker_wait (Aisha)                                     billed unknown · physical yes, amount unknown  harm first lost or unpaid shift  ·  relief UNKNOWN
+  community_load: truck queue (Aisha)                     billed none · physical yes, amount unknown     harm UNKNOWN  ·  relief UNKNOWN
+  community_load: idling emissions and road wear (Aisha)  billed none · physical yes, amount unknown     harm UNKNOWN  ·  relief UNKNOWN
+  buyer_dependency (Aisha)                                billed unknown · physical yes, amount unknown  harm buyer's stock runs out  ·  relief UNKNOWN
+  financing_carry (Aisha)                                 VOID (billed unknown, physical none)           harm UNKNOWN  ·  relief UNKNOWN
 
-energy rows totalled: 0 MJ (joule-convertible rows only)
+energy, totalled only within one basis: UNKNOWN (no measured energy row)
 other units, never summed across units: none
+VOID rows (no known bill and no known physical figure; not zero): 3
+
+who gains from the delay (an incentive noted, not a cause claimed; each beside that party's own cost):
+  [UNKNOWN] UNKNOWN · holds UNKNOWN · gains UNKNOWN (e.g. demurrage income to the terminal, price on scarce stock elsewhere) · counted as demurrage as terminal revenue; UNKNOWN beyond that · own cost UNKNOWN
+money rows present: each is a proxy; see physical_under
+
+hold: EG_2021_arrest · Ever Given container cargo, quantity UNKNOWN · Great Bitter Lake, Suez Canal, Egypt · since 2021-04-13 (arrest distinct from March grounding)
+status: OBSERVED court arrest and ship departure reported by interested insurer; quantities and gain unmeasured · filled by GPT, WO-X14 part C (credit the runner)
+cause: COURT_ORDER  court=Ismailia court of first instance, Egypt  case=Ever Given vessel and cargo arrest arising from SCA grounding compensation claim; case number UNKNOWN  release_by=Egyptian arrest order release after settlement; exact releasing authority instrument UNKNOWN
+
+  vessel idle interval under arrest            billed unknown · physical yes                  harm UNKNOWN  ·  relief ship departed 2021-07-07; cargo delivery UNKNOWN
+  crew time restricted aboard                  billed unknown · physical yes, amount unknown  harm UNKNOWN  ·  relief two departed by 23 April; later crew departure schedule UNKNOWN
+  onboard energy and refrigeration             billed unknown · physical yes, amount unknown  harm UNKNOWN  ·  relief UNKNOWN
+  cargo buyer disruption and spoilage          VOID (billed unknown, physical unknown)        harm UNKNOWN  ·  relief General Average security and delivery dates distinct from vessel release
+  compensation claim, not measured delay loss  VOID (billed unknown, physical unknown)        harm UNKNOWN  ·  relief settlement amount UNKNOWN
+
+energy, totalled only within one basis: UNKNOWN (no measured energy row)
+other units, never summed across units: {"vessel-days (per arrest interval of one Ever Given vessel)": 85}
 VOID rows (no known bill and no known physical figure; not zero): 2
 
-who gains from the delay (an incentive noted, not a cause claimed):
-  UNKNOWN · holds UNKNOWN · gains UNKNOWN (e.g. demurrage income to the terminal, price on scarce stock elsewhere) · counted as demurrage as terminal revenue; UNKNOWN beyond that
+who gains from the delay (an incentive noted, not a cause claimed; each beside that party's own cost):
+  [UNKNOWN] Suez Canal Authority · holds claim and sought arrest; court exercised legal authority · gains UNKNOWN incremental gain from delay; requested compensation is not gain from waiting · counted as UNKNOWN · own cost canal closed to traffic during the March grounding; salvage and claim costs UNKNOWN
+  [UNKNOWN] UNKNOWN · holds UNKNOWN · gains UNKNOWN · counted as UNKNOWN · own cost UNKNOWN
 money rows present: each is a proxy; see physical_under
 
 REFUSED H3_refused_bare_word:
   cause must be an object with a kind, not a word
-  delay_gain must list at least one row; a row may be all UNKNOWN, an empty list is not allowed
+  delay_gain must list at least one row; a row may be all UNKNOWN, an empty list or null is not allowed (GPT, WO-X14 C05)
 

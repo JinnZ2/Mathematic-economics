@@ -51,7 +51,9 @@
     "holds": "the release (licence) and the magnets",
     "gains": "UNKNOWN: negotiating leverage is reported by MERICS ('a powerful negotiating tool'), price effect UNKNOWN",
     "counted_as": "magnets held as exporter inventory (in China's output when produced); UNKNOWN beyond that",
-    "source": "MERICS (CARRIED)"
+    "source": "MERICS (CARRIED)",
+    "status": "INFERRED",
+    "own_cost": "exporter: magnets held as unsold stock; storage UNKNOWN"
    }
   ]
  },
@@ -111,6 +113,64 @@
     "clock_to_harm": "UNKNOWN",
     "clock_to_relief": "UNKNOWN",
     "source": ""
+   },
+   {
+    "what": "worker_wait (Aisha)",
+    "billed": "UNKNOWN (paid, unpaid, reduced)",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "person-hours",
+     "per": "per shift of the terminal and warehouse workers waiting on this load"
+    },
+    "clock_to_harm": "first lost or unpaid shift",
+    "clock_to_relief": "UNKNOWN",
+    "source": "Aisha, WO-X14 Q1"
+   },
+   {
+    "what": "community_load: truck queue (Aisha)",
+    "billed": "EMPTY",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "truck-hours",
+     "per": "per day of the queue at this terminal"
+    },
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "UNKNOWN",
+    "source": "Aisha, WO-X14 Q1"
+   },
+   {
+    "what": "community_load: idling emissions and road wear (Aisha)",
+    "billed": "EMPTY",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "kg CO2; axle passes",
+     "per": "per day of the queue at this terminal"
+    },
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "UNKNOWN",
+    "source": "Aisha, WO-X14 Q1 (two units, never summed)"
+   },
+   {
+    "what": "buyer_dependency (Aisha)",
+    "billed": "UNKNOWN (penalty clauses)",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "stoppage days",
+     "per": "per buyer of this load; alternate source yes / no / UNKNOWN"
+    },
+    "clock_to_harm": "buyer's stock runs out",
+    "clock_to_relief": "UNKNOWN",
+    "source": "Aisha, WO-X14 Q1"
+   },
+   {
+    "what": "financing_carry (Aisha)",
+    "billed": "UNKNOWN",
+    "pays_physically": "EMPTY",
+    "money_proxy": true,
+    "physical_under": "goods out of use while capital is tied up",
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "UNKNOWN",
+    "source": "Aisha, WO-X14 Q1"
    }
   ],
   "delay_gain": [
@@ -119,9 +179,107 @@
     "holds": "UNKNOWN",
     "gains": "UNKNOWN (e.g. demurrage income to the terminal, price on scarce stock elsewhere)",
     "counted_as": "demurrage as terminal revenue; UNKNOWN beyond that",
-    "source": ""
+    "source": "",
+    "status": "UNKNOWN",
+    "own_cost": "UNKNOWN"
    }
   ]
+ },
+ {
+  "id": "EG_2021_arrest",
+  "status": "OBSERVED court arrest and ship departure reported by interested insurer; quantities and gain unmeasured · filled by GPT, WO-X14 part C (credit the runner)",
+  "goods": "Ever Given container cargo, quantity UNKNOWN",
+  "where": "Great Bitter Lake, Suez Canal, Egypt",
+  "since": "2021-04-13 (arrest distinct from March grounding)",
+  "cause": {
+   "kind": "COURT_ORDER",
+   "court": "Ismailia court of first instance, Egypt",
+   "case": "Ever Given vessel and cargo arrest arising from SCA grounding compensation claim; case number UNKNOWN",
+   "release_by": "Egyptian arrest order release after settlement; exact releasing authority instrument UNKNOWN",
+   "source": "UK P&I media statement, 13 April and 5 May 2021 updates https://www.ukpandi.com/news-and-resources/news/article/press-release-articles/2021/ever-given-media-statement/"
+  },
+  "spend": [
+   {
+    "what": "vessel idle interval under arrest",
+    "billed": "UNKNOWN",
+    "pays_physically": {
+     "value": 85,
+     "unit": "vessel-days",
+     "per": "per arrest interval of one Ever Given vessel"
+    },
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "ship departed 2021-07-07; cargo delivery UNKNOWN",
+    "source": "UK P&I 13 April and 7 July updates; 85 calendar date differences [R], not hours or outage of canal"
+   },
+   {
+    "what": "crew time restricted aboard",
+    "billed": "UNKNOWN",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "person-hours",
+     "per": "per arrest interval of crew"
+    },
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "two departed by 23 April; later crew departure schedule UNKNOWN",
+    "source": "UK P&I 23 April: 23 of original 25 remained with two additional crew; not assume unpaid or compute uniform person-days"
+   },
+   {
+    "what": "onboard energy and refrigeration",
+    "billed": "UNKNOWN",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "kWh",
+     "per": "per arrest interval of vessel"
+    },
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "UNKNOWN",
+    "source": "UNKNOWN"
+   },
+   {
+    "what": "cargo buyer disruption and spoilage",
+    "billed": "UNKNOWN",
+    "pays_physically": "UNKNOWN",
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "General Average security and delivery dates distinct from vessel release",
+    "source": "Evergreen statement 24 June 2021 https://www.evergreen-marine.com/news/202106/CMS_NEWS2021062400008843_20210624125018_A1AF365FFB504295960FA5AEF7208497.pdf"
+   },
+   {
+    "what": "compensation claim, not measured delay loss",
+    "billed": "UNKNOWN",
+    "pays_physically": "UNKNOWN",
+    "money_proxy": true,
+    "physical_under": "UNKNOWN portion attributable to actual damage or goods held; disputed claim, not invoice or payment",
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "settlement amount UNKNOWN",
+    "source": "UK P&I 13 April and 5 May updates"
+   }
+  ],
+  "delay_gain": [
+   {
+    "who": "Suez Canal Authority",
+    "holds": "claim and sought arrest; court exercised legal authority",
+    "gains": "UNKNOWN incremental gain from delay; requested compensation is not gain from waiting",
+    "counted_as": "UNKNOWN",
+    "source": "UK P&I statements (interested insurer); settlement amount UNKNOWN",
+    "status": "UNKNOWN",
+    "own_cost": "canal closed to traffic during the March grounding; salvage and claim costs UNKNOWN"
+   },
+   {
+    "who": "UNKNOWN",
+    "holds": "UNKNOWN",
+    "gains": "UNKNOWN",
+    "counted_as": "UNKNOWN",
+    "source": "UNKNOWN",
+    "status": "UNKNOWN",
+    "own_cost": "UNKNOWN"
+   }
+  ],
+  "evidence": {
+   "quote": "the ship and her crew have departed The Great Bitter Lake",
+   "locator": "UK P&I 7 July 2021 12:00 UTC update; 13 April 15:00 UTC arrest update; 5 May court decision; 23 April crew snapshot",
+   "depth": "party primary contemporary statement, not court order; Evergreen carrier statement page 1 primary; no court docket read",
+   "elapsed_rule": "calendar end date minus start date = 85, excludes March grounding and downstream delivery. No inference about fault or gains."
+  }
  },
  {
   "id": "H3_refused_bare_word",

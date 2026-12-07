@@ -21,6 +21,10 @@ Rules:
     energy rows in a joule-convertible unit are totalled in MJ, everything else is listed by unit.
   - billed empty and pays_physically empty = VOID (never zero). "Not billed" is not "costs nothing".
   - money is allowed only as a row marked money_proxy, and the report asks what physical flow sits under it.
+  - WO-X14 (GPT probes C01-C06; Aisha): paraphrased labels refused; values must be measured numbers; energy is
+    totalled only within one basis and is UNKNOWN, not 0, when nothing is measured; gain rows carry a status
+    (DOCUMENTED / INFERRED / UNKNOWN), the same party's own cost, no intent words, and stay UNKNOWN when the
+    cause is UNKNOWN.
   - who GAINS from the delay is a required ledger of its own (delay_gain), beside who pays. Owner, voice
     2026-12-07: "how much leverage can you get by having something stored for a delay ... knowing that
     somebody else will have to pay ... it adds to apparently the GDP or the stock market value. So because
@@ -47,12 +51,32 @@ CONTRACT_FORM = {"WRITTEN", "VERBAL", "IMPLIED", "UNKNOWN"}
 PURPOSE = {"COMMERCIAL", "POLITICAL", "SECURITY", "SAFETY", "UNKNOWN"}
 BARE_WORDS = {"contract", "administrative", "admin", "paperwork", "red tape", "policy", "bureaucracy",
               "regulatory", "compliance"}
+# words that name a kind of hold without saying which one; a value made only of these (and GENERIC) is
+# refused, e.g. "administrative delay", "parties", "office" (GPT, WO-X14 C01)
+GENERIC = {"delay", "delays", "hold", "issue", "issues", "reason", "reasons", "the", "a", "an", "office", "offices",
+           "party", "parties", "department", "agency", "authority", "process", "procedure", "step", "rules",
+           "rule", "terms", "term", "clause", "government", "requirements", "requirement", "of", "and", "by"}
+# a gain row records an incentive, never an intent (GPT, WO-X14 C04)
+INTENT_WORDS = ("intention", "intentional", "deliberate", "on purpose", "sabotage", "in order to", "so as to",
+                "scheme", "plot")
+GAIN_STATUS = {"DOCUMENTED", "INFERRED", "UNKNOWN"}   # Aisha, WO-X14 Q4
 # energy units convertible to MJ (exact factors)
 TO_MJ = {"MJ": 1.0, "GJ": 1000.0, "kWh": 3.6, "MWh": 3600.0, "J": 1e-6, "kJ": 1e-3}
 
 
 def _void(v):
     return v in (None, "", "EMPTY")
+
+
+def _bare(v):
+    toks = [t for t in str(v).lower().replace(",", " ").replace(".", " ").split() if t]
+    return bool(toks) and all(t in BARE_WORDS or t in GENERIC for t in toks) and \
+        any(t in BARE_WORDS or t in ("office", "parties", "party", "department", "process") for t in toks)
+
+
+def _num(v):
+    """a measured number: int or float, finite, not negative, not a bool (GPT, WO-X14 C06)"""
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and v == v and v not in (float("inf"),) and v >= 0
 
 
 def check(hold):
@@ -71,8 +95,9 @@ def check(hold):
             if _void(c.get(f)):
                 errs.append(f"cause {kind} must name {f} (UNKNOWN is allowed, blank is not)")
         for f, v in c.items():
-            if f != "kind" and isinstance(v, str) and v.strip().lower() in BARE_WORDS:
-                errs.append(f"cause.{f} is the bare word {v!r}: say which instrument, clause or step")
+            if f != "kind" and isinstance(v, str) and (v.strip().lower() in BARE_WORDS or _bare(v)):
+                errs.append(f"cause.{f} is a bare label {v!r}: say which instrument, clause, step or person; "
+                            "or write UNKNOWN")
         if kind == "CONTRACT":
             if c.get("form") not in CONTRACT_FORM:
                 errs.append(f"contract form {c.get('form')!r} not in {sorted(CONTRACT_FORM)}")
@@ -88,17 +113,34 @@ def check(hold):
             for k in ("value", "unit", "per"):
                 if k not in p:
                     errs.append(f"{tag}: pays_physically needs value, unit and per (basis)")
+            v = p.get("value")
+            if v != "UNKNOWN" and not _num(v):
+                errs.append(f"{tag}: value {v!r} is not a measured number (finite, not negative, not true/false) "
+                            "or UNKNOWN")
             if " of " not in str(p.get("per", "")) and p.get("per") not in ("UNKNOWN",):
                 errs.append(f"{tag}: per must say per what, of what (e.g. 'kWh per day of one 40ft reefer')")
         if r.get("money_proxy") and not r.get("physical_under"):
             errs.append(f"{tag}: money_proxy row must name physical_under (or UNKNOWN)")
     dg = hold.get("delay_gain")
-    if dg is not None and not (isinstance(dg, list) and dg):
-        errs.append("delay_gain must list at least one row; a row may be all UNKNOWN, an empty list is not allowed")
-    for i, g in enumerate(dg or [] if isinstance(dg, list) else []):
-        for k in ("who", "holds", "gains", "counted_as", "source"):
-            if _void(g.get(k)) and k != "source":
+    if "delay_gain" in hold and not (isinstance(dg, list) and dg):
+        errs.append("delay_gain must list at least one row; a row may be all UNKNOWN, an empty list or null is not "
+                    "allowed (GPT, WO-X14 C05)")
+    for i, g in enumerate(dg if isinstance(dg, list) else []):
+        for k in ("who", "holds", "gains", "counted_as", "status", "own_cost"):
+            if _void(g.get(k)):
                 errs.append(f"delay_gain[{i}]: must name {k} (UNKNOWN is allowed, blank is not)")
+        st = g.get("status")
+        if st is not None and st not in GAIN_STATUS:
+            errs.append(f"delay_gain[{i}]: status {st!r} not in {sorted(GAIN_STATUS)}")
+        if st == "DOCUMENTED" and str(g.get("source", "UNKNOWN")).upper().startswith("UNKNOWN"):
+            errs.append(f"delay_gain[{i}]: DOCUMENTED needs a source")
+        if kind == "UNKNOWN" and st not in (None, "UNKNOWN"):
+            errs.append(f"delay_gain[{i}]: the hold's cause is UNKNOWN, so the gain stays UNKNOWN (Aisha, WO-X14 Q2)")
+        txt = " ".join(str(g.get(k, "")) for k in ("gains", "counted_as", "holds")).lower()
+        hit = [w for w in INTENT_WORDS if w in txt]
+        if hit:
+            errs.append(f"delay_gain[{i}]: {hit} states an intent; a gain row records an incentive and its evidence, "
+                        "not a motive")
     return errs
 
 
@@ -114,7 +156,9 @@ def _side(v):
 
 
 def ledger(hold):
-    rows, mj, by_unit, void = [], 0.0, {}, 0
+    """energy is totalled only within one basis ('per'): kWh per day of a reefer and kWh per week of a warehouse
+    are never added (GPT, WO-X14 C03). No numeric energy row = UNKNOWN, never 0 MJ (C02)."""
+    rows, mj, by_unit, void = [], {}, {}, 0
     for r in hold["spend"]:
         b, p = _side(r.get("billed")), _side(r.get("pays_physically"))
         if b in ("none", "unknown") and p in ("none", "unknown"):
@@ -123,10 +167,10 @@ def ledger(hold):
         else:
             state = f"billed {b} · physical {p}"
         raw = r.get("pays_physically")
-        if isinstance(raw, dict) and isinstance(raw.get("value"), (int, float)):
+        if isinstance(raw, dict) and _num(raw.get("value")):
             u, key = raw["unit"], f"{raw['unit']} ({raw['per']})"
             if u in TO_MJ:
-                mj += raw["value"] * TO_MJ[u]
+                mj[raw["per"]] = mj.get(raw["per"], 0.0) + raw["value"] * TO_MJ[u]
             else:
                 by_unit[key] = by_unit.get(key, 0) + raw["value"]
         rows.append((r["what"], state, r.get("clock_to_harm"), r.get("clock_to_relief")))
@@ -142,12 +186,14 @@ def render(hold):
     w = max(len(r[0]) for r in rows) if rows else 4
     for what, state, harm, relief in rows:
         out.append(f"  {what:<{w}}  {state:<46} harm {harm}  ·  relief {relief}")
-    out += ["", f"energy rows totalled: {mj:g} MJ (joule-convertible rows only)",
+    etxt = "; ".join(f"{v:g} MJ ({k})" for k, v in mj.items()) if mj else "UNKNOWN (no measured energy row)"
+    out += ["", f"energy, totalled only within one basis: {etxt}",
             "other units, never summed across units: " + (json.dumps(by_unit) if by_unit else "none"),
             f"VOID rows (no known bill and no known physical figure; not zero): {void}"]
-    out += ["", "who gains from the delay (an incentive noted, not a cause claimed):"]
+    out += ["", "who gains from the delay (an incentive noted, not a cause claimed; each beside that party's own cost):"]
     for g in hold["delay_gain"]:
-        out.append(f"  {g['who']} · holds {g['holds']} · gains {g['gains']} · counted as {g['counted_as']}")
+        out.append(f"  [{g['status']}] {g['who']} · holds {g['holds']} · gains {g['gains']} · counted as "
+                   f"{g['counted_as']} · own cost {g['own_cost']}")
     if any(r.get("money_proxy") for r in hold["spend"]):
         out.append("money rows present: each is a proxy; see physical_under")
     return "\n".join(out)
