@@ -70,6 +70,12 @@ class Stake(unittest.TestCase):
         c = copy.deepcopy(CASE); c["holders"][0]["stakes"][0]["status"] = "LIKELY"
         self.assertTrue(any("status" in e for e in sk.check(c)))
 
+    def test_wo_x18_kimi_breaks(self):
+        c = copy.deepcopy(CASE); c["holders"][1]["stakes"][0]["loop"]["error_borne_who"] = "voters he wants to fool"
+        self.assertTrue(any("motive" in e for e in sk.check(c)))          # B1a
+        c = copy.deepcopy(CASE); c["holders"][0]["stakes"][0]["loop"]["confidence"] = "certain"
+        self.assertTrue(any("does not read" in e for e in sk.check(c)))   # B1b
+
     def test_empty_refused(self):
         self.assertTrue(sk.check({"holders": []}))
 

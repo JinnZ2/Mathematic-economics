@@ -29,6 +29,10 @@ class Map(unittest.TestCase):
         k["sort"] = [{"kind": "GOAL_CONFLICT", "basis": "x", "status": "PROPOSED"}]
         self.assertTrue(any("stated goal" in e for e in cm.check(c)))
 
+    def test_wo_x18_kimi_goal_scanned(self):
+        c = copy.deepcopy(CASE); c["contentions"][1]["claims"][0]["goal"] = "a policy that wants to harm our exporters"
+        self.assertTrue(any("motive" in e for e in cm.check(c)))
+
     def test_no_motive(self):
         c = copy.deepcopy(CASE); c["contentions"][1]["sort"][0]["basis"] = "China deliberately delays"
         self.assertTrue(any("motive" in e for e in cm.check(c)))
