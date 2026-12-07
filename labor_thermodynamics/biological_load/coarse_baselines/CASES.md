@@ -25,6 +25,8 @@ case 1   cold pockets on delivery routes                                        
   missed days at or below -50 F: Tower 2S 7, Embarrass 8, Couderay 5, Cotton 4, Babbitt 2 (1991-2020); records to -60 F
   read   airports 0; grid 0; station minus grid up to 27.5 F
   cost   the cab, its heater and the driver's kit sized to a baseline that never saw the night (field_vs_desk)
+  design 50-year coldest night, every day kept: pockets -56 to -62 F, airports -39 to -54 F; the airport baseline
+         cost 4 to 16 F of design value (Indus, WO-X22). The order that chose airports was Claude's (WO-X19 B1)
 
 case 2   Driftless Area floods and the Coon Creek dams, Wisconsin               VOICE + CARRIED [NC]
   owner  "500 year floods in a matter of 10 years ... not supposed to happen"; she drives the Driftless routes
