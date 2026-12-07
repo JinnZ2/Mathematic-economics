@@ -162,7 +162,7 @@ def main():
     print("    the 34 h is a federal reset of the on-duty clock (off duty, 34 consecutive hours) [CARRIED]; it is rest")
     print("    required by rule, counted inside the home window, not added to it")
     print("    'responsible' is not 'on duty': off-duty hours away from home still carry custody of truck and load")
-    print("    (owner); the desk worker's responsibility ends at the door [owner's contrast, same scale]\n")
+    print("    (owner); for the desk worker, custody after hours: UNKNOWN per job (Claude, PROPOSED as the same-scale row)\n")
 
     print("THE RELIABILITY ACCOUNT: every hour and every cycle spends equipment life")
     print("  owner, voice 2026-12-07 09:53: every hour on the APU or bunk heater is an hour it will not be reliable;")
