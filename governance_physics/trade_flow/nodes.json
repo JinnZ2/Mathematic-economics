@@ -8,7 +8,7 @@
    "role": "negotiates agreements; runs Section 301 investigations",
    "mandate_state": "ACTIVE",
    "resource_input": "Salaries and Expenses FTE 186 (FY2025 actual), 230 (FY2026 enacted), 301 requested FY2027; with the Trade Enforcement Trust Fund 211 / 274 / 301, so the requested rise is 27, not 71 [R GPT, Indus]; total appropriation $74M / $88M / $95M [R GPT]. FTE is a resource, not service capacity · Kimi: S&E FTE and dollars match the budget tables verbatim",
-   "arrivals": "Section 301 track 1: 60 investigations opened 2026-03-12, one procedural campaign, not one case [GPT]. Track 2, 'structural excess capacity': 16 economies, initiated 2026-03-11, determinations for 14 of the 16 on 2026-11-25 (Mexico and Norway excluded) [GPT WO-X14], proposed 20% on China [Indus, one family]. Track 3: Brazil, 25%, determination 2026-06-01, final 2026-07-15 [Indus, one family] · Kimi confirms two separate March dockets (16-economy overcapacity 2026-03-11; 60-economy forced labour 2026-03-12). RESOLVED (GPT, WO-X14, official Federal Register notice of 2026-07-28): determination 2026-06-02, publication 2026-06-05; two events, not two readings",
+   "arrivals": "Section 301 track 1: 60 investigations opened 2026-03-12, one procedural campaign, not one case [GPT]. Track 2, 'structural excess capacity': 16 economies, initiated 2026-03-11, determinations for 14 of the 16 on 2026-11-25 (Mexico and Norway excluded) [GPT WO-X14], proposed 20% on China [Indus, one family]. Track 3: Brazil, 25%, determination 2026-06-01, final 2026-07-15 [Indus, one family] · Kimi confirms two separate March dockets (16-economy overcapacity 2026-03-11; 60-economy forced labour 2026-03-12). RESOLVED (GPT and Kimi, WO-X14, Federal Register): determination 2026-06-02; publication 2026-06-05 (91 FR 34272); Notice of Actions 2026-07-28 (91 FR 47318, Kimi); three events, not competing readings · track 2: Mexico and Norway still under review, comments due 2027-01-05, hearings from 2027-01-27 [Kimi WO-X14]; Brazil: Section 307 modification proposed 2026-11-25 [Kimi WO-X14]",
    "throughput": "track 1: initiation to finding 82 days, to action 133, to duties effective 134 [R GPT, Indus]; track 2: 259 days to determinations [Indus] · these are elapsed days between stages, not service throughput [GPT WO-X14]",
    "queue_stock": "UNKNOWN",
    "observed_delay": "track 1 finished inside the 12-month clock; track 2: 14 of 16 determinations inside the clock, 2 economies not determined as of 2026-11-25, so track 2 is not finished [GPT WO-X14, correcting 'both tracks finished' from Indus WO-X13 as applied by Claude]",
@@ -21,14 +21,16 @@
    "source": [
     "https://www.ustr.gov/sites/default/files/files/about/Congressional/USTR%20FY%202027%20Budget%20Justification.pdf (pp.10-12, personnel tables)",
     "https://uscode.house.gov (19 U.S.C. 2414)",
-    "https://www.morganlewis.com/pubs/2026/07/us-administration-rebuilds-global-tariff-program-under-section-301"
+    "https://www.morganlewis.com/pubs/2026/07/us-administration-rebuilds-global-tariff-program-under-section-301",
+    "USTR, China's Acts, Policies, and Practices Relating to Structural Excess Capacity and Production in Manufacturing Sectors (SECP 301 China report), 2026-11-25: Sec. I.2 states its meaning; fns. 112, 129, 135, 136 cite Pettis [Kimi, GPT, Indus WO-X14]"
    ],
    "read_depth": "CARRIED (families' targeted excerpts; Indus could not download the personnel tables)",
    "found_by": [
     "GPT",
     "GPT WO-X14",
     "Indus",
-    "Kimi"
+    "Kimi",
+    "Kimi WO-X14"
    ]
   },
   {
@@ -94,7 +96,7 @@
    "resource_input": "UNKNOWN",
    "arrivals": "UNKNOWN",
    "throughput": "UNKNOWN",
-   "queue_stock": "refunds: $127.7bn certified through CAPE and sent to Treasury as of 2026-10-23, regular disbursements reported (CBP declaration, CIT case 1:26-cv-01088-RKE, Doc 65 p.3 para 5) [GPT, one family]; per-importer wait UNKNOWN. The first iteration's 'none reported paid yet' was stale · Kimi: CBP has issued some refunds (checked 2026-12-07), so a second family confirms payment began",
+   "queue_stock": "refunds: $127.7bn certified through CAPE and sent to Treasury as of 2026-10-23, regular disbursements reported (CBP declaration, CIT case 1:26-cv-01088-RKE, Doc 65 p.3 para 5) [GPT; verified by Kimi WO-X14 in the CBP declaration, CIT No. 26-01088]; per-importer wait UNKNOWN. The first iteration's 'none reported paid yet' was stale · Kimi: CBP has issued some refunds (checked 2026-12-07), so a second family confirms payment began",
    "observed_delay": "UNKNOWN",
    "legal_clock": "the 314-day interval runs from import to liquidation (not after it); Post Summary Corrections before liquidation; protests within 180 days after liquidation [GPT]",
    "as_of": "2026-10-23",
@@ -182,7 +184,7 @@
    "throughput": "UNKNOWN",
    "queue_stock": "UNKNOWN",
    "observed_delay": "UNKNOWN",
-   "legal_clock": "anti-dumping investigations: 14 months (Regulation (EU) 2018/825 amending Art. 6(9); the 2016 text said 15) [GPT WO-X14, Kimi WO-X13]; anti-subsidy: 13 months [GPT WO-X13; fresh reread NC]. The '18 months' (one secondary attribution, Indus WO-X13) is not a clock found in the regulations: removed. Anti-coercion: examination normally 4 months, Council 8 weeks, 10 at most [Indus, GPT, PRIMARY_TEXT Regulation (EU) 2023/2675]; weighed in January 2026 over Greenland, not activated [Kimi]",
+   "legal_clock": "anti-dumping investigations: 14 months (Regulation (EU) 2018/825 amending Art. 6(9); the 2016 text said 15) [GPT WO-X14, Kimi WO-X13]; anti-subsidy: 13 months [GPT WO-X13; fresh reread NC]. 18 months is the WTO Anti-Dumping Agreement Art. 5.10 outer ceiling ('in no case more than 18 months'), a multilateral level, not the EU's own limit [Kimi WO-X14; corrects Claude's removal after GPT WO-X14]; both kept, each labelled by level. Anti-coercion: examination normally 4 months, Council 8 weeks, 10 at most [Indus, GPT, PRIMARY_TEXT Regulation (EU) 2023/2675]; weighed in January 2026 over Greenland, not activated [Kimi]",
    "as_of": "2026-11-30",
    "who_waits": "UNKNOWN",
    "who_pays": "UNKNOWN",
@@ -217,7 +219,7 @@
    "who_waits": "UNKNOWN",
    "who_pays": "UNKNOWN",
    "owner": "UNKNOWN",
-   "status": "PARTIAL: 54 to 57 partners NOT_RUN",
+   "status": "PARTIAL. Count rule: partners with at least one located, sourced row here. Indus: India, Brazil, EU; Kimi: China, Japan, India, EU responses; GPT: Canada, Japan, UK (rows not yet carried). Distinct partners with any row: 7 of 60 (China, EU, India, Brazil, Japan, Canada, UK); 53 NOT_RUN [Kimi asked for one count rule]",
    "source": [
     "see dispatch/returns/WO-X13 in JinnZ2"
    ],

@@ -24,7 +24,7 @@ policy ──► USTR  S&E FTE 186 → 230; with trust fund 211 → 274 → 301 
   │      $127.7bn certified to Treasury by 2026-10-23; per-importer wait UNKNOWN
   ├──► China MOFCOM licences: 45 WORKING days with excluded intervals; "months" observed (qualitative);
   │      counts not published (asked, none given); EU plants report lines stopped
-  ├──► EU: anti-dumping 14 months, anti-subsidy 13; anti-coercion tool in force, never used
+  ├──► EU: anti-dumping 14 months, anti-subsidy 13 (WTO ceiling 18); anti-coercion tool in force, never used
   ├──► partners: India 97 days rebuttal → final (12.5% → 10%); Brazil → WTO consultations 2026-07-27
   └──► WTO: panels work; Appellate Body cannot sit since 2019-12-11 (last member out 2020-11-30)
 ```
@@ -140,6 +140,9 @@ counts "not located", not "never published"; dwell readings are two samples, not
 rows still to carry with their own locators.
 WO-X14 (Indus, Grok): Indus agrees EU 18 is wrong and withdraws it; the Appellate Body dates resolve in shape (WTO
 annual report: in 2019 "no Division of the Appellate Body could be established to hear the appeal", WT/DS436/22);
-Indus names the coverage imbalance above; Grok confirms its own WO-X13 values applied as meant. Kimi pending.
+Indus names the coverage imbalance above; Grok confirms its own WO-X13 values applied as meant.
+WO-X14 (Kimi): EU 18 months restored as the WTO Anti-Dumping Agreement's outer ceiling (Art. 5.10), not the EU's
+limit: Claude's removal was half wrong; $127.7bn refunds confirmed (second family); a third Federal Register event
+(Notice of Actions, 2026-07-28); track 2's open two have dates; the partner count rule restated (7 of 60 with a row).
 
 Claude's error, recorded: the order pinned a JinnZ2 head (4c2ffca) that did not contain the order itself.

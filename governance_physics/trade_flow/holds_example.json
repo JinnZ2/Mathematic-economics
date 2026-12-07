@@ -334,6 +334,73 @@
   "note": "CBP: 4,079 shipments stopped in FY2026; 'not all shipments stopped resulted in a physical detention of cargo' (Indus): the state counts flags and dollars, never goods sitting"
  },
  {
+  "id": "H1_magnets_awaiting_licence_FILLED",
+  "goods": "rare-earth magnets (sintered NdFeB and similar), quantity UNKNOWN - no public count of held shipments",
+  "where": "exporter staging and customs, China",
+  "since": "2025-04-04 (MOFCOM/GACC Announcement No. 18 controls on 7 medium/heavy rare earths and magnets)",
+  "cause": {
+   "kind": "EXPORT_CONTROL",
+   "instrument": "PRC Dual-Use Items Export Control Regulations, Art. 17 (45 working days after acceptance, verification/consultation intervals excluded); MOFCOM/GACC Announcement No. 18 (2025-04-04)",
+   "issuing_state": "China",
+   "release_by": "MOFCOM export licence (BISIEC)"
+  },
+  "spend": [
+   {
+    "what": "magnets in storage",
+    "billed": "UNKNOWN",
+    "pays_physically": "UNKNOWN",
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "45 working days after acceptance (legal clock; some intervals excluded)",
+    "source": "Dual-Use Items Export Control Regulations Art. 17; MERICS qualitative ('can stretch to months')"
+   },
+   {
+    "what": "downstream line stopped (EU auto plants)",
+    "billed": "EMPTY",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "production lines stopped",
+     "per": "per plant of one downstream user"
+    },
+    "clock_to_harm": "when buffer stock runs out (per-plant, UNKNOWN)",
+    "clock_to_relief": "licence grant plus transit time",
+    "source": "CLEPA via Reuters, June 2025: European plants stopped lines; about a quarter of hundreds of applications granted"
+   },
+   {
+    "what": "workers idled on stopped lines",
+    "billed": "UNKNOWN",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "person-hours",
+     "per": "per day of one stopped line"
+    },
+    "clock_to_harm": "first unpaid shift (date UNKNOWN)",
+    "clock_to_relief": "UNKNOWN",
+    "source": "CLEPA via Reuters, June 2025 (count of workers: UNKNOWN)"
+   }
+  ],
+  "delay_gain": [
+   {
+    "who": "the licensing state (China)",
+    "holds": "the release (the licence) and, indirectly, the magnets",
+    "gains": "negotiating leverage (MERICS: 'a powerful negotiating tool')",
+    "counted_as": "not counted as monetary value; appears as leverage in negotiations",
+    "source": "MERICS, 'Beijing's rare-earths export licensing system'",
+    "status": "DOCUMENTED",
+    "own_cost": "UNKNOWN (exports forgone while licences wait; Jan-Sep 2026 rare-earth exports down 9.6%, Kimi WO-X13)"
+   },
+   {
+    "who": "UNKNOWN",
+    "holds": "UNKNOWN",
+    "gains": "price effect on constrained supply: UNKNOWN",
+    "counted_as": "UNKNOWN",
+    "source": "",
+    "status": "UNKNOWN",
+    "own_cost": "UNKNOWN"
+   }
+  ],
+  "status": "filled by Kimi, WO-X14 part C (credit the runner); every slot from sources or UNKNOWN"
+ },
+ {
   "id": "H3_refused_bare_word",
   "status": "a hold the ledger refuses on purpose",
   "goods": "UNKNOWN",
