@@ -268,6 +268,13 @@ def main():
     print("                       not chosen (owner, first-hand). Price gap against car-accessible stores: UNKNOWN")
     print("  desk, same scale     food from home or any store in reach by car; a kitchen; a shower at home, unpriced;")
     print("                       no engine to cool or restart. Desk-side food cost: UNKNOWN")
+    print("  who supplies         owner, voice 12:02: 'whatever kind of items I need for homeostasis in these conditions,")
+    print("  homeostasis          I have to provide. I have to provide everything.' Rows (supplier: field | desk):")
+    print("                       food, drink: worker | worker, with stores in reach; cold-rated clothing and bedding:")
+    print("                       worker | building heat; hygiene, shower: worker, paid | building restroom, home shower;")
+    print("                       medicine, first aid: worker | worker, with a pharmacy in reach; water: worker | the")
+    print("                       building's tap. Cab heat and the truck: carrier's equipment, run by the worker.")
+    print("                       Desk-side rows: Claude, PROPOSED; values and costs on both sides: UNKNOWN")
     print("  billed to            worker, unless the carrier reimburses: per carrier, UNKNOWN; an unreimbursed meal or")
     print("                       shower is a cost with no line on the carrier's books (VOID, never zero)\n")
 
