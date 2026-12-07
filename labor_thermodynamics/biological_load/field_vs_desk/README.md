@@ -35,6 +35,12 @@ thermal cycles on the equipment  one per drop (cool down, start up):   near stea
                                  point each cold start
 heater and APU hours             each hour spent now is gone for the   not applicable
                                  night it is needed (owner)
+gating sensors in series         start only if all N read good: r^N;   a failed sensor = a service ticket in a
+                                 at r = 0.99 per cold start, 20        heated building
+                                 sensors start 82% of the time, 40
+                                 start 67% [illustrative]; a failed
+                                 start in deep cold leaves the person
+                                 to supply the heat
 ```
 
 What this corrects in the as-received page (`../as_received_cab/AUDIT_2026-12-07.md`): the year is seasons, not
