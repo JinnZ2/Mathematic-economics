@@ -1,30 +1,75 @@
 HAZARD REGISTER (body thresholds; one list, every workplace)
 
-id   kind       threshold [status]                                                     cab | desk
-H1   cold       core body temperature: below 35 (hypothermia, clinical def [NC_CLAUDE] YES     | NO     
-H2   cold       skin exposure to wind-chilled air: frostbite in 30 min or  [NC_CLAUDE] YES     | UNKNOWN
-H3   cold       work and warm-up schedule by air temperature and wind: ACG [NC_CLAUDE] YES     | NO     
-H4   heat       core body temperature: above 38 sustained (heat strain); 4 [NC_CLAUDE] YES     | NO     
-H5   heat       WBGT against workload: above NIOSH REL / RAL for the work  [NC_CLAUDE] YES     | NO     
-H6   water      body mass lost as water: 2% and more (performance and ther [NC_CLAUDE] YES     | UNKNOWN
-H7   food       energy intake against expenditure over days: UNKNOWN thres [UNKNOWN] YES     | NO     
-H8   chemical   road salt brine (NaCl, CaCl2, MgCl2) on skin and eyes: irr [NC_CLAUDE] YES     | UNKNOWN
-H9   chemical   diesel engine exhaust: IARC Group 1 (carcinogenic to human [NC_CLAUDE] YES     | UNKNOWN
-H10  chemical   used engine oil, lubricants, greases on skin: untreated or [NC_CLAUDE] YES     | NO     
-H11  chemical   coolant (ethylene glycol), battery acid, brake dust, DEF:  [UNKNOWN] YES     | NO     
-H12  chemical   carbon monoxide (sleeper cab, idling, heater fault): NIOSH [NC_CLAUDE] YES     | UNKNOWN
-H13  physical   noise: NIOSH REL 85 dBA                                    [NC_CLAUDE] UNKNOWN | UNKNOWN
-H14  physical   whole-body vibration: ISO 2631 health guidance zone        [NC_CLAUDE] YES     | NO     
-H15  physical   manual lifting: above the revised NIOSH lifting equation's [NC_CLAUDE] YES     | UNKNOWN
-H16  physical   slips and falls on ice: climbing in and out of the cab, tr [UNKNOWN] YES     | UNKNOWN
-H17  sleep      sleep in 24 h; hours awake: UNKNOWN threshold to source (h [UNKNOWN] YES     | UNKNOWN
-H18  sedentary  continuous sitting: UNKNOWN threshold to source            [UNKNOWN] YES     | YES    
-H19  access     time to medical help: UNKNOWN threshold; depends on the in [UNKNOWN] YES     | NO     
-H20  access     toilet access: UNKNOWN threshold to source                 [UNKNOWN] YES     | NO     
-H21  air        indoor CO2 (a ventilation marker, not itself the hazard at [NC_CLAUDE] UNKNOWN | YES    
-H22  physical   repetitive hand and wrist motion (keyboard, steering wheel [UNKNOWN] YES     | YES    
+THERMAL
+  H1   core body temperature                                [PHYSI NC_CLAUDE] YES    WORKER    | NO     EMPLOYER 
+  H2   skin exposure to wind-chilled air                    [PHYSI NC_CLAUDE] YES    WORKER    | UNKNOWNUNKNOWN  
+  H3   work and warm-up schedule by air temperature and win [PHYSI NC_CLAUDE] YES    WORKER    | NO     EMPLOYER 
+  H4   core body temperature                                [PHYSI NC_CLAUDE] YES    WORKER    | NO     EMPLOYER 
+  H5   WBGT against workload                                [PHYSI NC_CLAUDE] YES    WORKER    | NO     EMPLOYER 
+  H29  radiation: sun (UV) and medical                      [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+CHEMICAL_BIOLOGICAL
+  H8   road salt brine (NaCl, CaCl2, MgCl2) on skin and eye [PHYSI NC_CLAUDE] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+  H9   diesel engine exhaust                                [PHYSI NC_CLAUDE] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+  H10  used engine oil, lubricants, greases on skin         [PHYSI NC_CLAUDE] YES    UNKNOWN   | NO     UNKNOWN  
+  H11  coolant (ethylene glycol), battery acid, brake dust, [PHYSI UNKNOWN  ] YES    UNKNOWN   | NO     UNKNOWN  
+  H12  carbon monoxide (sleeper cab, idling, heater fault)  [PHYSI NC_CLAUDE] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+  H23  infectious exposure (patients, children, sick cowork [EPIDE UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H24  mold and damp                                        [EPIDE UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H25  cleaning and disinfecting agents (bleach, ammonia bl [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H26  pesticides and fertilizers                           [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H27  silica, wood and grain dust                          [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H28  smoke, including wildfire smoke                      [PHYSI UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+MECHANICAL
+  H13  noise                                                [PHYSI NC_CLAUDE] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H14  whole-body vibration                                 [PHYSI NC_CLAUDE] YES    UNKNOWN   | NO     UNKNOWN  
+  H15  manual lifting                                       [PHYSI NC_CLAUDE] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+  H16  slips and falls on ice: climbing in and out of the c [PHYSI UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+  H22  repetitive hand and wrist motion (keyboard, steering [EPIDE UNKNOWN  ] YES    UNKNOWN   | YES    UNKNOWN  
+  H30  sharps and needlesticks                              [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H31  working at height                                    [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H32  confined spaces                                      [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H33  poor lighting and glare, screen strain               [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | YES    UNKNOWN  
+  H34  awkward posture and kneeling                         [EPIDE UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+SUPPLY
+  H6   body mass lost as water                              [PHYSI NC_CLAUDE] YES    WORKER    | UNKNOWNUNKNOWN  
+  H7   energy intake against expenditure over days          [PHYSI UNKNOWN  ] YES    WORKER    | NO     UNKNOWN  
+  H21  indoor CO2 (a ventilation marker, not itself the haz [LEGAL NC_CLAUDE] UNKNOWNUNKNOWN   | YES    UNKNOWN  
+  H43  drinking water supplied at the workplace (H6 is the  [PHYSI UNKNOWN  ] YES    WORKER    | UNKNOWNUNKNOWN  
+  H44  food access during the shift                         [PHYSI UNKNOWN  ] YES    WORKER    | UNKNOWNUNKNOWN  
+  H45  shelter from weather during breaks                   [PHYSI UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H46  secure parking and rest places                       [LEGAL UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+TIME_RHYTHM
+  H17  sleep in 24 h; hours awake                           [PHYSI UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+  H18  continuous sitting                                   [EPIDE UNKNOWN  ] YES    UNKNOWN   | YES    UNKNOWN  
+  H38  night and rotating shifts                            [EPIDE UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+  H39  lack of scheduled rest breaks                        [EPIDE UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H42  schedule unpredictability                            [EPIDE UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+SOCIAL_PSYCHOLOGICAL
+  H35  violence or threat from the public, patients or cust [EPIDE UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H36  harassment and discrimination                        [LEGAL UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H37  isolation and lone working                           [EPIDE UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+  H40  inability to leave the job (debt, visa, housing tied [LEGAL UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+  H41  monitoring stress (quotas, cameras, scoring software [EPIDE UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+  H50  grief, trauma and moral injury (care, emergency work [EPIDE UNKNOWN  ] UNKNOWNUNKNOWN   | UNKNOWNUNKNOWN  
+ACCESS_RECOVERY
+  H19  time to medical help                                 [PHYSI UNKNOWN  ] YES    UNKNOWN   | NO     UNKNOWN  
+  H20  toilet access                                        [PHYSI UNKNOWN  ] YES    UNKNOWN   | NO     UNKNOWN  
+EVENT
+  H47  fire, flood and washout on the route                 [PHYSI UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
+  H48  road crash exposure, including the commute           [EPIDE UNKNOWN  ] YES    UNKNOWN   | YES    UNKNOWN  
+  H49  equipment failure with no repair option              [PHYSI UNKNOWN  ] YES    UNKNOWN   | UNKNOWNUNKNOWN  
 
-count rule: one per hazard present, not a score; dose and duration are separate and UNKNOWN
-  cab (float driver, owner's record): {'YES': 20, 'NO': 0, 'UNKNOWN': 2}
-  desk (Claude's same-scale row, PROPOSED): {'YES': 3, 'NO': 10, 'UNKNOWN': 9}
-sourced thresholds: 0 of 22
+count per class (presence YES; never one total, dose and duration UNKNOWN beside every count):
+  class                 cab     desk    
+  THERMAL               5       0       
+  CHEMICAL_BIOLOGICAL   6       0       
+  MECHANICAL            4       2       
+  SUPPLY                5       1       
+  TIME_RHYTHM           4       1       
+  SOCIAL_PSYCHOLOGICAL  2       0       
+  ACCESS_RECOVERY       2       0       
+  EVENT                 3       1       
+  (columns: presence then control supplier per workplace in the table above)
+sourced thresholds: 0 of 50
+sensitivity table: rows named, entries UNKNOWN; rules: adapt, never screen; every entry names a control; disclosure is the worker's
+tolerance band (owner): a wider band is drawn on by the work; the draw is recorded, never a reason to push past it; values UNKNOWN
