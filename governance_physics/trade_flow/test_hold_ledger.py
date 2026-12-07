@@ -19,7 +19,8 @@ class Hold(unittest.TestCase):
         self.assertEqual(hl.check(EX[0]), [])
         self.assertEqual(hl.check(EX[1]), [])
         self.assertEqual(hl.check(EX[2]), [])            # GPT's Ever Given hold
-        self.assertTrue(any("not a word" in e for e in hl.check(EX[3])))
+        self.assertEqual(hl.check(EX[3]), [])            # Indus's UFLPA hold
+        self.assertTrue(any("not a word" in e for e in hl.check(EX[-1])))
 
     def test_bare_word_in_field(self):
         h = copy.deepcopy(FIX); h["cause"]["step"] = "administrative"
@@ -54,6 +55,18 @@ class Hold(unittest.TestCase):
         self.assertTrue(any("not a measured number" in e for e in hl.check(h)))             # C06
         h = copy.deepcopy(FIX); h["cause"] = {"kind": "UNKNOWN"}; h["delay_gain"][0]["status"] = "INFERRED"
         self.assertTrue(any("gain stays UNKNOWN" in e for e in hl.check(h)))                # Aisha Q2
+
+    def test_wo_x14_indus(self):
+        h = copy.deepcopy(FIX); h["spend"] = []
+        self.assertTrue(any("no rows" in e for e in hl.check(h)))
+        h = copy.deepcopy(FIX); h["since"] = ""
+        self.assertTrue(any("since is blank" in e for e in hl.check(h)))
+        h = copy.deepcopy(FIX); h["cause"]["step"] = 7
+        self.assertTrue(any("must be text" in e for e in hl.check(h)))
+        h = copy.deepcopy(FIX); h["spend"][0]["pays_physically"]["value"] = 0; h["spend"][0]["source"] = ""
+        self.assertTrue(any("measured zero" in e for e in hl.check(h)))
+        h = copy.deepcopy(FIX); h["delay_gain"][0]["who"] = "Port X"
+        self.assertTrue(any("reads as blame" in e for e in hl.check(h)))
 
     def test_basis_required(self):
         h = copy.deepcopy(FIX); h["spend"][0]["pays_physically"]["per"] = "per day"

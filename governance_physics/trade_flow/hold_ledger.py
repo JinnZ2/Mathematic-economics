@@ -54,7 +54,7 @@ BARE_WORDS = {"contract", "administrative", "admin", "paperwork", "red tape", "p
 # words that name a kind of hold without saying which one; a value made only of these (and GENERIC) is
 # refused, e.g. "administrative delay", "parties", "office" (GPT, WO-X14 C01)
 GENERIC = {"delay", "delays", "hold", "issue", "issues", "reason", "reasons", "the", "a", "an", "office", "offices",
-           "party", "parties", "department", "agency", "authority", "process", "procedure", "step", "rules",
+           "party", "parties", "department", "agency", "authority", "process", "processing", "procedure", "step", "rules", "review", "approval",
            "rule", "terms", "term", "clause", "government", "requirements", "requirement", "of", "and", "by"}
 # a gain row records an incentive, never an intent (GPT, WO-X14 C04)
 INTENT_WORDS = ("intention", "intentional", "deliberate", "on purpose", "sabotage", "in order to", "so as to",
@@ -84,6 +84,10 @@ def check(hold):
     for k in ("id", "goods", "where", "since", "cause", "spend", "delay_gain"):
         if k not in hold:
             errs.append(f"missing {k}")
+        elif k in ("goods", "where", "since") and _void(hold[k]):
+            errs.append(f"{k} is blank; write UNKNOWN (Indus, WO-X14)")
+    if "spend" in hold and not hold.get("spend"):
+        errs.append("spend has no rows: a hold with no cost rows reads as costless; add rows, even all UNKNOWN (Indus, WO-X14)")
     c = hold.get("cause", {})
     kind = c.get("kind") if isinstance(c, dict) else None
     if kind is None:
@@ -95,6 +99,8 @@ def check(hold):
             if _void(c.get(f)):
                 errs.append(f"cause {kind} must name {f} (UNKNOWN is allowed, blank is not)")
         for f, v in c.items():
+            if f != "kind" and not isinstance(v, str):
+                errs.append(f"cause.{f} must be text naming the thing, or UNKNOWN (got {type(v).__name__}; Indus, WO-X14)")
             if f != "kind" and isinstance(v, str) and (v.strip().lower() in BARE_WORDS or _bare(v)):
                 errs.append(f"cause.{f} is a bare label {v!r}: say which instrument, clause, step or person; "
                             "or write UNKNOWN")
@@ -114,6 +120,8 @@ def check(hold):
                 if k not in p:
                     errs.append(f"{tag}: pays_physically needs value, unit and per (basis)")
             v = p.get("value")
+            if v == 0 and str(r.get("source", "")).strip().upper() in ("", "UNKNOWN"):
+                errs.append(f"{tag}: value 0 is a measured zero and needs a source; not measured = UNKNOWN (Indus, WO-X14)")
             if v != "UNKNOWN" and not _num(v):
                 errs.append(f"{tag}: value {v!r} is not a measured number (finite, not negative, not true/false) "
                             "or UNKNOWN")
@@ -132,8 +140,12 @@ def check(hold):
         st = g.get("status")
         if st is not None and st not in GAIN_STATUS:
             errs.append(f"delay_gain[{i}]: status {st!r} not in {sorted(GAIN_STATUS)}")
-        if st == "DOCUMENTED" and str(g.get("source", "UNKNOWN")).upper().startswith("UNKNOWN"):
-            errs.append(f"delay_gain[{i}]: DOCUMENTED needs a source")
+        if st in ("DOCUMENTED", "INFERRED") and str(g.get("source", "")).strip().upper() in ("", "UNKNOWN"):
+            errs.append(f"delay_gain[{i}]: {st} needs a source; with none, the row is UNKNOWN (Indus, WO-X14)")
+        if str(g.get("who", "")).strip().upper() not in ("", "UNKNOWN") and \
+                str(g.get("source", "")).strip().upper() in ("", "UNKNOWN"):
+            errs.append(f"delay_gain[{i}]: names a party ({g.get('who')!r}) with no source: a name with no evidence reads as "
+                        "blame (Indus, WO-X14)")
         if kind == "UNKNOWN" and st not in (None, "UNKNOWN"):
             errs.append(f"delay_gain[{i}]: the hold's cause is UNKNOWN, so the gain stays UNKNOWN (Aisha, WO-X14 Q2)")
         txt = " ".join(str(g.get(k, "")) for k in ("gains", "counted_as", "holds")).lower()

@@ -54,7 +54,24 @@ who gains from the delay (an incentive noted, not a cause claimed; each beside t
   [UNKNOWN] UNKNOWN · holds UNKNOWN · gains UNKNOWN · counted as UNKNOWN · own cost UNKNOWN
 money rows present: each is a proxy; see physical_under
 
+hold: H_UFLPA_presumption_FY2026 · goods stopped under the UFLPA rebuttable presumption; commodity mix not published in the aggregate series · US ports of entry (all) · since UNKNOWN per shipment; the published series is a fiscal year (FY2026 = 2025-10-01 to 2026-09-30)
+status: OBSERVED for counts and value (CBP); physics UNKNOWN · filled by Indus, WO-X14 part C (credit the runner)
+cause: STATUTE  citation=19 U.S.C. 1307, applied through the Uyghur Forced Labor Prevention Act (P.L. 117-78), rebuttable presumption in force 2022-06-21  release_by=CBP: a detention notice, with 30 days for the importer to respond through the Forced Labor Portal
+
+  value of goods stopped (money proxy)                            VOID (billed unknown, physical none)           harm UNKNOWN  ·  relief 30 days to respond to a detention notice
+  warehouse or terminal storage while stopped                     VOID (billed unknown, physical unknown)        harm UNKNOWN  ·  relief UNKNOWN
+  power, spoilage, idle labour on a shipment physically detained  VOID (billed unknown, physical unknown)        harm UNKNOWN  ·  relief UNKNOWN
+
+energy, totalled only within one basis: UNKNOWN (no measured energy row)
+other units, never summed across units: none
+VOID rows (no known bill and no known physical figure; not zero): 3
+
+who gains from the delay (an incentive noted, not a cause claimed; each beside that party's own cost):
+  [UNKNOWN] UNKNOWN · holds CBP holds the release · gains UNKNOWN · counted as UNKNOWN · own cost UNKNOWN
+money rows present: each is a proxy; see physical_under
+
 REFUSED H3_refused_bare_word:
+  spend has no rows: a hold with no cost rows reads as costless; add rows, even all UNKNOWN (Indus, WO-X14)
   cause must be an object with a kind, not a word
   delay_gain must list at least one row; a row may be all UNKNOWN, an empty list or null is not allowed (GPT, WO-X14 C05)
 

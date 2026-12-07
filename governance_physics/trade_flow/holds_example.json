@@ -282,6 +282,58 @@
   }
  },
  {
+  "id": "H_UFLPA_presumption_FY2026",
+  "goods": "goods stopped under the UFLPA rebuttable presumption; commodity mix not published in the aggregate series",
+  "where": "US ports of entry (all)",
+  "since": "UNKNOWN per shipment; the published series is a fiscal year (FY2026 = 2025-10-01 to 2026-09-30)",
+  "status": "OBSERVED for counts and value (CBP); physics UNKNOWN · filled by Indus, WO-X14 part C (credit the runner)",
+  "cause": {
+   "kind": "STATUTE",
+   "citation": "19 U.S.C. 1307, applied through the Uyghur Forced Labor Prevention Act (P.L. 117-78), rebuttable presumption in force 2022-06-21",
+   "release_by": "CBP: a detention notice, with 30 days for the importer to respond through the Forced Labor Portal"
+  },
+  "spend": [
+   {
+    "what": "value of goods stopped (money proxy)",
+    "billed": "UNKNOWN (the $326.55m is the value of goods stopped, CBP FY2026, not a bill)",
+    "pays_physically": "EMPTY",
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "30 days to respond to a detention notice",
+    "source": "CBP, Forced Labor Enforcement statistics, FY2026",
+    "money_proxy": true,
+    "physical_under": "UNKNOWN"
+   },
+   {
+    "what": "warehouse or terminal storage while stopped",
+    "billed": "UNKNOWN",
+    "pays_physically": "UNKNOWN",
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "UNKNOWN",
+    "source": "not published"
+   },
+   {
+    "what": "power, spoilage, idle labour on a shipment physically detained",
+    "billed": "UNKNOWN",
+    "pays_physically": "UNKNOWN",
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "UNKNOWN",
+    "source": "CBP publishes no physical unit and states that 'not all shipments stopped resulted in a physical detention of cargo'"
+   }
+  ],
+  "delay_gain": [
+   {
+    "who": "UNKNOWN",
+    "holds": "CBP holds the release",
+    "gains": "UNKNOWN",
+    "counted_as": "UNKNOWN",
+    "source": "the published series records no gain to any party",
+    "status": "UNKNOWN",
+    "own_cost": "UNKNOWN"
+   }
+  ],
+  "note": "CBP: 4,079 shipments stopped in FY2026; 'not all shipments stopped resulted in a physical detention of cargo' (Indus): the state counts flags and dollars, never goods sitting"
+ },
+ {
   "id": "H3_refused_bare_word",
   "status": "a hold the ledger refuses on purpose",
   "goods": "UNKNOWN",
