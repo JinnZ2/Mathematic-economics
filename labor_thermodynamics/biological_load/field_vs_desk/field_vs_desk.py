@@ -130,6 +130,8 @@ def main():
     print("  in it; it is not a sleeping-bag safety rating or a survivability limit (GPT, WO-X16 A1)\n")
 
     print("THE REST OF THE WEEK (time, not heat)")
+    print(f"  assumptions: sleep {SLEEP_H_PER_DAY:.0f} h/day both sides; desk commute {DESK_COMMUTE_H:.0f} h/week [NC]; travel to"
+          f" the truck {YARD_TRAVEL_H}; {7-DAYS} home days; business hours Mon-Fri {BUSINESS[0]}-{BUSINESS[1]} [NC]")
     home_days = 7 - DAYS
     drv_awake_home = home_days * (24 - SLEEP_H_PER_DAY)
     desk_awake_off = WEEK_H - DESK_H - DESK_COMMUTE_H - 7 * SLEEP_H_PER_DAY
@@ -225,6 +227,18 @@ def main():
     print("                           UNKNOWN in this file; the question to ask of every supply-chain account is")
     print("                           whether any of its inputs come from rural areas, and if yes, whether the rural")
     print("                           delivery leg is in it\n")
+
+    print("WHO CAN REFUSE, AND WHAT A FAIR COMPARISON STILL LACKS (Aisha, WO-X16; every value UNKNOWN until sourced)")
+    print("  refusal room        alternative income: yes / no / UNKNOWN, beside every cost row; a visa, a debt or one")
+    print("                      employer in town leaves the least room")
+    print("  pay per hour        per on-duty hour and per hour of presence (120 h in the box vs 40 at a desk): UNKNOWN")
+    print("  health outcomes     injury, sleep, cardiovascular, mental health per job, with sources: UNKNOWN")
+    print("  who pays            employer / worker / public clinic / family, each billed, unbilled or UNKNOWN")
+    print("  exit cost           cost and time to change jobs, each side: UNKNOWN")
+    print("  desk-side costs     commute, sedentary load, layoff exposure, on the same scale: UNKNOWN")
+    print("  variation           by region, carrier and season, each side: UNKNOWN")
+    print("  time until help     'up to five days' is a maximum from one route's experience; a location, a source and a")
+    print("                      typical value beside it: UNKNOWN\n")
 
     print("WATER AND AIR")
     for lpd in (2.5, 3.0):

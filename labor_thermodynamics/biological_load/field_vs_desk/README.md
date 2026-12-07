@@ -74,6 +74,10 @@ marked as fuel or an unsupplied deficit, not "the body" (80 W makes about 10 kWh
 a dry-resistance estimate, not a safety rating; "no cab near U 0.1 is known here", not "does not exist". The year
 total moved from about 9,300 to about 8,600 kWh.
 
+Added after Aisha (WO-X16): who can refuse (alternative income beside every cost row), and what a fair comparison
+still lacks (pay per hour of presence, health outcomes, who pays, exit cost, desk-side costs, variation), all
+UNKNOWN until sourced; the time account now prints its sleep, commute and business-hour assumptions beside its numbers.
+
 Not modelled: wind; a running reefer beside the sleeper; outdoor hours at pre-trip, fuelling and unloading (UNKNOWN);
 travel to the truck (UNKNOWN); whether a float route's home days are known far enough ahead to book (UNKNOWN); real
 cab geometry and U-value; office occupancy density and load per m2 (assumed, [NC]).
