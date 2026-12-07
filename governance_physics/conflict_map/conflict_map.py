@@ -1,0 +1,140 @@
+# SPDX-License-Identifier: CC0-1.0
+"""conflict_map: sort a contention into what it is made of, and mark what to measure next.
+
+Co-authored (Kavik + Claude). Stdlib only. PROPOSED tool, first iteration 2026-12-07.
+
+Owner, voice 2026-12-07: "How are you supposed to know which ones are real, which ones are not, and what is behind
+why they are real? if we're not even accurately able to assess anything ... Those are things that can be accessed
+and actually looked at once the scope, the accurate scope, is defined." And: "a mapping tool that AI could get.
+There'd be a lot of open spots because a lot of things would be unknown, but at least it would be a starting place."
+
+    contention ──► claims (one per party, as each states it)
+               ├─► scope: the terms, and whether both sides mean the same thing (SAME / DIFFERENT / UNKNOWN)
+               ├─► physical layer: the flow or stock underneath, in units, or UNKNOWN
+               ├─► history: the agreement and each side's drift (../agreement_drift), or UNKNOWN
+               └─► sort: REAL_SCARCITY · GOAL_CONFLICT · MEASUREMENT_GAP · LABEL_FOR_MEASUREMENT · UNKNOWN,
+                   each with its basis; several may hold at once
+    every UNKNOWN cell becomes a line in "measure next": the empty cells are the trail markers
+
+Rules the checker enforces:
+  - one claim row per party (same scale both ways); a missing claim is UNKNOWN, never dropped
+  - REAL_SCARCITY needs a physical row with a measured value (a scarcity no one has measured is UNKNOWN)
+  - LABEL_FOR_MEASUREMENT needs a scope term whose referent is DIFFERENT or UNKNOWN
+  - GOAL_CONFLICT needs each side's stated goal with a source
+  - every sort entry names its basis; none names a motive
+No verdict on any party; nothing is totalled.
+"""
+import json
+import sys
+
+SORTS = {"REAL_SCARCITY", "GOAL_CONFLICT", "MEASUREMENT_GAP", "LABEL_FOR_MEASUREMENT", "UNKNOWN"}
+REFERENT = {"SAME", "DIFFERENT", "UNKNOWN"}
+STATUS = {"OBSERVED", "DERIVED", "PROPOSED", "CARRIED", "UNKNOWN"}
+MOTIVE_WORDS = ("intends", "intention", "deliberately", "on purpose", "wants to harm", "scheme", "plot")
+
+
+def _unk(v):
+    return v in (None, "") or str(v).strip().upper().startswith("UNKNOWN")
+
+
+def check(case):
+    errs = []
+    parties = case.get("parties") or []
+    if len(parties) < 2:
+        errs.append("a contention needs at least two parties")
+    if not case.get("contentions"):
+        errs.append("no contentions: write NOT_RUN instead of an empty map")
+    for c in case.get("contentions", []):
+        cid = c.get("id", "?")
+        for k in ("id", "stated_as", "claims", "scope", "physical", "history", "sort"):
+            if k not in c:
+                errs.append(f"{cid}: missing {k} (write UNKNOWN or an empty list, never leave it out)")
+        names = [r.get("party") for r in c.get("claims", [])]
+        if sorted(names) != sorted(parties):
+            errs.append(f"{cid}: claims for {sorted(names)} but parties are {sorted(parties)} (one per party, exactly)")
+        for t in c.get("scope", []):
+            if t.get("referent") not in REFERENT:
+                errs.append(f"{cid}: scope term {t.get('term')!r} referent {t.get('referent')!r} not in {sorted(REFERENT)}")
+        for p in c.get("physical", []):
+            for k in ("flow", "unit", "value", "per", "source"):
+                if k not in p:
+                    errs.append(f"{cid}: physical row {p.get('flow', '?')!r} missing {k}")
+        sorts = c.get("sort", [])
+        if not sorts:
+            errs.append(f"{cid}: sort is empty; write UNKNOWN with a basis")
+        for s in sorts:
+            kind = s.get("kind")
+            if kind not in SORTS:
+                errs.append(f"{cid}: sort {kind!r} not in {sorted(SORTS)}")
+            if _unk(s.get("basis")) and kind != "UNKNOWN":
+                errs.append(f"{cid}: sort {kind} needs a basis")
+            if s.get("status") not in STATUS:
+                errs.append(f"{cid}: sort {kind} status {s.get('status')!r} not in {sorted(STATUS)}")
+            if any(w in str(s.get("basis", "")).lower() for w in MOTIVE_WORDS):
+                errs.append(f"{cid}: sort {kind} basis reads a motive; record the fact, not the intent")
+            if kind == "REAL_SCARCITY" and not any(isinstance(p.get("value"), (int, float)) and not isinstance(p.get("value"), bool)
+                                                   for p in c.get("physical", [])):
+                errs.append(f"{cid}: REAL_SCARCITY needs a physical row with a measured value")
+            if kind == "LABEL_FOR_MEASUREMENT" and not any(t.get("referent") in ("DIFFERENT", "UNKNOWN") for t in c.get("scope", [])):
+                errs.append(f"{cid}: LABEL_FOR_MEASUREMENT needs a scope term whose referent is DIFFERENT or UNKNOWN")
+            if kind == "GOAL_CONFLICT" and any(_unk(r.get("goal_source")) for r in c.get("claims", [])):
+                errs.append(f"{cid}: GOAL_CONFLICT needs each side's stated goal with a source (goal_source)")
+    return errs
+
+
+def measure_next(case):
+    out = []
+    for c in case["contentions"]:
+        cid = c["id"]
+        for r in c["claims"]:
+            if _unk(r.get("claim")):
+                out.append(f"{cid}: {r['party']}'s own statement of the contention")
+            if _unk(r.get("goal")):
+                out.append(f"{cid}: {r['party']}'s stated goal, with a source")
+        for t in c["scope"]:
+            if t.get("referent") == "UNKNOWN":
+                out.append(f"{cid}: whether both sides mean the same thing by {t.get('term')!r}")
+        if not c["physical"]:
+            out.append(f"{cid}: any physical flow under the contention, in units")
+        for p in c["physical"]:
+            if _unk(p.get("value")):
+                out.append(f"{cid}: {p['flow']} ({p['unit']}, {p['per']})")
+        if _unk(c["history"]):
+            out.append(f"{cid}: the original agreement and each side's drift")
+        for s in c["sort"]:
+            if s["kind"] == "UNKNOWN":
+                out.append(f"{cid}: what the contention is made of ({s.get('basis') or 'no basis yet'})")
+    return out
+
+
+def render(case):
+    lines = [f"map: {case.get('map')}", f"status: {case.get('status')}", ""]
+    for c in case["contentions"]:
+        lines.append(f"{c['id']}  {c['stated_as']}")
+        lines.append("    sort: " + " + ".join(f"{s['kind']} [{s['status']}]" for s in c["sort"]))
+        refs = ", ".join(f"{t['term']}={t['referent']}" for t in c["scope"]) or "none recorded"
+        lines.append(f"    scope: {refs}")
+        known = sum(1 for p in c["physical"] if not _unk(p.get("value")))
+        lines.append(f"    physical rows: {len(c['physical'])} ({known} with a value)")
+    nxt = measure_next(case)
+    lines += ["", f"measure next ({len(nxt)} empty cells; count rule: one per UNKNOWN cell):"] + [f"  - {x}" for x in nxt]
+    return "\n".join(lines)
+
+
+def main(argv):
+    if len(argv) != 2:
+        print("usage: python3 conflict_map.py <map.json>")
+        return 2
+    with open(argv[1], encoding="utf-8") as f:
+        case = json.load(f)
+    errs = check(case)
+    if errs:
+        print("REFUSED:")
+        print("\n".join("  " + e for e in errs))
+        return 1
+    print(render(case))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))

@@ -1,0 +1,54 @@
+map: US-China trade, first case
+status: PROPOSED first iteration, 2026-12-07. Co-authored, CC0. Built only from material already filed and read by other families (WO-X13, WO-X14, the trade_flow map, agreement_drift, hold_ledger, LABELS_FOR_AI). WO-X15 returns are NOT used here until their consolidation. Values CARRIED unless marked.
+
+K1_overcapacity  China has structural overcapacity that harms other economies
+    sort: LABEL_FOR_MEASUREMENT [CARRIED] + MEASUREMENT_GAP [DERIVED] + UNKNOWN [PROPOSED]
+    scope: overcapacity=DIFFERENT
+    physical rows: 2 (1 with a value)
+K2_rare_earth_licences  China slows rare-earth and magnet exports; buyers abroad stop lines
+    sort: MEASUREMENT_GAP [CARRIED] + UNKNOWN [CARRIED]
+    scope: promptly=UNKNOWN
+    physical rows: 3 (1 with a value)
+K3_dispute_settlement  the WTO cannot settle trade disputes
+    sort: UNKNOWN [UNKNOWN]
+    scope: Appellate Body overreach=UNKNOWN
+    physical rows: 1 (0 with a value)
+K4_subsidy  each side says the other subsidizes
+    sort: LABEL_FOR_MEASUREMENT [DERIVED]
+    scope: subsidy=DIFFERENT
+    physical rows: 1 (0 with a value)
+K5_who_pays_the_duty  tariffs protect producers; who carries their cost
+    sort: MEASUREMENT_GAP [CARRIED]
+    scope: none recorded
+    physical rows: 2 (1 with a value)
+
+measure next (29 empty cells; count rule: one per UNKNOWN cell):
+  - K1_overcapacity: US's stated goal, with a source
+  - K1_overcapacity: China's stated goal, with a source
+  - K1_overcapacity: capacity above a market-conditions counterfactual (UNKNOWN, per sector per year)
+  - K1_overcapacity: what the contention is made of (whether any real scarcity (demand, inputs, markets) sits under K1 has not been measured; utilization is not scarcity)
+  - K2_rare_earth_licences: US's own statement of the contention
+  - K2_rare_earth_licences: US's stated goal, with a source
+  - K2_rare_earth_licences: China's stated goal, with a source
+  - K2_rare_earth_licences: whether both sides mean the same thing by 'promptly'
+  - K2_rare_earth_licences: licence applications, approvals, refusals (count, per quarter)
+  - K2_rare_earth_licences: downstream lines stopped (production lines, per plant)
+  - K2_rare_earth_licences: the original agreement and each side's drift
+  - K2_rare_earth_licences: what the contention is made of (whether the stall is processing capacity, design, or the material itself (MERICS: 'Whether by accident or design'))
+  - K3_dispute_settlement: US's own statement of the contention
+  - K3_dispute_settlement: US's stated goal, with a source
+  - K3_dispute_settlement: China's own statement of the contention
+  - K3_dispute_settlement: China's stated goal, with a source
+  - K3_dispute_settlement: whether both sides mean the same thing by 'Appellate Body overreach'
+  - K3_dispute_settlement: appeals pending without a body to hear them (count, as of a date)
+  - K3_dispute_settlement: what the contention is made of (neither side's own statement of what the dispute is about has been read)
+  - K4_subsidy: US's stated goal, with a source
+  - K4_subsidy: China's own statement of the contention
+  - K4_subsidy: China's stated goal, with a source
+  - K4_subsidy: pooled public money to chosen manufacturing sectors (UNKNOWN (one unit, both sides), per year, US and China alike)
+  - K4_subsidy: the original agreement and each side's drift
+  - K5_who_pays_the_duty: US's own statement of the contention
+  - K5_who_pays_the_duty: US's stated goal, with a source
+  - K5_who_pays_the_duty: China's own statement of the contention
+  - K5_who_pays_the_duty: China's stated goal, with a source
+  - K5_who_pays_the_duty: goods physically held under trade measures (container-days, per measure per year)

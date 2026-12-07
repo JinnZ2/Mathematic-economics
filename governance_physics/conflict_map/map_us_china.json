@@ -1,0 +1,271 @@
+{
+ "map": "US-China trade, first case",
+ "parties": [
+  "US",
+  "China"
+ ],
+ "status": "PROPOSED first iteration, 2026-12-07. Co-authored, CC0. Built only from material already filed and read by other families (WO-X13, WO-X14, the trade_flow map, agreement_drift, hold_ledger, LABELS_FOR_AI). WO-X15 returns are NOT used here until their consolidation. Values CARRIED unless marked.",
+ "contentions": [
+  {
+   "id": "K1_overcapacity",
+   "stated_as": "China has structural overcapacity that harms other economies",
+   "claims": [
+    {
+     "party": "US",
+     "claim": "structural excess capacity and production: 'persistently in excess of the amount that would exist under market-oriented conditions', sustained by government policy",
+     "source": "USTR China report 2026-11-25, Sec. F (via WO-X14: GPT, Indus, Kimi)",
+     "goal": "UNKNOWN",
+     "goal_source": "UNKNOWN"
+    },
+    {
+     "party": "China",
+     "claim": "contests the term: 所谓 'so-called' overcapacity; rejects the domestic-demand benchmark itself",
+     "source": "MOFCOM 2026-03-13 (Kimi, WO-X13 and WO-X14)",
+     "goal": "UNKNOWN",
+     "goal_source": "UNKNOWN"
+    }
+   ],
+   "scope": [
+    {
+     "term": "overcapacity",
+     "referent": "DIFFERENT",
+     "meanings": "M1 sector utilization; M2 domestic gap (Pettis); M3 world need (Sachs); M4 USTR legal counterfactual",
+     "source": "agreement_drift/term_check_overcapacity.md"
+    }
+   ],
+   "physical": [
+    {
+     "flow": "China industrial capacity utilization",
+     "unit": "percent",
+     "value": 74.4,
+     "per": "year 2025, population UNKNOWN",
+     "source": "USTR initiation notice via Indus WO-X14 (CARRIED)"
+    },
+    {
+     "flow": "capacity above a market-conditions counterfactual",
+     "unit": "UNKNOWN",
+     "value": "UNKNOWN",
+     "per": "per sector per year",
+     "source": "not computed in any text read (counterfactual chosen, not measured)"
+    }
+   ],
+   "history": "agreement_drift case T6: NO_BASELINE + NOT_COMPARABLE (no agreed meaning to drift from)",
+   "sort": [
+    {
+     "kind": "LABEL_FOR_MEASUREMENT",
+     "basis": "USTR itself: governments use 'overcapacity' 'without reaching consensus on the precise meaning of the terms'; four meanings found under one word",
+     "status": "CARRIED"
+    },
+    {
+     "kind": "MEASUREMENT_GAP",
+     "basis": "the test is a gap to a counterfactual that is never observed; the benchmark is chosen (study-aperture grade IMPOSED would apply)",
+     "status": "DERIVED"
+    },
+    {
+     "kind": "UNKNOWN",
+     "basis": "whether any real scarcity (demand, inputs, markets) sits under K1 has not been measured; utilization is not scarcity",
+     "status": "PROPOSED"
+    }
+   ]
+  },
+  {
+   "id": "K2_rare_earth_licences",
+   "stated_as": "China slows rare-earth and magnet exports; buyers abroad stop lines",
+   "claims": [
+    {
+     "party": "US",
+     "claim": "UNKNOWN",
+     "source": "UNKNOWN (no US government statement on the licences has been read; Claude's first draft put words here with no source, removed)",
+     "goal": "UNKNOWN",
+     "goal_source": "UNKNOWN"
+    },
+    {
+     "party": "China",
+     "claim": "'all compliant export applications for civilian purposes have been promptly approved'",
+     "source": "MOFCOM press conference 2025-12-04 (Indus, GPT WO-X13)",
+     "goal": "UNKNOWN",
+     "goal_source": "UNKNOWN"
+    }
+   ],
+   "scope": [
+    {
+     "term": "promptly",
+     "referent": "UNKNOWN",
+     "meanings": "legal clock 45 working days with excluded intervals vs 'months' observed",
+     "source": "Dual-Use Regulations Art. 17; MERICS"
+    }
+   ],
+   "physical": [
+    {
+     "flow": "rare-earth exports",
+     "unit": "tonnes",
+     "value": 43711,
+     "per": "Jan-Sep 2026, China total (-9.6% y/y)",
+     "source": "Kimi WO-X13 (CARRIED)"
+    },
+    {
+     "flow": "licence applications, approvals, refusals",
+     "unit": "count",
+     "value": "UNKNOWN",
+     "per": "per quarter",
+     "source": "not published (asked 2025-12-04, no number)"
+    },
+    {
+     "flow": "downstream lines stopped",
+     "unit": "production lines",
+     "value": "UNKNOWN",
+     "per": "per plant",
+     "source": "CLEPA June 2025 (qualitative)"
+    }
+   ],
+   "history": "UNKNOWN",
+   "sort": [
+    {
+     "kind": "MEASUREMENT_GAP",
+     "basis": "the licence count is not published, so 'promptly' and 'months' cannot be compared",
+     "status": "CARRIED"
+    },
+    {
+     "kind": "UNKNOWN",
+     "basis": "whether the stall is processing capacity, design, or the material itself (MERICS: 'Whether by accident or design')",
+     "status": "CARRIED"
+    }
+   ]
+  },
+  {
+   "id": "K3_dispute_settlement",
+   "stated_as": "the WTO cannot settle trade disputes",
+   "claims": [
+    {
+     "party": "US",
+     "claim": "UNKNOWN",
+     "source": "UNKNOWN",
+     "goal": "UNKNOWN",
+     "goal_source": "UNKNOWN"
+    },
+    {
+     "party": "China",
+     "claim": "UNKNOWN",
+     "source": "UNKNOWN",
+     "goal": "UNKNOWN",
+     "goal_source": "UNKNOWN"
+    }
+   ],
+   "scope": [
+    {
+     "term": "Appellate Body overreach",
+     "referent": "UNKNOWN",
+     "meanings": "the US objection's content not read here",
+     "source": "UNKNOWN"
+    }
+   ],
+   "physical": [
+    {
+     "flow": "appeals pending without a body to hear them",
+     "unit": "count",
+     "value": "UNKNOWN",
+     "per": "as of a date",
+     "source": "PIIE: appeals 'into the void', count not given"
+    }
+   ],
+   "history": "agreement_drift case T1: US DRIFTED (blocked appointments from 2019-12-11), China UNKNOWN",
+   "sort": [
+    {
+     "kind": "UNKNOWN",
+     "basis": "neither side's own statement of what the dispute is about has been read",
+     "status": "UNKNOWN"
+    }
+   ]
+  },
+  {
+   "id": "K4_subsidy",
+   "stated_as": "each side says the other subsidizes",
+   "claims": [
+    {
+     "party": "US",
+     "claim": "China subsidizes manufacturing (financial support among the report's policy channels)",
+     "source": "USTR China report (via WO-X14)",
+     "goal": "UNKNOWN",
+     "goal_source": "UNKNOWN"
+    },
+    {
+     "party": "China",
+     "claim": "UNKNOWN",
+     "source": "UNKNOWN",
+     "goal": "UNKNOWN",
+     "goal_source": "UNKNOWN"
+    }
+   ],
+   "scope": [
+    {
+     "term": "subsidy",
+     "referent": "DIFFERENT",
+     "meanings": "legal (WTO SCM Art. 1.1: excludes government purchases of services) vs functional (pooled public money to chosen sectors, incl. procurement)",
+     "source": "governance_physics/LABELS_FOR_AI.md"
+    }
+   ],
+   "physical": [
+    {
+     "flow": "pooled public money to chosen manufacturing sectors",
+     "unit": "UNKNOWN (one unit, both sides)",
+     "value": "UNKNOWN",
+     "per": "per year, US and China alike",
+     "source": "not compiled"
+    }
+   ],
+   "history": "UNKNOWN",
+   "sort": [
+    {
+     "kind": "LABEL_FOR_MEASUREMENT",
+     "basis": "the legal word decides which transfers count; counted functionally, both sides move public money to chosen sectors",
+     "status": "DERIVED"
+    }
+   ]
+  },
+  {
+   "id": "K5_who_pays_the_duty",
+   "stated_as": "tariffs protect producers; who carries their cost",
+   "claims": [
+    {
+     "party": "US",
+     "claim": "UNKNOWN",
+     "source": "UNKNOWN",
+     "goal": "UNKNOWN",
+     "goal_source": "UNKNOWN"
+    },
+    {
+     "party": "China",
+     "claim": "UNKNOWN",
+     "source": "UNKNOWN",
+     "goal": "UNKNOWN",
+     "goal_source": "UNKNOWN"
+    }
+   ],
+   "scope": [],
+   "physical": [
+    {
+     "flow": "IEEPA refunds certified (money proxy)",
+     "unit": "USD",
+     "value": 127700000000.0,
+     "per": "total certified to 2026-10-23",
+     "source": "CBP declaration, CIT 26-01088 (GPT, Kimi)"
+    },
+    {
+     "flow": "goods physically held under trade measures",
+     "unit": "container-days",
+     "value": "UNKNOWN",
+     "per": "per measure per year",
+     "source": "hold_ledger: every real hold read has its physical rows VOID"
+    }
+   ],
+   "history": "trade_flow: tariff authority moved IEEPA -> 122 -> 301 in five months",
+   "sort": [
+    {
+     "kind": "MEASUREMENT_GAP",
+     "basis": "the state counts flags and dollars, not goods sitting or who waits (UFLPA, Ever Given, magnets holds)",
+     "status": "CARRIED"
+    }
+   ]
+  }
+ ]
+}
