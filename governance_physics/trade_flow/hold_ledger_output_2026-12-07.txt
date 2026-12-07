@@ -70,6 +70,22 @@ who gains from the delay (an incentive noted, not a cause claimed; each beside t
   [UNKNOWN] UNKNOWN · holds CBP holds the release · gains UNKNOWN · counted as UNKNOWN · own cost UNKNOWN
 money rows present: each is a proxy; see physical_under
 
+hold: H1_magnets_awaiting_licence_FILLED · rare-earth magnets (sintered NdFeB and similar), quantity UNKNOWN - no public count of held shipments · exporter staging and customs, China · since 2025-04-04 (MOFCOM/GACC Announcement No. 18 controls on 7 medium/heavy rare earths and magnets)
+status: filled by Kimi, WO-X14 part C (credit the runner); every slot from sources or UNKNOWN
+cause: EXPORT_CONTROL  instrument=PRC Dual-Use Items Export Control Regulations, Art. 17 (45 working days after acceptance, verification/consultation intervals excluded); MOFCOM/GACC Announcement No. 18 (2025-04-04)  issuing_state=China  release_by=MOFCOM export licence (BISIEC)
+
+  magnets in storage                        VOID (billed unknown, physical unknown)        harm UNKNOWN  ·  relief 45 working days after acceptance (legal clock; some intervals excluded)
+  downstream line stopped (EU auto plants)  billed none · physical yes, amount unknown     harm when buffer stock runs out (per-plant, UNKNOWN)  ·  relief licence grant plus transit time
+  workers idled on stopped lines            billed unknown · physical yes, amount unknown  harm first unpaid shift (date UNKNOWN)  ·  relief UNKNOWN
+
+energy, totalled only within one basis: UNKNOWN (no measured energy row)
+other units, never summed across units: none
+VOID rows (no known bill and no known physical figure; not zero): 1
+
+who gains from the delay (an incentive noted, not a cause claimed; each beside that party's own cost):
+  [DOCUMENTED] the licensing state (China) · holds the release (the licence) and, indirectly, the magnets · gains negotiating leverage (MERICS: 'a powerful negotiating tool') · counted as not counted as monetary value; appears as leverage in negotiations · own cost UNKNOWN (exports forgone while licences wait; Jan-Sep 2026 rare-earth exports down 9.6%, Kimi WO-X13)
+  [UNKNOWN] UNKNOWN · holds UNKNOWN · gains price effect on constrained supply: UNKNOWN · counted as UNKNOWN · own cost UNKNOWN
+
 REFUSED H3_refused_bare_word:
   spend has no rows: a hold with no cost rows reads as costless; add rows, even all UNKNOWN (Indus, WO-X14)
   cause must be an object with a kind, not a word
