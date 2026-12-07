@@ -1,0 +1,46 @@
+ASSUMPTIONS
+  shell 18/21/24 m2, U 3.0 W/m2K, vent 9.0 m3/h, hold 18 C winter / 24 C 50% summer, sun 600 W [NC]
+  body 125 W awake-light-work, 80 W at rest | office 50-100 W/m2 x 15 m2/person [NC]
+  year: CONSTRUCTED season profile (hours, weeks), not station normals; replace for a real route
+
+THE SAME WEEK, TWO WORKPLACES
+  in the workplace      cab 120 h/week (70 on duty, 50 off duty in the same box) | desk 40 h/week
+  volume per person     cab 4-6 m3 | cargo answered for 115 m3 -> 19-29 : 1 (m3 over m3)
+
+THE YEAR, BY SEASON (mid shell area)    + = heat to add, - = heat to remove
+  season                      ambient    RH  cab load  latent   h/yr   kWh/yr        desk W
+  deep winter  -50..-20 F        -35C   70%     3.38kW      0W    960     3245      750-1500
+  winter        -20..20 F        -15C   75%     2.06kW      0W   1680     3457      750-1500
+  shoulder       20..50 F          3C   85%     0.87kW      0W   1440     1249      750-1500
+  mild           50..75 F         18C   90%    -0.34kW     17W   1200      414      750-1500
+  summer day    75..100+ F        33C   60%    -1.40kW     77W    480      671      750-1500
+  summer night/dawn  humid        22C   98%    -0.65kW     53W    480      310      750-1500
+  total over 6240 h in the box: 9,345 kWh/yr moved to hold the cab (mid area)
+  band over shell area 18-24 m2: 8,228-10,462 kWh/yr
+
+THE DESK, SAME UNITS
+  1,560-3,120 kWh/yr per occupant at design load all 2080 h (an upper bound: buildings run below design most hours)
+  who pays: desk -> the building's bill; cab -> fuel bought for the truck, or the body when it is not run
+
+THE BODY'S SHARE, WHEN THE HEAT IS NOT RUN
+  deep winter  -50..-20 F     body covers  3.6% of the cab's loss; asleep (80 W) needs about  9.9 clo
+  winter        -20..20 F     body covers  5.7% of the cab's loss; asleep (80 W) needs about  7.0 clo
+  shoulder       20..50 F     body covers 12.6% of the cab's loss; asleep (80 W) needs about  4.4 clo
+  (winter sleeping bag 3-5 clo, expedition 6-8; at rest the body makes BMR, not working output)
+
+THE REST OF THE WEEK (time, not heat)
+  awake and not working   driver 32 h/week (2 home days, before travel to the truck: UNKNOWN) | desk 67 h/week
+  at home at all          driver 48 h of 168 | desk 123 h of 168
+  business hours reachable (when appointments, offices and counters are open, Mon-Fri 9-17):
+    driver, home days on a weekend: 0 h | home days on weekdays: up to 16 h (a float driver's home days move; which, UNKNOWN week to week)
+    desk: 0 h without leave, but in town: a lunch hour or a late start reaches a counter the same day
+  a scheduled appointment needs a known day: whether a float driver knows home days far enough ahead: UNKNOWN
+  people: the driver's social hours are the 2 home days; the desk worker has evenings every day
+
+WATER AND AIR
+  2.5 L/day over 120 h in the box: 12.5 L carried in and back out
+  3.0 L/day over 120 h in the box: 15.0 L carried in and back out
+  summer dawn at 98% RH: the ventilation alone carries 53 W of moisture to remove
+
+NOT MODELLED: wind; a running reefer next to the sleeper; outdoor hours during pre-trip, fuelling and
+unloading (UNKNOWN); the desk worker's commute exposure (taken as 2 h/week, [NC]); real cab geometry and U.
