@@ -37,6 +37,25 @@ THE REST OF THE WEEK (time, not heat)
   a scheduled appointment needs a known day: whether a float driver knows home days far enough ahead: UNKNOWN
   people: the driver's social hours are the 2 home days; the desk worker has evenings every day
 
+THE RELIABILITY ACCOUNT: every hour and every cycle spends equipment life
+  owner, voice 2026-12-07 09:53: every hour on the APU or bunk heater is an hour it will not be reliable;
+  condensation comes and goes with each on and off; the truck cools at every delivery and heats again at
+  start-up, compounding over the drops in a day; using the heat now spends it for the night it is needed
+  drops per day: UNKNOWN (shown for 4, 8, 12 to see the shape; not her numbers)
+  deep winter  -50..-20 F     cycle   120 K | damage per cycle x 5.8 of a 50 K cycle | cold surfaces below the cab's dew point (4 C): yes
+                              cycles/week at 4, 8, 12 drops/day x 5 days: 20, 40, 60 -> x  115, x  230, x  346 50-K-cycle equivalents
+  winter        -20..20 F     cycle   100 K | damage per cycle x 4.0 of a 50 K cycle | cold surfaces below the cab's dew point (4 C): yes
+                              cycles/week at 4, 8, 12 drops/day x 5 days: 20, 40, 60 -> x   80, x  160, x  240 50-K-cycle equivalents
+  shoulder       20..50 F     cycle    82 K | damage per cycle x 2.7 of a 50 K cycle | cold surfaces below the cab's dew point (4 C): yes
+                              cycles/week at 4, 8, 12 drops/day x 5 days: 20, 40, 60 -> x   54, x  108, x  161 50-K-cycle equivalents
+  cycle depth assumes a full cold soak; a short drop cools only partway (how far, per stop length: UNKNOWN);
+  the n = 2 exponent is a typical solder-fatigue value [NC]; the multipliers show shape, not a life
+  heater hours: each hour run is an hour off its service interval (500 h = about 4 weeks at 120 h/week)
+  the trade, per night: run it (spend reliability, and the condensation cycle on its boards) or absorb the
+  cold in the body and keep the heater for the night it cannot be done without
+  desk equivalent: building plant runs near steady state; no daily cold-soak cycle on the occupant's
+  equipment; its wear is on the building's maintenance budget, not the occupant's night
+
 WATER AND AIR
   2.5 L/day over 120 h in the box: 12.5 L carried in and back out
   3.0 L/day over 120 h in the box: 15.0 L carried in and back out

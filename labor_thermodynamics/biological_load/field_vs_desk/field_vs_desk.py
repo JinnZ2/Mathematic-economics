@@ -53,6 +53,12 @@ def w_sat(t_c):
     return 0.622 * p / (101.325 - p)
 
 
+def t_dew(t_c, rh):
+    """dew point, C (Magnus)"""
+    g = math.log(rh) + 17.625 * t_c / (t_c + 243.04)
+    return 243.04 * g / (17.625 - g)
+
+
 def load(t_out, rh_out, area):
     """watts to add (+) or remove (-) to hold the cab; and the latent part removed in summer"""
     m = VENT_M3_H / 3600.0 * RHO
@@ -125,6 +131,30 @@ def main():
     print(f"    desk: 0 h without leave, but in town: a lunch hour or a late start reaches a counter the same day")
     print("  a scheduled appointment needs a known day: whether a float driver knows home days far enough ahead: UNKNOWN")
     print("  people: the driver's social hours are the 2 home days; the desk worker has evenings every day\n")
+
+    print("THE RELIABILITY ACCOUNT: every hour and every cycle spends equipment life")
+    print("  owner, voice 2026-12-07 09:53: every hour on the APU or bunk heater is an hour it will not be reliable;")
+    print("  condensation comes and goes with each on and off; the truck cools at every delivery and heats again at")
+    print("  start-up, compounding over the drops in a day; using the heat now spends it for the night it is needed")
+    drops = "UNKNOWN"
+    print(f"  drops per day: {drops} (shown for 4, 8, 12 to see the shape; not her numbers)")
+    t_op = 85.0                      # C engine coolant / electronics bay near the engine, warm [NC]
+    for name, t, rh, *_ in SEASONS[:3]:
+        dT = t_op - t
+        dew_in = t_dew(T_IN_WINTER, 0.40)
+        cond = "yes" if t < dew_in else "no"
+        rel = (dT / 50.0) ** 2.0     # Coffin-Manson, damage per cycle ~ dT^n, n about 2 for solder [NC]
+        print(f"  {name:<27} cycle {dT:5.0f} K | damage per cycle x{rel:4.1f} of a 50 K cycle | cold surfaces below the"
+              f" cab's dew point ({dew_in:.0f} C): {cond}")
+        print(f"  {'':<27} cycles/week at 4, 8, 12 drops/day x {DAYS} days: {4*DAYS}, {8*DAYS}, {12*DAYS}"
+              f" -> x{4*DAYS*rel:5.0f}, x{8*DAYS*rel:5.0f}, x{12*DAYS*rel:5.0f} 50-K-cycle equivalents")
+    print("  cycle depth assumes a full cold soak; a short drop cools only partway (how far, per stop length: UNKNOWN);")
+    print("  the n = 2 exponent is a typical solder-fatigue value [NC]; the multipliers show shape, not a life")
+    print("  heater hours: each hour run is an hour off its service interval (500 h = about 4 weeks at 120 h/week)")
+    print("  the trade, per night: run it (spend reliability, and the condensation cycle on its boards) or absorb the")
+    print("  cold in the body and keep the heater for the night it cannot be done without")
+    print("  desk equivalent: building plant runs near steady state; no daily cold-soak cycle on the occupant's")
+    print("  equipment; its wear is on the building's maintenance budget, not the occupant's night\n")
 
     print("WATER AND AIR")
     for lpd in (2.5, 3.0):

@@ -28,6 +28,13 @@ awake and not working            32 h/week (2 home days, before travel  67 h/wee
 at home at all                   48 h of 168                           123 h of 168
 business hours reachable         0 h if home days fall on a weekend;   0 h without leave, but in town every
                                  up to 16 h if on weekdays             weekday
+thermal cycles on the equipment  one per drop (cool down, start up):   near steady state, on the building's
+                                 at -35 C a full cycle is about 120 K, maintenance budget
+                                 about 6x the fatigue of a 50 K cycle
+                                 [n = 2, NC]; boards pass the dew
+                                 point each cold start
+heater and APU hours             each hour spent now is gone for the   not applicable
+                                 night it is needed (owner)
 ```
 
 What this corrects in the as-received page (`../as_received_cab/AUDIT_2026-12-07.md`): the year is seasons, not
@@ -35,6 +42,9 @@ fifty-two coldest weeks (B1); desk and cab on one scale, so no claim that the de
 19-29 : 1 (B3); shell area as a band (B4); a resting body at 80 W (B5); water over all 120 h (B6). Added: summer,
 with heat and the moisture the ventilation brings in to remove (98% relative humidity at dawn, peak heat in the
 afternoon, at different hours); and the time account.
+
+Added after the owner's voice note (09:53): the reliability account, thermal cycles per drop, condensation on
+each cold start, heater hours as a spent reserve. Drops per day are UNKNOWN; 4, 8, 12 are shown only for the shape.
 
 Not modelled: wind; a running reefer beside the sleeper; outdoor hours at pre-trip, fuelling and unloading (UNKNOWN);
 travel to the truck (UNKNOWN); whether a float route's home days are known far enough ahead to book (UNKNOWN); real
