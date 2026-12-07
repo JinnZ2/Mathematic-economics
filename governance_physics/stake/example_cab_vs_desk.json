@@ -1,0 +1,59 @@
+{
+ "title": "a cold-weather heat estimate for a sleeper cab: the occupant and a desk writer, one scale",
+ "written_by": "Claude (claude-opus-5-5) · stake de-weld · 2026-12-07",
+ "holders": [
+  {
+   "name": "cab occupant (field worker)",
+   "stakes": [
+    {
+     "kind": "EXPOSURE",
+     "what": "lives in the cab through -50 F nights; a wrong heat estimate is paid in body heat",
+     "source": "owner, voice 2026-12-07: 'if I get the physics wrong ... my body pays the consequence of it'",
+     "read_depth": "VOICE",
+     "loop": {
+      "rewards": "PHYSICAL_OUTCOME",
+      "error_borne_by": "HOLDER",
+      "delay": "UNKNOWN",
+      "strength": "UNKNOWN",
+      "reversible": "NO",
+      "source": "owner, voice 2026-12-07 ('my body pays the consequence'; 'not something I can do and retain homeostasis'); delay and strength not stated",
+      "note": "reversible NO for the deep-cold case only; a mild night is recoverable"
+     }
+    },
+    {
+     "kind": "MONEY",
+     "what": "minimum pay guarantee: pay does not move with the stop",
+     "source": "owner, 2026-12-07",
+     "read_depth": "VOICE",
+     "loop": {
+      "rewards": "UNKNOWN",
+      "error_borne_by": "UNKNOWN",
+      "delay": "UNKNOWN",
+      "strength": "UNKNOWN",
+      "reversible": "UNKNOWN"
+     }
+    }
+   ]
+  },
+  {
+   "name": "desk writer of a cab heat estimate (does not occupy the cab)",
+   "stakes": [
+    {
+     "kind": "EXPOSURE",
+     "what": "does not live with the cab's temperature",
+     "source": "owner, voice 2026-12-07: 'somebody who writes about it and doesn't experience any of the consequences'",
+     "read_depth": "VOICE",
+     "loop": {
+      "rewards": "UNKNOWN",
+      "error_borne_by": "OTHERS",
+      "error_borne_who": "the cab occupant",
+      "delay": "UNKNOWN",
+      "strength": "UNKNOWN",
+      "reversible": "UNKNOWN",
+      "source": "owner, voice 2026-12-07 (who bears the error); rewards not recorded for any named writer"
+     }
+    }
+   ]
+  }
+ ]
+}
