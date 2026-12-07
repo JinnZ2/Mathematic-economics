@@ -155,6 +155,22 @@ these conditions')
                        emergency. So I have to purchase or make all of my clothing.' The clothing standard
                        is set by the worst night with no heat and help days away, not the average day;
                        bought or made by the worker; cost, wear and replacement: UNKNOWN
+  worker-supplied      owner, voice 12:04-12:05: 'I have to have furs. yak wool, merino wool doesn't cut it ...
+  cold-weather PPE     merino wool is good for an inside layer, but every night you need to change that ...
+                       put on another base layer just to go to sleep, and air it out so that the moisture can
+                       evaporate' · 'whether it is mukluks or six layers and yak wool outside ... that has to be
+                       provided for by the worker.' Name: 'worker-supplied cold-weather PPE' (existing words,
+                       Claude; owner agreed); 'there really isn't a good name for what is needed' (owner)
+    system [OBSERVED, owner]  outer: furs, yak wool, up to six layers, mukluks; base: merino, worn while working,
+                       swapped for a dry base layer to sleep; the worked layer aired overnight to dry
+    why the swap [DERIVED]  sweat held in a base layer lowers its insulation; asleep, the body makes about 80 W
+                       (above), so a wet layer at night draws on the smallest heat budget of the day
+    count               at least two base layers in rotation; mass, cost, wear and replacement: UNKNOWN
+    who pays [CARRIED, 29 CFR 1910.132(h)(4)(iii)]  the employer 'is not required to pay for ... ordinary
+                       clothing ... used solely for protection from weather, such as winter coats, jackets,
+                       gloves, parkas, rubber boots, hats'. Whether furs, six layers and mukluks rated for
+                       -50 F are 'ordinary' under that line: UNKNOWN [NC: preamble, interpretations not read]
+    desk, same scale    a winter coat for the walk from the car; the building holds the rest
                        Desk-side rows: Claude, PROPOSED; values and costs on both sides: UNKNOWN
   billed to            worker, unless the carrier reimburses: per carrier, UNKNOWN; an unreimbursed meal or
                        shower is a cost with no line on the carrier's books (VOID, never zero)
