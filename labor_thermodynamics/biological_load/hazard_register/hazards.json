@@ -459,7 +459,8 @@
    "source": "UNKNOWN",
    "status": "UNKNOWN",
    "basis": "EPIDEMIOLOGY",
-   "added_by": "Aisha, WO-X21-AISHA"
+   "added_by": "Aisha, WO-X21-AISHA",
+   "note": "FMCSA property-carrying rule: a 30-minute interruption after 8 cumulative hours of driving (can be on duty, not driving); a rule, not a body threshold (GPT, WO-X22 E)"
   },
   {
    "id": "H40",
@@ -978,7 +979,8 @@
     "note": "owner: 'I have to be able to put out trailer tire fires. Any kind of fires on the vehicle ... including any kind of vehicles that are out on the road that need help ... Otherwise, you watch somebody else burn to death.' Carrier supplies one fire extinguisher with the truck; the worker supplies any additional extinguishers and all first aid (Celox, bandages). 'that's just part of living in a rural area ... to help assist people in the community when they're out on the roads in crashes.'",
     "why": "owner, voice 14:21: 'simply because there is not anything else. There's nobody else around.' Not a job duty and not a choice of style: with no responder near, whoever is on the road is the response. Drivers of cars do the same, usually less equipped ('not used to fire extinguishers or carrying trauma gear'), some with minimal first aid, 'because it's part of being the lifeline between these communities.' The road users are the rural emergency layer; its gear is bought by them and appears in no budget",
     "dose_note": "owner, voice 14:23: a near-stop on Friday 2026-12-04 (owner corrected the day, voice 14:2x) north of Janesville, WI: a car blew a tire on wet, foggy roads and lodged under a trailer; three people already on scene, one with a paramedic plate, 14 cars stopped; she judged that one more vehicle would add hazard, not help. The decision not to stop is part of the skill (reading the scene, not only responding)",
-    "evidence": "owner, voice 14:17-14:23"
+    "evidence": "owner, voice 14:17-14:23",
+    "control_note": "mixed: the carrier supplies one fire extinguisher; the worker supplies every extra extinguisher and all first aid (GPT, WO-X22 E: the single label WORKER flattened this)"
    }
   },
   "desk (Claude's same-scale row, PROPOSED)": {
