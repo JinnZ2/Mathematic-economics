@@ -19,10 +19,10 @@ K4_subsidy  each side calls the other's support a subsidy
     physical rows: 1 (0 with a value)
 K5_who_pays_the_duty  tariffs protect producers; who carries their cost
     sort: MEASUREMENT_GAP [CARRIED]
-    scope: none recorded
+    scope: tariffs=UNKNOWN
     physical rows: 2 (1 with a value)
 
-measure next (30 empty cells; count rule: one per UNKNOWN cell):
+measure next (31 empty cells; count rule: one per UNKNOWN cell):
   - K1_overcapacity: US's stated goal, with a source
   - K1_overcapacity: China's stated goal, with a source
   - K1_overcapacity: capacity above a market-conditions counterfactual (UNKNOWN, per sector per year)
@@ -52,4 +52,5 @@ measure next (30 empty cells; count rule: one per UNKNOWN cell):
   - K5_who_pays_the_duty: US's stated goal, with a source
   - K5_who_pays_the_duty: China's own statement of the contention
   - K5_who_pays_the_duty: China's stated goal, with a source
+  - K5_who_pays_the_duty: whether both sides mean the same thing by 'tariffs'
   - K5_who_pays_the_duty: goods physically held under trade measures (container-days, per measure per year)

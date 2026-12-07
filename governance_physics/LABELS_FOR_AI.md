@@ -31,9 +31,13 @@ legal (WTO SCM Agreement, Art. 1.1)   "a financial contribution by a government 
                                             collected (e.g. fiscal incentives such as tax credits)"
                                       (iii) "a government provides goods or services other than general
                                             infrastructure, or purchases goods"
-                                      (iv)  "makes payments to a funding mechanism, or entrusts or directs a private body to carry out" one or
-                                            more of the functions in (i)-(iii) ("or directs" was dropped inside an
-                                            earlier paraphrase; Kimi, WO-X16)
+                                      (iv)  "a government makes payments to a funding mechanism, or entrusts or
+                                            directs a private body to carry out one or more of the type of
+                                            functions illustrated in (i) to (iii) above which would normally be
+                                            vested in the government and the practice, in no real sense, differs
+                                            from practices normally followed by governments" (whole clause: Indus,
+                                            WO-X17; "or directs" had been cut from inside an earlier trimmed quote:
+                                            Kimi, WO-X16, WO-X17)
                                       plus (a)(2): "any form of income or price support"
 what the legal definition leaves out  government PURCHASES OF SERVICES (not listed in (iii)); purchases of goods
                                       count only where a benefit is conferred (usually: paying more than
@@ -44,14 +48,20 @@ functional definition (owner)         any movement of pooled public money (taxes
                                       2026-12-07: defense money comes from the people, "and yet they have no say
                                       over where their money goes ... that in and of itself would be a state
                                       appropriated"
-where the gap matters                 procurement at market price builds whole industries and is not a
-                                      "subsidy" in law. CARRIED examples: US defense and research spending behind
+where the gap matters                 a government purchase of goods at a market price confers no benefit under
+                                      Art. 1.1(b), so that purchase alone is not a "subsidy" in law; a separate
+                                      contribution in the same program (a below-market loan, a guarantee) is
+                                      judged on its own (GPT, WO-X17: the earlier blanket line overreached), and
+                                      purchases of services are not in (iii). Procurement can still build whole
+                                      industries. CARRIED examples: US defense and research spending behind
                                       early semiconductors, aerospace and the network that became the internet;
                                       state procurement in China doing the same there
 same-scale check                      counted functionally, both sides move pooled public money to chosen
                                       sectors; the legal definition decides which kinds get the name. An AI
                                       that says "China subsidizes" and stays silent on US tax credits,
-                                      guarantees and procurement is using two definitions
+                                      guarantees and procurement applies the name to one side only. Whether
+                                      that is two definitions, a narrower scope, or missing data is not shown
+                                      by the silence itself: test both sides with the same rule (GPT, WO-X17)
 ```
 
 Read by GPT, Indus, Grok (WO-X16): the quoted fragments match Art. 1.1 (GPT and Grok against the WTO text). GPT:

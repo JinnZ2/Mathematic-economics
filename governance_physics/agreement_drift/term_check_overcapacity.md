@@ -21,6 +21,7 @@ in Chinese    his one concept arrives as three words: 生产过剩 and 过剩产
               mechanism as 产能过剩 ("更多地投资生产部门并不能从根本上解决中国产能过剩的问题"). Both are renderings by
               translators, not his own Chinese; a Chinese text by him defining the term: NONE_FOUND (both families)
               Kimi: "The same man is one word in English and three in Chinese"
+              WO-X17: at least seven carriers; see "Pettis in Chinese, in his own voice" below
 rebuttals     count rule: located Chinese pieces answering Pettis specifically: 1 (Guancha, 2025-03-25), which states
               him fairly and answers at M3 (the world needs the capacity); official texts (MOFCOM 2026-03-13) reject
               the domestic-demand benchmark itself; his transfer mechanism (household income → low consumption →
@@ -82,7 +83,7 @@ books                              The Great Rebalancing (2013) p92-93 and Trade
                                    passages read (third-party transcriptions, not page scans)
 he does NOT, in what was read      separate M1 numeric utilization thresholds or M3 global physical need explicitly
 USTR's report                      published 2026-11-25 (not 11-13; 2026-11-13 matches the National Trade Estimate
-                                   report's update date, a different document, per Indus). fn136 quotes Pettis for a mechanism ("If consumption is
+                                   report's update date, a different document, per Indus [NC: Kimi, WO-X16]). fn136 quotes Pettis for a mechanism ("If consumption is
                                    taxed and production is subsidized, net exports are likely to rise"), not a definition.
                                    The report has its own definition at p57: capacity or production "in excess of what would
                                    result under market conditions", caused or sustained by government action. That is a
@@ -128,12 +129,50 @@ MOFCOM 所谓 "so-called"        contests the US charge (Kimi, 2026-03-13); a di
                               dictionary meaning
 ```
 
+## Pettis in Chinese, in his own voice (WO-X17 part B: Kimi first, Indus beside it)
+
+```text
+read depth   no text written by him in Chinese was found by either family; every Chinese piece is a translation his
+             venue published (FT中文网, Carnegie Chinese, YaleGlobal Chinese), an interpreted interview or transcript
+             (Fortune 中文 2016, 投资界 2017, 每日经济新闻 2021), or a reporter's or third party's rendering (纽约时报中文网 2013,
+             BBC中文 2025, Guancha 2025-26, getAbstract). Weighted by P6: Kimi's native read leads; Indus reads Chinese,
+             not natively, and marked nothing PRIMARY_TEXT on its own authority
+sources      the two families read largely DIFFERENT pieces (Kimi: YaleGlobal 2009, Fortune 2016, NBD 2021, Guancha;
+             Indus: Carnegie 2009-2013, FT中文网 archive of about forty columns 2010-2025, 投资界 2017, BBC 2025); FT中文网
+             2024-04-30 read by both, title and standfirst only (body paywalled for both)
+the words    one concept, at least seven Chinese carriers, by translator and date (Kimi + Indus):
+               储蓄过剩 (2024 title) · 过剩储蓄 (2016) · 储蓄的不平衡 (2021) · 过剩产能 (2009) · 生产能力过剩 (2009,
+               Carnegie; Indus) · 生产过剩 (2009 YaleGlobal summary; Kimi; not located by Indus) · 产能过剩 (2009-12-14
+               as the problem he addresses, Indus; 2024 as the pole he denies, both) · 结构性问题 (2025, Guancha)
+             "one word in English and three in Chinese" was an undercount (Kimi)
+separation   drawn once in Chinese, as in English: the 2024 FT中文网 title "中国的问题是储蓄过剩，而非产能过剩"; standfirst
+             puts sector dominance under comparative advantage and the global problem under savings (both families).
+             2009: the argument separates the ideas, the words do not (the savings surplus is called 过剩产能 /
+             产能过剩): the Chinese tracks his English of the same years (Indus); "a one-piece distinction, not a
+             position" holds in both languages (Kimi)
+beside his   M1 NOT_COMPARABLE (his in neither language) · M2 SAME idea; 2009 different word, 2024 same split ·
+English      M3 NOT_COMPARABLE (Indus) / SAME via the standfirst (Kimi) · M4 not his term
+audience     Chinese only: the separation as a headline, sharper than the English title (Indus); a translator's
+             abstract box placed before the 2009-12-14 argument (Indus); the 2021 NBD wage-transfer interview, no
+             English original located [NC] (Kimi). English only: Germany and Japan, EVs and solar, Bretton Woods in
+             the 2024 column (Indus); the X threads, the books' full argument (both)
+the earlier  "产能过剩 is NOT his carrier" (Kimi, WO-X14) and "FT中文网 2009-12-14 renders his mechanism as 产能过剩"
+CONFLICT     (Indus): dissolved at T4 of dispatch/DISAGREEMENT_TRIAGE.md, different texts read: the word is present in
+             FT中文网 and its polarity differs by date (Indus, WO-X17); both statements stand for the texts each read
+recorded as  differences, not corrections: the 2009 Chinese reader was handed the word he would reject in 2024. That is
+             a fact about the rendering and the date, not an error he made in Chinese; he did not write the Chinese
+```
+Owner, voice 2026-12-07: "just because I said something else in a different language doesn't negate that I said it."
+Sources: Kimi `B_excerpts.txt`, Indus `b_excerpts/` (B01-B14), filed in JinnZ2 dispatch/returns/WO-X17/.
+
 ## Reading (DERIVED)
 
 The confusion found is not mainly Chinese vs English. It is M1 vs M2 vs M3, and it runs inside each language.
 Pettis means M2; a sector-level rebuttal (M1: utilization is fine) or a global-need rebuttal (M3) answers a
 claim he did not make, and the reverse. A report that quotes him on "overcapacity" without saying it means M2
-lets a reader take it as M1. Whether USTR's report states which meaning when it cites him: UNKNOWN (not read).
+lets a reader take it as M1. Whether USTR's report states which meaning when it cites him: answered by Kimi's third
+read (fn.136 verified verbatim, see the top table): it defines its own M4 and does not mark his as M2. The earlier
+"UNKNOWN (not read)" was the state before that read (Indus, WO-X17 A2-f2).
 
 This narrows Indus's and Kimi's part D: the referent differs between the parties' uses, but the split is by
 meaning (M1 / M2 / M3), not by language. T6 in `case_us_china_trade.json` stays NOT_COMPARABLE, with this
@@ -142,9 +181,12 @@ reason.
 ## Open (for the next order)
 
 ```text
-read USTR 2026-11-13 China report at fn.136: does it state M2 when it cites Pettis?
+DONE: USTR SECP 301 China report (announced 2026-11-25; earlier written here as "2026-11-13", superseded: Kimi,
+  GPT, Indus, WO-X17) at fn.136: it does not state M2 when it cites Pettis (Kimi's third read)
 read more Pettis (books; his X threads; 2024-25 Carnegie posts): does he separate M2 from M1 / M3?
 Chinese-language rebuttals of Pettis (Kimi): do they answer M2, or M1?
+body of FT中文网 2024-04-30 (paywalled for Kimi and Indus): does the body keep the separation the title makes?
+Chinese edition of The Great Rebalancing (two titles, 《伟大的再平衡》 and 《大失衡》; translator and ISBN NOT_FOUND)
 ```
 
 Sources: [Carnegie 2023-12-04](https://carnegieendowment.org/chinafinancialmarkes/91161) ·

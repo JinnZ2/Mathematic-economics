@@ -56,6 +56,30 @@ class Map(unittest.TestCase):
         c = copy.deepcopy(CASE); c["contentions"][2]["sort"] = [{"kind": "OTHER", "basis": "a kind not listed", "status": "PROPOSED"}]
         self.assertEqual(cm.check(c), [])
 
+    def test_wo_x17(self):
+        c = copy.deepcopy(CASE); c["contentions"][0]["claims"][0]["claim"] = 'Party said "it intends to harm us"'
+        self.assertTrue(any("states a motive" in e for e in cm.check(c)))
+        c["contentions"][0]["claims"][0]["attributed"] = True
+        self.assertFalse(any("states a motive" in e for e in cm.check(c)))
+        c = copy.deepcopy(CASE); c["contentions"][2]["scope"] = []
+        self.assertTrue(any("scope is empty" in e for e in cm.check(c)))
+        c = copy.deepcopy(CASE); k = c["contentions"][2]
+        k["physical"] = [{"flow": "x", "unit": "t", "value": float("nan"), "per": "y", "source": "s", "need_or_limit": "n"}]
+        k["sort"] = [{"kind": "REAL_SCARCITY", "basis": "b", "status": "PROPOSED"}]
+        self.assertTrue(any("REAL_SCARCITY" in e for e in cm.check(c)))
+        c = copy.deepcopy(CASE); k = c["contentions"][4]
+        k["scope"] = [{"term": "a", "referent": "UNKNOWN", "source": "x"}]
+        k["sort"] = [{"kind": "LABEL_FOR_MEASUREMENT", "basis": "b", "status": "PROPOSED"}]
+        self.assertTrue(any("LABEL_FOR_MEASUREMENT needs" in e for e in cm.check(c)))
+        c = copy.deepcopy(CASE); k = c["contentions"][2]
+        for r in k["claims"]:
+            r["goal"], r["goal_source"] = "same goal", "s"
+        k["sort"] = [{"kind": "GOAL_CONFLICT", "basis": "b", "status": "PROPOSED"}]
+        errs = cm.check(c)
+        self.assertTrue(any("identical goals" in e for e in errs) and any("incompatibility" in e for e in errs))
+        c = copy.deepcopy(CASE); c["contentions"][2]["sort"] = [{"kind": "OTHER", "basis": "a kind not listed", "status": "PROPOSED"}]
+        self.assertIn("(a kind not listed)", cm.render(c))
+
     def test_empty_refused(self):
         c = copy.deepcopy(CASE); c["contentions"] = []
         self.assertTrue(cm.check(c))

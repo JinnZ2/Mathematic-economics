@@ -97,5 +97,27 @@ class Drift(unittest.TestCase):
         self.assertTrue(drift.check(c)[0])
 
 
+class WoX17(unittest.TestCase):
+    def _case(self):
+        import copy
+        return copy.deepcopy(CASE)
+
+    def test_numeric_source_refused(self):
+        c = self._case(); t = c["terms"][0]
+        for r in t["rows"]:
+            r.update({"drift": "DRIFTED", "cause": "UNKNOWN", "source": 0, "measure": 0, "status": "OBSERVED"})
+        errs, _ = drift.check(c)
+        self.assertTrue(any("needs a source" in e for e in errs))
+
+    def test_duplicate_parties_refused(self):
+        c = self._case(); c["parties"] = [c["parties"][0], c["parties"][0]]
+        errs, _ = drift.check(c)
+        self.assertTrue(any("duplicate parties" in e for e in errs))
+
+    def test_unsourced_baseline_is_no_baseline(self):
+        c = self._case(); c["terms"][0]["source"] = "UNKNOWN"
+        _, rep = drift.check(c)
+        self.assertTrue(rep[0]["kind"].startswith("NO_BASELINE"))
+
 if __name__ == "__main__":
     unittest.main()
