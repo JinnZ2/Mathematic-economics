@@ -66,8 +66,10 @@ def t_dew(t_c, rh):
 
 
 def load(t_out, rh_out, area, sun=0.0):
-    """watts to add (+) or remove (-) to hold the cab between 18 C (heating) and 24 C (cooling): a deadband, not a
-    switch on outdoor temperature (GPT, WO-X16 A2b). Returns (net watts, latent watts removed)."""
+    """watts to add (+) or remove (-) with setpoints 18 C (heating) and 24 C (cooling): a deadband, not a switch on
+    outdoor temperature (GPT, WO-X16 A2b). Returns (net watts, latent watts removed). With 125 W of internal gain the
+    OUTDOOR band that needs nothing is about 16-22 C, not 18-24 (Indus, WO-X17 A1-f1). Inside the deadband humidity
+    is not controlled: RH floats; a held 50% RH would need its own moisture balance (GPT, WO-X17 A1-01)."""
     m = VENT_M3_H / 3600.0 * RHO
     k = area * U + m * CP_AIR
     gains = LIGHT + sun
@@ -202,8 +204,10 @@ def main():
     print("  a failed start at -35 C: no engine heat -> fuel near its cloud and gel points (diesel blend dependent, [NC])")
     print("  -> the person supplies the heat by other means, on their own body and time, until the truck runs")
     print("  design point: an interlock that stops on a sensor fault is 'fail-safe' for the machine; in deep cold the")
-    print("  stopped state is not a safe state for the person in it. Each added gating sensor multiplies the chance of")
-    print("  that state; who carries it is the driver, not the sensor's designer")
+    print("  stopped state is not a safe state for the person in it. Each added independent gate with the same r multiplies")
+    print("  the chance of STARTING by r, so the chance of a stopped state, 1 - r^N, grows (GPT, WO-X17: it is the start")
+    print("  probability that multiplies, not the failure); fully shared-cause gates would not compound. Who carries the")
+    print("  stopped state is the driver, not the sensor's designer")
     print("  desk equivalent: a failed office sensor means a service ticket in a heated building\n")
     print("  heater hours: each hour run is an hour off its service interval (500 h = about 4 weeks at 120 h/week)")
     print("  the trade, per night: run it (spend reliability, and the condensation cycle on its boards) or absorb the")
@@ -224,9 +228,11 @@ def main():
         need = f"{u_need:.2f} W/m2K" if u_need > 0 else "none: unrecovered ventilation alone exceeds the body"
         print(f"  {name:<27}{cells[0]:>10}{cells[1]:>9}{cells[2]:>9}   {need}")
     t_cross = T_IN_WINTER - LIGHT / m
+    t_cross_rest = T_IN_WINTER - BMR / m
     print(f"  crossover [DERIVED]: below {t_cross:.0f} C outside, unrecovered fresh air ({VENT_M3_H} m3/h) alone takes more heat than")
-    print("  the body makes; there no U at all lets the body hold the cab, and the vent term, not the shell, is the term")
-    print("  that binds. Kimi (WO-X16, CARRIED, its own inputs): crossover -16..-22 C; U needed 0.07-0.11 W/m2K against")
+    print(f"  the body makes AWAKE at light work ({LIGHT:.0f} W); ASLEEP ({BMR:.0f} W) the same model crosses at {t_cross_rest:.1f} C")
+    print("  (Indus, GPT, WO-X17: name which body). Below the crossover no U at all lets that body hold the cab, and the")
+    print("  vent term, not the shell, is the term that binds. Kimi (WO-X16, CARRIED, its own inputs): crossover -16..-22 C; U needed 0.07-0.11 W/m2K against")
     print("  about 0.6 for an aerogel panel. Different inputs from the rows above; both kept, not reconciled")
     print("  halving U halves the shell term; the ventilation term (fresh air to breathe) does not move. No cab with")
     print("  glass, doors and seams near U 0.1 is known here [NC: not a proof that none can exist]; heat-recovery")
@@ -240,7 +246,9 @@ def main():
     w35 = load(-35.0, 0.7, A_SHELL[1])[0]
     print(f"  time until help          UNKNOWN per route; owner reports up to 5 days. At -35 C the cab still needs")
     print(f"                           {w35/1000:.1f} kW net: {w35*120/1000:,.0f} kWh over 5 days. The body cannot supply it:")
-    print(f"                           at 80 W it makes about {BMR*120/1000:.0f} kWh in 120 h; the rest comes from fuel on")
+    w35_rest = w35 + LIGHT - BMR                 # same cab, the person asleep: 45 W less internal gain
+    print(f"                           at 80 W it makes about {BMR*120/1000:.0f} kWh in 120 h; asleep the net is {w35_rest*120/1000:,.0f} kWh"
+          " (one basis per line, GPT WO-X17); the rest comes from fuel on")
     print("                           board, or is not supplied and the cab and the person cool (GPT, WO-X16 A2f)")
     print("  contract-limited repair  only listed vendors may work on the truck: added distance and hours UNKNOWN; a")
     print("                           cost with no line on any bill (VOID, never zero)")

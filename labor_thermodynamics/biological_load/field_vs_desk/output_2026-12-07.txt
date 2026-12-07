@@ -86,8 +86,10 @@ THE SENSOR ACCOUNT: gating sensors in series (owner, voice 2026-12-07 09:54)
   a failed start at -35 C: no engine heat -> fuel near its cloud and gel points (diesel blend dependent, [NC])
   -> the person supplies the heat by other means, on their own body and time, until the truck runs
   design point: an interlock that stops on a sensor fault is 'fail-safe' for the machine; in deep cold the
-  stopped state is not a safe state for the person in it. Each added gating sensor multiplies the chance of
-  that state; who carries it is the driver, not the sensor's designer
+  stopped state is not a safe state for the person in it. Each added independent gate with the same r multiplies
+  the chance of STARTING by r, so the chance of a stopped state, 1 - r^N, grows (GPT, WO-X17: it is the start
+  probability that multiplies, not the failure); fully shared-cause gates would not compound. Who carries the
+  stopped state is the driver, not the sensor's designer
   desk equivalent: a failed office sensor means a service ticket in a heated building
 
   heater hours: each hour run is an hour off its service interval (500 h = about 4 weeks at 120 h/week)
@@ -103,8 +105,9 @@ has insulation ... that's great, but the physics of it still doesn't change')
   winter        -20..20 F        2.18kW    1.14kW    0.62kW   0.03 W/m2K
   shoulder       20..50 F        0.99kW    0.52kW    0.28kW   0.25 W/m2K
   crossover [DERIVED]: below -22 C outside, unrecovered fresh air (9.0 m3/h) alone takes more heat than
-  the body makes; there no U at all lets the body hold the cab, and the vent term, not the shell, is the term
-  that binds. Kimi (WO-X16, CARRIED, its own inputs): crossover -16..-22 C; U needed 0.07-0.11 W/m2K against
+  the body makes AWAKE at light work (125 W); ASLEEP (80 W) the same model crosses at -7.5 C
+  (Indus, GPT, WO-X17: name which body). Below the crossover no U at all lets that body hold the cab, and the
+  vent term, not the shell, is the term that binds. Kimi (WO-X16, CARRIED, its own inputs): crossover -16..-22 C; U needed 0.07-0.11 W/m2K against
   about 0.6 for an aerogel panel. Different inputs from the rows above; both kept, not reconciled
   halving U halves the shell term; the ventilation term (fresh air to breathe) does not move. No cab with
   glass, doors and seams near U 0.1 is known here [NC: not a proof that none can exist]; heat-recovery
@@ -117,7 +120,7 @@ WHEN NOTHING AROUND THE TRUCK WORKS (owner, voice 2026-12-07 09:58)
   blowout' 
   time until help          UNKNOWN per route; owner reports up to 5 days. At -35 C the cab still needs
                            3.4 kW net: 406 kWh over 5 days. The body cannot supply it:
-                           at 80 W it makes about 10 kWh in 120 h; the rest comes from fuel on
+                           at 80 W it makes about 10 kWh in 120 h; asleep the net is 411 kWh (one basis per line, GPT WO-X17); the rest comes from fuel on
                            board, or is not supplied and the cab and the person cool (GPT, WO-X16 A2f)
   contract-limited repair  only listed vendors may work on the truck: added distance and hours UNKNOWN; a
                            cost with no line on any bill (VOID, never zero)
