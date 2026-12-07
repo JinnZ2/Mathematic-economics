@@ -144,7 +144,25 @@ def main():
           " (a float driver's home days move; which, UNKNOWN week to week)")
     print(f"    desk: 0 h without leave, but in town: a lunch hour or a late start reaches a counter the same day")
     print("  a scheduled appointment needs a known day: whether a float driver knows home days far enough ahead: UNKNOWN")
-    print("  people: the driver's social hours are the 2 home days; the desk worker has evenings every day\n")
+    print("  people: the driver's social hours are the 2 home days; the desk worker has evenings every day")
+
+    print("  THE OWNER'S WEEK, first-hand (voice 2026-12-07 12:02): out 'Friday morning, very early'; ending 'Tuesday night")
+    print("  if I get to end Tuesday night, if I don't work Wednesday ... to get the 34 hours before I start on Friday")
+    print("  again ... the rest of the time I am responsible for the truck and whatever trailer it is put up on.'")
+    print("  clock times are bands [NC]: end Tue 18:00-24:00, depart Fri 02:00-06:00")
+    def window(end_day, end_h, dep_h):            # hours from end (day index, Tue = 1) to Friday (day 4) departure
+        return (4 - end_day) * 24 - end_h + dep_h
+    for label, end_day in (("ends Tuesday night", 1), ("works Wednesday too", 2)):
+        lo, hi = window(end_day, 24, 2), window(end_day, 18, 6)
+        fits = "fits" if lo >= 34 else ("fits only at the wide end" if hi >= 34 else "does not fit")
+        print(f"    {label:<20} home window {lo}-{hi} h; the 34-h restart {fits}; responsible for truck and trailer "
+              f"{168 - hi}-{168 - lo} h of 168 [DERIVED]")
+    print("    home days fall Wednesday-Thursday, weekdays: business hours reachable Thursday, and Wednesday only if it")
+    print("    is not worked [DERIVED from the stated days]")
+    print("    the 34 h is a federal reset of the on-duty clock (off duty, 34 consecutive hours) [CARRIED]; it is rest")
+    print("    required by rule, counted inside the home window, not added to it")
+    print("    'responsible' is not 'on duty': off-duty hours away from home still carry custody of truck and load")
+    print("    (owner); the desk worker's responsibility ends at the door [owner's contrast, same scale]\n")
 
     print("THE RELIABILITY ACCOUNT: every hour and every cycle spends equipment life")
     print("  owner, voice 2026-12-07 09:53: every hour on the APU or bunk heater is an hour it will not be reliable;")
