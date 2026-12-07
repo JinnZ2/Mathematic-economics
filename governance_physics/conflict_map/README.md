@@ -24,7 +24,7 @@ Gates: a scarcity needs a measured physical value; a label-for-measurement needs
 goal conflict needs both sides' stated goals with sources; one claim per party; no motive words in a basis.
 
 First case (OBSERVED, output_2026-12-07.txt): five contentions; none sorts as REAL_SCARCITY or GOAL_CONFLICT yet,
-because no measured scarcity and no sourced statement of either side's goal is on file; 29 cells to measure next.
+because no measured scarcity and no sourced statement of either side's goal is on file; the cells to measure next as printed by the tool (count changes as rows are added; GPT, WO-X17).
 The map says where the work is, not what the answer is.
 
 Run: `python3 conflict_map.py map_us_china.json` · tests: `python3 -m unittest test_conflict_map`
@@ -58,5 +58,10 @@ weaknesses
                           the list lacks, with its basis (Kimi, WO-X16)
   W7  shape, not content  the gates check that a field is filled, not that it is true; a source string is not a
                           source (Kimi, WO-X16 B1-B4; partly closed by WO-X16 fixes)
+
+  W8  keyword gates       a motive in words outside the list passes ("weaponising ... to hurt": Indus, WO-X17); a party's
+                          own motive claim passes only marked attributed with its source. No word list verifies motive
+  W9  substring is not a  a term now needs 3+ characters and a whole-word match in the contention or a claim; that still
+      link                does not prove the term carries the contention (GPT, WO-X17 A4-01)
 
 Add to this list when a family or a reader finds another; keep the first wording when a line is corrected.

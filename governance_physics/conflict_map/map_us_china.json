@@ -243,7 +243,14 @@
      "goal_source": "UNKNOWN"
     }
    ],
-   "scope": [],
+   "scope": [
+    {
+     "term": "tariffs",
+     "referent": "UNKNOWN",
+     "source": "UNKNOWN",
+     "note": "added after Indus, WO-X17 A4-f1: whether both sides mean the same incidence when they say who carries the cost of tariffs is not recorded"
+    }
+   ],
    "physical": [
     {
      "flow": "IEEPA refunds certified (money proxy)",

@@ -12,7 +12,7 @@ There'd be a lot of open spots because a lot of things would be unknown, but at 
                ├─► scope: the terms, and whether both sides mean the same thing (SAME / DIFFERENT / UNKNOWN)
                ├─► physical layer: the flow or stock underneath, in units, or UNKNOWN
                ├─► history: the agreement and each side's drift (../agreement_drift), or UNKNOWN
-               └─► sort: REAL_SCARCITY · GOAL_CONFLICT · MEASUREMENT_GAP · LABEL_FOR_MEASUREMENT · UNKNOWN,
+               └─► sort: REAL_SCARCITY · GOAL_CONFLICT · MEASUREMENT_GAP · LABEL_FOR_MEASUREMENT · OTHER · UNKNOWN,
                    each with its basis; several may hold at once
     every UNKNOWN cell becomes a line in "measure next": the empty cells are the trail markers
 
@@ -25,6 +25,8 @@ Rules the checker enforces:
 No verdict on any party; nothing is totalled.
 """
 import json
+import math
+import re
 import sys
 
 SORTS = {"REAL_SCARCITY", "GOAL_CONFLICT", "MEASUREMENT_GAP", "LABEL_FOR_MEASUREMENT", "OTHER", "UNKNOWN"}
@@ -54,11 +56,19 @@ def check(case):
         names = [r.get("party") for r in c.get("claims", [])]
         if sorted(names) != sorted(parties):
             errs.append(f"{cid}: claims for {sorted(names)} but parties are {sorted(parties)} (one per party, exactly)")
-        text = (str(c.get("stated_as", "")) + " " + " ".join(str(r.get("claim", "")) for r in c.get("claims", []))).lower()
-        hit = [w for w in MOTIVE_WORDS if w in text]
+        # a motive word in the contention is refused; in a claim it is allowed only as a party's own words, marked
+        # attributed: true, with that party's source (the escape the message names now works: Kimi, GPT, WO-X17)
+        text = str(c.get("stated_as", "")) + " " + " ".join(
+            str(r.get("claim", "")) for r in c.get("claims", [])
+            if not (r.get("attributed") is True and not _unk(r.get("source"))))
+        hit = [w for w in MOTIVE_WORDS if w in text.lower()]
         if hit:
-            errs.append(f"{cid}: the contention or a claim states a motive {hit}; quote it as a party's claim with a source, "
-                        "or restate the fact (Kimi, WO-X16 B4)")
+            errs.append(f"{cid}: the contention or a claim states a motive {hit}; if it is a party's own words, put it "
+                        "in that party's claim with attributed: true and the party's source; otherwise restate the fact "
+                        "(Kimi, WO-X16 B4; WO-X17)")
+        if not c.get("scope"):
+            errs.append(f"{cid}: scope is empty; record each term, or one row with the term and referent UNKNOWN "
+                        "(Indus, WO-X17 A4-f1)")
         for t in c.get("scope", []):
             if _unk(t.get("term")):
                 errs.append(f"{cid}: a scope row has no term (Kimi, WO-X16 B2)")
@@ -83,20 +93,31 @@ def check(case):
                 errs.append(f"{cid}: sort {kind} basis reads a motive; record the fact, not the intent")
             if kind == "REAL_SCARCITY" and not any(
                     isinstance(p.get("value"), (int, float)) and not isinstance(p.get("value"), bool)
+                    and math.isfinite(p.get("value")) and not _unk(p.get("unit"))
                     and not _unk(p.get("source")) and not _unk(p.get("need_or_limit"))
                     for p in c.get("physical", [])):
                 errs.append(f"{cid}: REAL_SCARCITY needs a physical row with a measured value, a source, and the need or "
                             "limit it falls short of (need_or_limit); a number alone is not a scarcity (GPT, WO-X16 D5)")
             if kind == "LABEL_FOR_MEASUREMENT" and not any(
                     t.get("referent") in ("DIFFERENT", "UNKNOWN") and not _unk(t.get("source"))
-                    and str(t.get("term", "")).lower() in (c.get("stated_as", "") + " " + " ".join(
-                        str(r.get("claim", "")) for r in c.get("claims", []))).lower()
+                    and len(str(t.get("term", "")).strip()) >= 3
+                    and re.search(r"(?<!\w)" + re.escape(str(t.get("term", "")).strip().lower()) + r"(?!\w)",
+                                  (c.get("stated_as", "") + " " + " ".join(
+                                      str(r.get("claim", "")) for r in c.get("claims", []))).lower())
                     for t in c.get("scope", [])):
                 errs.append(f"{cid}: LABEL_FOR_MEASUREMENT needs a sourced scope term, DIFFERENT or UNKNOWN, that appears "
                             "in the contention or a claim (GPT, WO-X16 D8)")
             if kind == "GOAL_CONFLICT" and any(_unk(r.get("goal_source")) or _unk(r.get("goal")) for r in c.get("claims", [])):
                 errs.append(f"{cid}: GOAL_CONFLICT needs each side's stated goal (goal) with a source (goal_source) "
                             "(GPT, WO-X16 D6)")
+            if kind == "GOAL_CONFLICT":
+                goals = [str(r.get("goal", "")).strip().lower() for r in c.get("claims", [])]
+                if len(set(goals)) < len(goals):
+                    errs.append(f"{cid}: GOAL_CONFLICT with two identical goals is not a conflict (GPT, WO-X17)")
+                inc = c.get("incompatibility") or {}
+                if _unk(inc.get("why")) or _unk(inc.get("source")):
+                    errs.append(f"{cid}: GOAL_CONFLICT needs incompatibility {{why, source}}: why the goals cannot both be "
+                                "met; different goals can be jointly feasible (GPT, WO-X17)")
     return errs
 
 
@@ -129,7 +150,8 @@ def render(case):
     lines = [f"map: {case.get('map')}", f"status: {case.get('status')}", ""]
     for c in case["contentions"]:
         lines.append(f"{c['id']}  {c['stated_as']}")
-        lines.append("    sort: " + " + ".join(f"{s['kind']} [{s['status']}]" for s in c["sort"]))
+        lines.append("    sort: " + " + ".join(f"{s['kind']} [{s['status']}]" + (f" ({s.get('basis')})" if s['kind'] == "OTHER" else "")
+                                       for s in c["sort"]))
         refs = ", ".join(f"{t.get('term', '?')}={t.get('referent', '?')}" for t in c["scope"]) or "none recorded"
         lines.append(f"    scope: {refs}")
         known = sum(1 for p in c["physical"] if not _unk(p.get("value")))

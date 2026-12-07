@@ -36,8 +36,9 @@ READ_DEPTH = {"PRIMARY_TEXT", "CARRIED", "NC", "UNKNOWN"}
 
 
 def _no_source(v):
-    """empty, whitespace, or UNKNOWN counts as no source (whitespace bypass: GPT, WO-X16 B-new1)"""
-    return v is None or str(v).strip() == "" or str(v).strip().upper().startswith("UNKNOWN")
+    """empty, whitespace, UNKNOWN, or anything that is not text counts as no source (whitespace bypass: GPT, WO-X16
+    B-new1; a bare number such as 0: GPT, WO-X17 A2-01)"""
+    return not isinstance(v, str) or v.strip() == "" or v.strip().upper().startswith("UNKNOWN")
 
 
 def check(case):
@@ -46,6 +47,9 @@ def check(case):
     parties = case.get("parties") or []
     if len(parties) < 1:
         errs.append("a case needs at least one party (one party = drift from its own commitment; never a crossing)")
+    if len(set(parties)) < len(parties):
+        errs.append(f"duplicate parties {sorted({p for p in parties if parties.count(p) > 1})}: a party cannot cross "
+                    "itself (GPT, WO-X17 A2-02)")
     report = []
     if not case.get("terms"):
         errs.append("a case with no terms measures nothing; write NOT_RUN instead of an empty case (GPT, WO-X14 B04)")
@@ -105,7 +109,9 @@ def check(case):
             if len(ms) > 1:
                 errs.append(f"{tid}: referent SAME but the rows measure different things {sorted(ms)}")
         members = [p for p in parties if rows.get(p, {}).get("drift") != "NOT_A_PARTY"]
-        no_baseline = _no_source(t.get("agreed"))
+        # a baseline needs the agreed text AND a source for it; text with source UNKNOWN is not a sourced commitment
+        # (GPT, WO-X17 A2-03)
+        no_baseline = _no_source(t.get("agreed")) or _no_source(t.get("source"))
         drifted = [p for p in parties if rows.get(p, {}).get("drift") == "DRIFTED"]
         mutual = len(drifted) >= 2 and all(rows[p].get("cause") == "REACTION_TO_OTHER" for p in drifted)
         unknown = [p for p in members if rows.get(p, {}).get("drift", "UNKNOWN") == "UNKNOWN"]
