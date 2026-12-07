@@ -1,0 +1,30 @@
+HAZARD REGISTER (body thresholds; one list, every workplace)
+
+id   kind       threshold [status]                                                     cab | desk
+H1   cold       core body temperature: below 35 (hypothermia, clinical def [NC_CLAUDE] YES     | NO     
+H2   cold       skin exposure to wind-chilled air: frostbite in 30 min or  [NC_CLAUDE] YES     | UNKNOWN
+H3   cold       work and warm-up schedule by air temperature and wind: ACG [NC_CLAUDE] YES     | NO     
+H4   heat       core body temperature: above 38 sustained (heat strain); 4 [NC_CLAUDE] YES     | NO     
+H5   heat       WBGT against workload: above NIOSH REL / RAL for the work  [NC_CLAUDE] YES     | NO     
+H6   water      body mass lost as water: 2% and more (performance and ther [NC_CLAUDE] YES     | UNKNOWN
+H7   food       energy intake against expenditure over days: UNKNOWN thres [UNKNOWN] YES     | NO     
+H8   chemical   road salt brine (NaCl, CaCl2, MgCl2) on skin and eyes: irr [NC_CLAUDE] YES     | UNKNOWN
+H9   chemical   diesel engine exhaust: IARC Group 1 (carcinogenic to human [NC_CLAUDE] YES     | UNKNOWN
+H10  chemical   used engine oil, lubricants, greases on skin: untreated or [NC_CLAUDE] YES     | NO     
+H11  chemical   coolant (ethylene glycol), battery acid, brake dust, DEF:  [UNKNOWN] YES     | NO     
+H12  chemical   carbon monoxide (sleeper cab, idling, heater fault): NIOSH [NC_CLAUDE] YES     | UNKNOWN
+H13  physical   noise: NIOSH REL 85 dBA                                    [NC_CLAUDE] UNKNOWN | UNKNOWN
+H14  physical   whole-body vibration: ISO 2631 health guidance zone        [NC_CLAUDE] YES     | NO     
+H15  physical   manual lifting: above the revised NIOSH lifting equation's [NC_CLAUDE] YES     | UNKNOWN
+H16  physical   slips and falls on ice: climbing in and out of the cab, tr [UNKNOWN] YES     | UNKNOWN
+H17  sleep      sleep in 24 h; hours awake: UNKNOWN threshold to source (h [UNKNOWN] YES     | UNKNOWN
+H18  sedentary  continuous sitting: UNKNOWN threshold to source            [UNKNOWN] YES     | YES    
+H19  access     time to medical help: UNKNOWN threshold; depends on the in [UNKNOWN] YES     | NO     
+H20  access     toilet access: UNKNOWN threshold to source                 [UNKNOWN] YES     | NO     
+H21  air        indoor CO2 (a ventilation marker, not itself the hazard at [NC_CLAUDE] UNKNOWN | YES    
+H22  physical   repetitive hand and wrist motion (keyboard, steering wheel [UNKNOWN] YES     | YES    
+
+count rule: one per hazard present, not a score; dose and duration are separate and UNKNOWN
+  cab (float driver, owner's record): {'YES': 20, 'NO': 0, 'UNKNOWN': 2}
+  desk (Claude's same-scale row, PROPOSED): {'YES': 3, 'NO': 10, 'UNKNOWN': 9}
+sourced thresholds: 0 of 22

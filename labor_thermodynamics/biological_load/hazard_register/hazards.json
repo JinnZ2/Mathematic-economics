@@ -1,0 +1,265 @@
+{
+ "written_by": "Claude (claude-opus-5-5) · hazard register · 2026-12-07",
+ "rule": "owner, voice 2026-12-07 14:08: 'what is considered hazardous for any human being. That needs to be just a this is hazardous. So, exposure to temperatures beyond this range is considered hazardous.' A threshold here is set by the human body, not by the region, the job or how often it happens. The same list is asked of every workplace.",
+ "threshold_status": [
+  "SOURCED",
+  "NC_CLAUDE_RECALL",
+  "UNKNOWN"
+ ],
+ "exposure_values": [
+  "YES",
+  "NO",
+  "UNKNOWN"
+ ],
+ "hazards": [
+  {
+   "id": "H1",
+   "kind": "cold",
+   "quantity": "core body temperature",
+   "unit": "C",
+   "hazardous": "below 35 (hypothermia, clinical definition)",
+   "source": "UNKNOWN",
+   "status": "NC_CLAUDE_RECALL"
+  },
+  {
+   "id": "H2",
+   "kind": "cold",
+   "quantity": "skin exposure to wind-chilled air",
+   "unit": "minutes to frostbite",
+   "hazardous": "frostbite in 30 min or less (NWS wind chill chart)",
+   "source": "UNKNOWN",
+   "status": "NC_CLAUDE_RECALL"
+  },
+  {
+   "id": "H3",
+   "kind": "cold",
+   "quantity": "work and warm-up schedule by air temperature and wind",
+   "unit": "C, m/s",
+   "hazardous": "ACGIH cold-stress TLV table",
+   "source": "UNKNOWN",
+   "status": "NC_CLAUDE_RECALL"
+  },
+  {
+   "id": "H4",
+   "kind": "heat",
+   "quantity": "core body temperature",
+   "unit": "C",
+   "hazardous": "above 38 sustained (heat strain); 40 and above with symptoms (heat stroke)",
+   "source": "UNKNOWN",
+   "status": "NC_CLAUDE_RECALL"
+  },
+  {
+   "id": "H5",
+   "kind": "heat",
+   "quantity": "WBGT against workload",
+   "unit": "C",
+   "hazardous": "above NIOSH REL / RAL for the work rate",
+   "source": "UNKNOWN",
+   "status": "NC_CLAUDE_RECALL"
+  },
+  {
+   "id": "H6",
+   "kind": "water",
+   "quantity": "body mass lost as water",
+   "unit": "% body mass",
+   "hazardous": "2% and more (performance and thermoregulation fall)",
+   "source": "UNKNOWN",
+   "status": "NC_CLAUDE_RECALL"
+  },
+  {
+   "id": "H7",
+   "kind": "food",
+   "quantity": "energy intake against expenditure over days",
+   "unit": "kcal/day",
+   "hazardous": "UNKNOWN threshold; a sustained deficit in cold raises hypothermia risk",
+   "source": "UNKNOWN",
+   "status": "UNKNOWN"
+  },
+  {
+   "id": "H8",
+   "kind": "chemical",
+   "quantity": "road salt brine (NaCl, CaCl2, MgCl2) on skin and eyes",
+   "unit": "contact",
+   "hazardous": "irritant; per the product SDS",
+   "source": "UNKNOWN",
+   "status": "NC_CLAUDE_RECALL"
+  },
+  {
+   "id": "H9",
+   "kind": "chemical",
+   "quantity": "diesel engine exhaust",
+   "unit": "contact / inhalation",
+   "hazardous": "IARC Group 1 (carcinogenic to humans), 2012",
+   "source": "UNKNOWN",
+   "status": "NC_CLAUDE_RECALL"
+  },
+  {
+   "id": "H10",
+   "kind": "chemical",
+   "quantity": "used engine oil, lubricants, greases on skin",
+   "unit": "contact",
+   "hazardous": "untreated or mildly treated mineral oils IARC Group 1; per SDS",
+   "source": "UNKNOWN",
+   "status": "NC_CLAUDE_RECALL"
+  },
+  {
+   "id": "H11",
+   "kind": "chemical",
+   "quantity": "coolant (ethylene glycol), battery acid, brake dust, DEF",
+   "unit": "contact / inhalation",
+   "hazardous": "per SDS of each",
+   "source": "UNKNOWN",
+   "status": "UNKNOWN"
+  },
+  {
+   "id": "H12",
+   "kind": "chemical",
+   "quantity": "carbon monoxide (sleeper cab, idling, heater fault)",
+   "unit": "ppm",
+   "hazardous": "NIOSH REL 35 ppm TWA, ceiling 200 ppm",
+   "source": "UNKNOWN",
+   "status": "NC_CLAUDE_RECALL"
+  },
+  {
+   "id": "H13",
+   "kind": "physical",
+   "quantity": "noise",
+   "unit": "dBA, 8-h TWA",
+   "hazardous": "NIOSH REL 85 dBA",
+   "source": "UNKNOWN",
+   "status": "NC_CLAUDE_RECALL"
+  },
+  {
+   "id": "H14",
+   "kind": "physical",
+   "quantity": "whole-body vibration",
+   "unit": "m/s2 A(8)",
+   "hazardous": "ISO 2631 health guidance zone",
+   "source": "UNKNOWN",
+   "status": "NC_CLAUDE_RECALL"
+  },
+  {
+   "id": "H15",
+   "kind": "physical",
+   "quantity": "manual lifting",
+   "unit": "kg",
+   "hazardous": "above the revised NIOSH lifting equation's limit for the task (load constant 23 kg, ideal conditions)",
+   "source": "UNKNOWN",
+   "status": "NC_CLAUDE_RECALL"
+  },
+  {
+   "id": "H16",
+   "kind": "physical",
+   "quantity": "slips and falls on ice: climbing in and out of the cab, trailer, dock",
+   "unit": "events",
+   "hazardous": "UNKNOWN threshold",
+   "source": "UNKNOWN",
+   "status": "UNKNOWN"
+  },
+  {
+   "id": "H17",
+   "kind": "sleep",
+   "quantity": "sleep in 24 h; hours awake",
+   "unit": "h",
+   "hazardous": "UNKNOWN threshold to source (hours of service are a rule, not a body threshold)",
+   "source": "UNKNOWN",
+   "status": "UNKNOWN"
+  },
+  {
+   "id": "H18",
+   "kind": "sedentary",
+   "quantity": "continuous sitting",
+   "unit": "h/day",
+   "hazardous": "UNKNOWN threshold to source",
+   "source": "UNKNOWN",
+   "status": "UNKNOWN"
+  },
+  {
+   "id": "H19",
+   "kind": "access",
+   "quantity": "time to medical help",
+   "unit": "h",
+   "hazardous": "UNKNOWN threshold; depends on the injury",
+   "source": "UNKNOWN",
+   "status": "UNKNOWN"
+  },
+  {
+   "id": "H20",
+   "kind": "access",
+   "quantity": "toilet access",
+   "unit": "h between",
+   "hazardous": "UNKNOWN threshold to source",
+   "source": "UNKNOWN",
+   "status": "UNKNOWN"
+  },
+  {
+   "id": "H21",
+   "kind": "air",
+   "quantity": "indoor CO2 (a ventilation marker, not itself the hazard at office levels)",
+   "unit": "ppm",
+   "hazardous": "OSHA PEL 5,000 ppm TWA",
+   "source": "UNKNOWN",
+   "status": "NC_CLAUDE_RECALL"
+  },
+  {
+   "id": "H22",
+   "kind": "physical",
+   "quantity": "repetitive hand and wrist motion (keyboard, steering wheel, tablet)",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold (no OSHA standard since 2001)",
+   "source": "UNKNOWN",
+   "status": "UNKNOWN"
+  }
+ ],
+ "exposure": {
+  "cab (float driver, owner's record)": {
+   "H1": "YES",
+   "H2": "YES",
+   "H3": "YES",
+   "H4": "YES",
+   "H5": "YES",
+   "H6": "YES",
+   "H7": "YES",
+   "H8": "YES",
+   "H9": "YES",
+   "H10": "YES",
+   "H11": "YES",
+   "H12": "YES",
+   "H13": "UNKNOWN",
+   "H14": "YES",
+   "H15": "YES",
+   "H16": "YES",
+   "H17": "YES",
+   "H18": "YES",
+   "H19": "YES",
+   "H20": "YES",
+   "H21": "UNKNOWN",
+   "H22": "YES"
+  },
+  "desk (Claude's same-scale row, PROPOSED)": {
+   "H1": "NO",
+   "H2": "UNKNOWN",
+   "H3": "NO",
+   "H4": "NO",
+   "H5": "NO",
+   "H6": "UNKNOWN",
+   "H7": "NO",
+   "H8": "UNKNOWN",
+   "H9": "UNKNOWN",
+   "H10": "NO",
+   "H11": "NO",
+   "H12": "UNKNOWN",
+   "H13": "UNKNOWN",
+   "H14": "NO",
+   "H15": "UNKNOWN",
+   "H16": "UNKNOWN",
+   "H17": "UNKNOWN",
+   "H18": "YES",
+   "H19": "NO",
+   "H20": "NO",
+   "H21": "YES",
+   "H22": "YES"
+  }
+ },
+ "exposure_basis": "cab: named by the owner (voice 14:08): H1-H8 (too hot, too cold, water, food, temperature out of range), H8 road salt, H10-H11 lubricants, gear, maintenance at pre-trip and post-trip; added by Claude, PROPOSED: H9, H12-H22. YES = present in the work; dose and duration UNKNOWN. Desk: Claude's reading of a typical office, PROPOSED; UNKNOWN where commute or building varies."
+}
