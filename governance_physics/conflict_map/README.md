@@ -28,3 +28,27 @@ because no measured scarcity and no sourced statement of either side's goal is o
 The map says where the work is, not what the answer is.
 
 Run: `python3 conflict_map.py map_us_china.json` · tests: `python3 -m unittest test_conflict_map`
+
+## Advantages and weaknesses (asked for by the owner, voice 2026-12-07, "so it's all open, for anybody and everything to assess")
+
+Owner: "it will progress things forward instead of cycling in place." Claude's list (voice, 2026-12-07), PROPOSED,
+none tested:
+
+```text
+advantages
+  A1  breaks loops        a dispute stuck in rhetoric becomes named empty cells someone can go and fill
+  A2  cumulative          a filled cell stays filled; the next reader starts further along
+  A3  shows cheap fixes   some contentions turn out to be one word with two meanings, fixable without anyone giving
+                          up a resource
+weaknesses
+  W1  false certainty     a tidy table of mostly UNKNOWN can still read as authoritative; the unknowns must stay loud
+                          (the report prints the count of empty cells under every map for that reason)
+  W2  the categories      whoever writes the sort list shapes the answers, as the answer keys did in earlier work
+      steer               orders; the five sorts themselves need other families to check and break them
+  W3  slow and costly     filling the physical layer takes measurement; the people who hold the real numbers
+                          (workers, rural communities) are often the hardest to reach
+  W4  misuse of a gap     an empty cell can be cited as "no evidence" to wave a real conflict away. An UNKNOWN cell
+                          means not measured, never "measured and absent"
+```
+
+Add to this list when a family or a reader finds another; keep the first wording when a line is corrected.
