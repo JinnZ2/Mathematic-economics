@@ -961,8 +961,9 @@
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN",
-    "evidence": "owner, contract-limited repair"
+    "control_supplier": "WORKER",
+    "evidence": "owner, contract-limited repair",
+    "dose_note": "owner: Fargo blizzard about two winters ago, 3 days at -20 F, DEF would not regen and shut the truck off; she warmed the system with her own gear until it restarted; help for a forced regen would have come from Grand Rapids with the roads shut. Green Bay blizzard last winter, 3 days"
    },
    "H50": {
     "presence": "UNKNOWN",

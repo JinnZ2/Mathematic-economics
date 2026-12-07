@@ -49,5 +49,10 @@ case 3   AMOC strength in coarse ocean models                                   
   scale  model grid coarser than the currents
 ```
 
+Field cases (owner, first-hand, 2026-12-07): a Fargo blizzard at -20 F where the DEF interlock shut the truck down
+and her own heat and gear got it restarted; a three-day Green Bay blizzard "not on the records"; a Wisconsin tornado
+"not even on the forecast". Planning to the average would have left the person as the only backup, or moved the risk
+onto rescuers driving the same shut roads (field_vs_desk, FIELD CASES).
+
 The same shape as the hazard register's "unusually severe": a rarity read off a coarse or stale record decides who
 pays. Counterpart: design standards that size to a tail event (WO-X22 A).
