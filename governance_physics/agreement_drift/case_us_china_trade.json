@@ -1,0 +1,206 @@
+{
+ "case": "US-China trade order, first pass",
+ "status": "PROPOSED skeleton, 2026-12-07. Co-authored. CARRIED = Claude's or a fetch-tool summary's statement, not re-read at source; [NC] in a note = not checked. Rows nobody has filled stay UNKNOWN. Filled by WO-X13 returns and later orders.",
+ "parties": [
+  "US",
+  "China"
+ ],
+ "terms": [
+  {
+   "id": "T1_dispute_appeals",
+   "agreed": "WTO members keep the Appellate Body staffed (DSU Article 17: vacancies filled as they arise)",
+   "when": "1995",
+   "source": "https://www.piie.com/blogs/realtime-economics/2026/can-rule-law-be-restored-world-trading-system",
+   "status": "CARRIED",
+   "rows": [
+    {
+     "party": "US",
+     "drift": "DRIFTED",
+     "cause": "UNKNOWN",
+     "now": "blocked appointments; the Appellate Body could not form three-member divisions from 2019-12-11; the last member's term ended 2020-11-30 (WTO page; GPT, WO-X13 and WO-X14)",
+     "since": "2019-12-11",
+     "source": "https://www.piie.com/blogs/realtime-economics/2026/can-rule-law-be-restored-world-trading-system",
+     "status": "CARRIED",
+     "note": "the US states objections to Appellate Body overreach; cause class left UNKNOWN until those statements are read: GOAL_CHANGED vs TERM_MEANING_SHIFTED is the open question",
+     "power_to_hold": "UNKNOWN"
+    },
+    {
+     "party": "China",
+     "drift": "UNKNOWN",
+     "cause": "UNKNOWN",
+     "now": "MPIA participant [NC]",
+     "since": "",
+     "source": "",
+     "status": "CARRIED",
+     "power_to_hold": "UNKNOWN"
+    }
+   ],
+   "form": "UNKNOWN"
+  },
+  {
+   "id": "T2_accession_terms",
+   "agreed": "China's WTO accession protocol: market-access and subsidy commitments; Section 15 non-market-economy method for 15 years",
+   "when": "2001-12-11",
+   "source": "",
+   "status": "CARRIED",
+   "rows": [
+    {
+     "party": "US",
+     "drift": "UNKNOWN",
+     "cause": "UNKNOWN",
+     "now": "kept non-market-economy treatment after 2016 [NC]",
+     "since": "",
+     "source": "",
+     "status": "CARRIED",
+     "note": "whether Section 15 expiry required ending that treatment is itself disputed: candidate TERM_MEANING_SHIFTED",
+     "power_to_hold": "UNKNOWN"
+    },
+    {
+     "party": "China",
+     "drift": "UNKNOWN",
+     "cause": "UNKNOWN",
+     "now": "subsidy and state-enterprise practice contested by partners [NC]",
+     "since": "",
+     "source": "",
+     "status": "CARRIED",
+     "power_to_hold": "UNKNOWN"
+    }
+   ],
+   "form": "UNKNOWN"
+  },
+  {
+   "id": "T3_export_buildup",
+   "agreed": "UNKNOWN which agreed term covers state-directed export capacity; slot kept",
+   "when": "UNKNOWN",
+   "source": "",
+   "status": "PROPOSED",
+   "rows": [
+    {
+     "party": "US",
+     "drift": "UNKNOWN",
+     "cause": "UNKNOWN",
+     "now": "",
+     "since": "",
+     "source": "",
+     "status": "PROPOSED",
+     "note": "owner, voice 2026-12-07: America 'going into over financialization for a specific purpose'",
+     "power_to_hold": "UNKNOWN"
+    },
+    {
+     "party": "China",
+     "drift": "UNKNOWN",
+     "cause": "UNKNOWN",
+     "now": "",
+     "since": "",
+     "source": "",
+     "status": "PROPOSED",
+     "note": "owner, voice 2026-12-07: China 'did go into overproduction for a purpose' (security, building up inside a Western method)",
+     "power_to_hold": "UNKNOWN"
+    }
+   ],
+   "form": "UNKNOWN"
+  },
+  {
+   "id": "T4_sea_lanes_for_access",
+   "agreed": "postwar trade: US protects sea lanes and opens markets; partners give bases, military access, dollar use",
+   "when": "UNKNOWN (no single instrument; read as an unwritten bargain)",
+   "source": "",
+   "status": "PROPOSED",
+   "rows": [
+    {
+     "party": "US",
+     "drift": "UNKNOWN",
+     "cause": "UNKNOWN",
+     "now": "",
+     "since": "",
+     "source": "",
+     "status": "PROPOSED",
+     "power_to_hold": "UNKNOWN"
+    },
+    {
+     "party": "China",
+     "drift": "UNKNOWN",
+     "cause": "UNKNOWN",
+     "now": "",
+     "since": "",
+     "source": "",
+     "status": "PROPOSED",
+     "note": "China outside the alliance side of this bargain; whether it is a party to T4 at all is open",
+     "power_to_hold": "UNKNOWN"
+    }
+   ],
+   "form": "UNKNOWN"
+  },
+  {
+   "id": "T5_tariff_authority",
+   "agreed": "US tariffs rest on authority Congress delegated",
+   "when": "UNKNOWN",
+   "source": "https://www.cfr.org/articles/the-supreme-court-clipped-trumps-tariff-powers-and-opened-new-trade-battle-fronts",
+   "status": "CARRIED",
+   "rows": [
+    {
+     "party": "US",
+     "drift": "DRIFTED",
+     "cause": "TERM_MEANING_SHIFTED",
+     "now": "Supreme Court 6-3: IEEPA does not authorize tariffs; duties moved to Section 122, then 301",
+     "since": "2026-02-20",
+     "source": "https://www.cfr.org/articles/the-supreme-court-clipped-trumps-tariff-powers-and-opened-new-trade-battle-fronts",
+     "status": "CARRIED",
+     "note": "drift inside one party (executive vs Congress and court); recorded so a domestic drift is not read as the other side's doing",
+     "power_to_hold": "UNKNOWN"
+    },
+    {
+     "party": "China",
+     "drift": "NOT_A_PARTY",
+     "cause": "NOT_APPLICABLE",
+     "now": "",
+     "since": "",
+     "source": "the term is US domestic delegation of tariff power (see T5 source: Supreme Court on IEEPA)",
+     "status": "DERIVED",
+     "note": "the term is internal to the US; China's equivalent (who may set tariffs) is a separate slot not yet made",
+     "power_to_hold": "UNKNOWN"
+    }
+   ],
+   "form": "UNKNOWN"
+  },
+  {
+   "id": "T6_overcapacity_term",
+   "agreed": "UNKNOWN: no agreed definition between the parties; slot kept because both use the word",
+   "when": "UNKNOWN",
+   "source": "",
+   "status": "CARRIED",
+   "referent": "DIFFERENT",
+   "note": "Indus, WO-X13 part D (attempted, not native): in Chinese official text 产能过剩 is a sectoral condition the state concedes and says it is cutting (供强需弱, 部分行业产能过剩); USTR's 2026 determinations use 'structural excess capacity' as a defined legal term for a national tariff. Kimi's native read pending. Kimi (WO-X13 part D, native Chinese arm): MOFCOM answers the US with 所谓 ('so-called') 产能过剩, a contestation marker absent from USTR English; the two sides define the word differently (capacity above domestic demand vs supply matched to global demand); a 2009 Chinese rendering of Pettis mixes 生产过剩 and 过剩产能 in one piece. Indus and Kimi agree the referent differs: referent DIFFERENT stands. Narrowed 2026-12-07 (term_check_overcapacity.md): the split is by meaning (M1 sector utilization / M2 domestic gap, Pettis / M3 global need, Sachs), running inside each language; Jamestown (2024-11-01) finds PRC and overseas dictionary definitions largely similar; 所谓 is a dispute marker",
+   "rows": [
+    {
+     "party": "US",
+     "drift": "UNKNOWN",
+     "cause": "UNKNOWN",
+     "now": "'structural excess capacity' defined as M4 in USTR's China report (published 2026-11-25, p57) [GPT WO-X14]",
+     "since": "",
+     "source": "Indus WO-X13 return",
+     "status": "CARRIED",
+     "power_to_hold": "UNKNOWN"
+    },
+    {
+     "party": "China",
+     "drift": "UNKNOWN",
+     "cause": "UNKNOWN",
+     "now": "产能过剩 conceded as sectoral; capacity monitoring and early-warning mechanism in the 15th Five-Year Plan; to the US, MOFCOM calls it 所谓 'so-called' overcapacity (2026-03-13) [Kimi]",
+     "since": "",
+     "source": "Indus WO-X13 return",
+     "status": "CARRIED",
+     "power_to_hold": "UNKNOWN"
+    }
+   ],
+   "form": "UNKNOWN",
+   "meanings": {
+    "M1": "sector capacity utilization below a normal threshold",
+    "M2": "domestic capacity growing faster than domestic demand, demand incl. investment (Pettis 2023-12-04)",
+    "M3": "capacity against world need (Sachs)",
+    "M4": "USTR legal: capacity or production 'in excess of what would result under market conditions', caused or sustained by government action (USTR China report, 2026-11-25, p57; GPT WO-X14)",
+    "other": "UNKNOWN: open slot for a meaning not yet found (Aisha, WO-X14 Q4)"
+   }
+  }
+ ]
+}
