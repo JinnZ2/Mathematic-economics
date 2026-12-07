@@ -36,6 +36,24 @@ SEASONS = [   # sun: W absorbed while parked; only the summer day carries it (ot
     ("summer night/dawn  humid", 22.0, 0.98, 60, 8, 0.0),      # the 98% reading comes at dawn; no sun
 ]
 DAYS, ON_DUTY = 5, 70
+# driver type is its own variable (owner, voice 2026-12-07 13:39: "if you're accounting this for your average driver
+# and they have a dedicated route, that's one thing ... if you're doing it for a float driver, that has to be its own
+# little variable"). Shapes only; every number UNKNOWN until sourced.
+DRIVER_TYPES = {
+    "DEDICATED": {
+        "route set": "one known route",
+        "exposure basis": "that route's own weather, all days",
+        "kit sized to": "that route's worst night",
+        "selection on bad days": "none beyond the route",
+    },
+    "FLOAT": {
+        "route set": "any route in the region that comes open",
+        "exposure basis": "weighted toward the worst days: call-offs cluster when it is too cold or the gear is"
+                          " missing, and the float driver fills them (owner, voice 13:38)",
+        "kit sized to": "the worst place on any route that can be assigned (Grand Forks to the cold pockets)",
+        "selection on bad days": "positive: the open routes are the bad-weather routes [owner VOICE; rate UNKNOWN]",
+    },
+}
 # ---- the desk (assumptions with no source in hand: [NC]) ----
 OFFICE_W_PER_M2 = (50.0, 100.0)    # building heating or cooling delivered per floor m2 at design conditions [NC]
 OFFICE_M2_PER_PERSON = 15.0        # [NC]
@@ -387,6 +405,11 @@ def main():
     print("        delivery can be any stop in the region (Grand Forks, Fargo, Marquette, Sault Ste Marie, the pockets),")
     print("        so the kit is sized to the worst place on any route that can be assigned, not to one route's worst")
     print("        night [DERIVED]: the cost an average or an airport baseline hides")
+    print("  DRIVER TYPE, its own variable (owner, voice 13:39)")
+    for k in ("route set", "exposure basis", "kit sized to", "selection on bad days"):
+        print(f"    {k:<22} dedicated: {DRIVER_TYPES['DEDICATED'][k]}")
+        print(f"    {'':<22} float:     {DRIVER_TYPES['FLOAT'][k]}")
+    print("    to measure: call-off rate by weather (cold, snow, wind) and which drivers fill those routes: UNKNOWN")
     print("      two axes, not one (GPT): how rare the weather is, and whether ordinary gear can control the exposure;")
     print("        a frequent extreme can still need employer-paid gear")
     print("      the job's-own-exposure baseline read as rarity: the more routine the extreme, the less the employer owes;")
