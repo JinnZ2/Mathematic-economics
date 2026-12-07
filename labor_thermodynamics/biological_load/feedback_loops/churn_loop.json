@@ -2,18 +2,102 @@
  "written_by": "Claude (claude-opus-5-5) · churn loop · 2026-12-07",
  "loop": "driver churn (owner, voice 2026-12-07)",
  "source_of_shape": "owner, voice: 'churn ... means less experienced drivers on the road ... accidents ... start adding up. And then you have to create more rules ... the rules themselves help to get out some of the older experienced ones because they have already accommodated for so much and they have no more slack to give including how they regulate their bodies to accommodate the job. And none of that is added in.'",
- "status_vocabulary": ["DOCUMENTED", "INFERRED", "VOICE", "UNKNOWN"],
- "nodes": ["cost floor set by the largest carriers", "conditions on drivers", "turnover", "share of inexperienced drivers", "crashes", "new rules", "slack left to experienced drivers", "experienced drivers leaving"],
- "arrows": [
-  {"from": "cost floor set by the largest carriers", "to": "conditions on drivers", "claim": "regional and small fleets and owner-operators match the floor to win freight", "measure": "UNKNOWN", "source": "owner, voice", "status": "VOICE"},
-  {"from": "conditions on drivers", "to": "turnover", "claim": "unbooked costs on the body and time drive exits", "measure": "annual turnover by fleet type", "source": "UNKNOWN (ATA series named by Aisha, [NC]); owner: regional ~90%", "status": "VOICE"},
-  {"from": "turnover", "to": "share of inexperienced drivers", "claim": "churn replaces experienced drivers with new ones", "measure": "tenure distribution", "source": "UNKNOWN", "status": "INFERRED"},
-  {"from": "share of inexperienced drivers", "to": "crashes", "claim": "new drivers crash more", "measure": "crash rate by years of experience", "source": "UNKNOWN (studies exist per Aisha and Claude, [NC])", "status": "UNKNOWN"},
-  {"from": "crashes", "to": "new rules", "claim": "crashes prompt rulemaking", "measure": "rules citing crash data", "source": "UNKNOWN", "status": "UNKNOWN"},
-  {"from": "new rules", "to": "slack left to experienced drivers", "claim": "each rule uses up slack, including how drivers regulate their bodies", "measure": "UNKNOWN", "source": "owner, voice", "status": "VOICE"},
-  {"from": "slack left to experienced drivers", "to": "experienced drivers leaving", "claim": "with no slack left, the experienced leave", "measure": "exit rate by tenure after a rule change", "source": "UNKNOWN (Aisha: the rule-to-exit link needs a source)", "status": "UNKNOWN"},
-  {"from": "experienced drivers leaving", "to": "turnover", "claim": "closes the loop", "measure": "as above", "source": "owner, voice", "status": "VOICE"}
+ "status_vocabulary": [
+  "DOCUMENTED",
+  "INFERRED",
+  "VOICE",
+  "UNKNOWN"
  ],
- "cut_link": {"claim": "the cost of churn (recruiting, training, empty trucks) and the conditions that cause it sit in different columns", "source": "owner, voice; Aisha: a record tracking both together NONE_FOUND", "status": "UNKNOWN"},
+ "nodes": [
+  "cost floor set by the largest carriers",
+  "conditions on drivers",
+  "turnover",
+  "share of inexperienced drivers",
+  "crashes",
+  "new rules",
+  "slack left to experienced drivers",
+  "experienced drivers leaving",
+  "public hiring and training money"
+ ],
+ "arrows": [
+  {
+   "from": "cost floor set by the largest carriers",
+   "to": "conditions on drivers",
+   "claim": "regional and small fleets and owner-operators match the floor to win freight",
+   "measure": "UNKNOWN",
+   "source": "owner, voice",
+   "status": "VOICE"
+  },
+  {
+   "from": "conditions on drivers",
+   "to": "turnover",
+   "claim": "unbooked costs on the body and time drive exits",
+   "measure": "annual turnover by fleet type",
+   "source": "UNKNOWN (ATA series named by Aisha, [NC]); owner: regional ~90%",
+   "status": "VOICE"
+  },
+  {
+   "from": "turnover",
+   "to": "share of inexperienced drivers",
+   "claim": "churn replaces experienced drivers with new ones",
+   "measure": "tenure distribution",
+   "source": "UNKNOWN",
+   "status": "INFERRED"
+  },
+  {
+   "from": "share of inexperienced drivers",
+   "to": "crashes",
+   "claim": "new drivers crash more",
+   "measure": "crash rate by years of experience",
+   "source": "UNKNOWN (studies exist per Aisha and Claude, [NC])",
+   "status": "UNKNOWN"
+  },
+  {
+   "from": "crashes",
+   "to": "new rules",
+   "claim": "crashes prompt rulemaking",
+   "measure": "rules citing crash data",
+   "source": "UNKNOWN",
+   "status": "UNKNOWN"
+  },
+  {
+   "from": "new rules",
+   "to": "slack left to experienced drivers",
+   "claim": "each rule uses up slack, including how drivers regulate their bodies",
+   "measure": "UNKNOWN",
+   "source": "owner, voice",
+   "status": "VOICE"
+  },
+  {
+   "from": "slack left to experienced drivers",
+   "to": "experienced drivers leaving",
+   "claim": "with no slack left, the experienced leave",
+   "measure": "exit rate by tenure after a rule change",
+   "source": "UNKNOWN (Aisha: the rule-to-exit link needs a source)",
+   "status": "UNKNOWN"
+  },
+  {
+   "from": "experienced drivers leaving",
+   "to": "turnover",
+   "claim": "closes the loop",
+   "measure": "as above",
+   "source": "owner, voice",
+   "status": "VOICE"
+  },
+  {
+   "from": "public hiring and training money",
+   "to": "turnover",
+   "claim": "programs pay for hiring and training, not for keeping people; large carriers receive more than regional and small fleets; the incentive is to train, not to retain",
+   "measure": "retention of subsidised hires at 6, 12, 24 months; share of program money by carrier size",
+   "source": "owner, voice 2026-12-07 14:40",
+   "status": "VOICE",
+   "holder": "the programs' funders (federal and state) and the receiving carriers; the cost of churn returns to neither"
+  }
+ ],
+ "cut_link": {
+  "claim": "the cost of churn (recruiting, training, empty trucks) and the conditions that cause it sit in different columns",
+  "source": "owner, voice; Aisha: a record tracking both together NONE_FOUND",
+  "status": "UNKNOWN"
+ },
  "parties": "UNKNOWN per arrow: carriers, shippers, regulators, drivers, insurers each hold a different link (Aisha: name the parties and the cut link for each)"
 }
