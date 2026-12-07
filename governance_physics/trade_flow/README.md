@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: CC0-1.0 -->
 # trade_flow: the trade-policy bottleneck as a flow
 
-Status: PROPOSED second iteration, 2026-12-07, after reads by three other model families (WO-X13: GPT,
-Indus, Grok; Kimi pending). Co-authored (Kavik + Claude). A map of where trade policy queues, built from
+Status: PROPOSED second iteration, 2026-12-07, after reads by four other model families (WO-X13: GPT,
+Indus, Grok, Kimi). Co-authored (Kavik + Claude). A map of where trade policy queues, built from
 sources read through fetch tools (CARRIED depth unless `nodes.json` says PRIMARY_TEXT). Nothing measured
 here. **Not established:** that any node is the bottleneck. The one claim the first iteration started from
 (USTR as the bottleneck) is not supported by the clock field: both 2026 Section 301 tracks finished inside
@@ -75,7 +75,7 @@ port dwell (median days)    2022: US 5.1, China 3.7 · 2024: US 3.4, China 4.0. 
 
 57 partners (3 to 6 read); the inclusions process status (sources conflict); what became of the 17,064 pending
 232 requests; MOFCOM application counts; per-importer refund waits; who waits and who pays at every node;
-port and dock workers' hours (the only physical series counts containers, not people); Kimi's read.
+port and dock workers' hours (the only physical series counts containers, not people); the four families' second read of this iteration.
 
 ## Corrections from WO-X13 (each family named; full returns in JinnZ2 `dispatch/returns/WO-X13/`)
 
@@ -93,5 +93,11 @@ Appellate Body: cannot sit since 2019-12-11; last member out 2020-11-30         
 TPA expired 2021-07-01, not renewed: the carried value was right                   Indus, GPT, Grok
 EU, partners, physical series: slots filled                                        Indus, GPT
 ```
+
+Kimi (WO-X13, read after the second iteration; applied in a follow-up):
+two March 2026 dockets confirmed, determination date 06-02 vs 06-05 in conflict; 232 closure confirmed at bis.gov;
+6-3 needs the opinion as its source; refunds begun (second family); EU anti-dumping limit 14 months (primary) vs 18
+(secondary); China's reciprocal investigations 2026-03-27; MOFCOM's 所谓 "so-called"; G20 trade ministers without an
+outcome document; port and clearance series on different measures per side.
 
 Claude's error, recorded: the order pinned a JinnZ2 head (4c2ffca) that did not contain the order itself.
