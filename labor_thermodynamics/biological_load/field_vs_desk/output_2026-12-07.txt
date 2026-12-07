@@ -31,6 +31,7 @@ THE BODY'S SHARE, WHEN THE HEAT IS NOT RUN
   in it; it is not a sleeping-bag safety rating or a survivability limit (GPT, WO-X16 A1)
 
 THE REST OF THE WEEK (time, not heat)
+  assumptions: sleep 8 h/day both sides; desk commute 5 h/week [NC]; travel to the truck UNKNOWN; 2 home days; business hours Mon-Fri 9-17 [NC]
   awake and not working   driver 32 h/week (2 home days, before travel to the truck: UNKNOWN) | desk 67 h/week
   at home at all          driver 48 h of 168 | desk 123 h of 168
   business hours reachable (when appointments, offices and counters are open, Mon-Fri 9-17):
@@ -110,6 +111,18 @@ WHEN NOTHING AROUND THE TRUCK WORKS (owner, voice 2026-12-07 09:58)
                            UNKNOWN in this file; the question to ask of every supply-chain account is
                            whether any of its inputs come from rural areas, and if yes, whether the rural
                            delivery leg is in it
+
+WHO CAN REFUSE, AND WHAT A FAIR COMPARISON STILL LACKS (Aisha, WO-X16; every value UNKNOWN until sourced)
+  refusal room        alternative income: yes / no / UNKNOWN, beside every cost row; a visa, a debt or one
+                      employer in town leaves the least room
+  pay per hour        per on-duty hour and per hour of presence (120 h in the box vs 40 at a desk): UNKNOWN
+  health outcomes     injury, sleep, cardiovascular, mental health per job, with sources: UNKNOWN
+  who pays            employer / worker / public clinic / family, each billed, unbilled or UNKNOWN
+  exit cost           cost and time to change jobs, each side: UNKNOWN
+  desk-side costs     commute, sedentary load, layoff exposure, on the same scale: UNKNOWN
+  variation           by region, carrier and season, each side: UNKNOWN
+  time until help     'up to five days' is a maximum from one route's experience; a location, a source and a
+                      typical value beside it: UNKNOWN
 
 WATER AND AIR
   2.5 L/day over 120 h in the box: 12.5 L carried in and back out
