@@ -56,6 +56,16 @@ reconciled     two families now: Indus (WO-X22) and Kimi (WO-X22 E, 0 divergent 
                thresholds; 30 rows UNKNOWN vs NO_BODY_THRESHOLD are compatible states, scoped "no body threshold; a
                regulatory number exists" where one does (H28, H31, H39, H47). Both files in sourced_candidates/;
                hazards.json not yet updated row by row (next: apply, then a third read)
+third read     WO-X24, GPT and Indus (each [C] for its rows; proposals, file unedited):
+               Indus: 37 of 51 rows differ only in vocabulary; states NUMBER / BAND / LEGAL_NO_NUMBER /
+               NO_BODY_THRESHOLD / UNKNOWN; no evidence disagreement. GPT: 51 rows adjudicated, legal numbers kept as
+               a separate criterion type, not promoted to body thresholds; H2 frostbite chart has three bands, not
+               four. Lumped rows to split (both): H8 -> NaCl / CaCl2 / MgCl2 brines; H11 -> coolant / battery acid /
+               brake dust / DEF; H27 -> respirable crystalline silica (OSHA PEL 50 ug/m3, action level 25,
+               1910.1053) / wood dust / grain dust: the lumped row hid the one number. H51: no body threshold for a
+               non-professional responder (Grok, GPT, Indus); OSHA 1910.151(b) "near proximity" duty on the
+               employer; bloodborne standard excludes unanticipated Good Samaritan acts; USFA: "Do not try to fight
+               the fire yourself" (public guidance). Next: apply the splits and states in hazards.json, then a read
 tolerance      cold tolerance varies by about 10 F in shivering onset and 8-fold in onset time in healthy groups
                (Indus); no heat-side distribution found
 ```

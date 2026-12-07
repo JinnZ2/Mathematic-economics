@@ -91,7 +91,34 @@
    "measure": "retention of subsidised hires at 6, 12, 24 months; share of program money by carrier size",
    "source": "owner, voice 2026-12-07 14:40",
    "status": "VOICE",
-   "holder": "the programs' funders (federal and state) and the receiving carriers; the cost of churn returns to neither"
+   "holder": "the programs' funders (federal and state) and the receiving carriers; the cost of churn returns to neither [the 'returns to neither' part is the owner's reading; the conditional cost to the employer is not erased (GPT WO-X24)]",
+   "claim_scope": "owner observation (VOICE), not a general institutional fact (GPT WO-X24 A3)",
+   "split_after_sourcing": [
+    {
+     "link": "public money -> hire or training payment",
+     "status": "DOCUMENTED",
+     "source": "26 USC 51 (WOTC, 120/400 h, closed to new hires after 2025-12-31); 20 CFR 680.700 (WIOA OJT)"
+    },
+    {
+     "link": "payment clock -> retention condition",
+     "status": "DOCUMENTED per program",
+     "source": "none for CDL drivers found; WisTRAIN 10% at 6 months; DOL technician milestones 90 days / 9 months (GPT, Kimi WO-X23)"
+    },
+    {
+     "link": "subsidised hire -> exit, vs unsubsidised",
+     "status": "UNKNOWN",
+     "holder": "carrier and agency longitudinal records"
+    },
+    {
+     "link": "money share by carrier size",
+     "status": "UNKNOWN",
+     "note": "WOTC concentrated in $1bn+ firms across industries, 1997 (GAO-01-329), not trucking"
+    },
+    {
+     "link": "repayment contract -> fewer quits",
+     "status": "DOCUMENTED at one carrier (Hoffman & Burks 2017); transportability UNKNOWN"
+    }
+   ]
   }
  ],
  "cut_link": {
