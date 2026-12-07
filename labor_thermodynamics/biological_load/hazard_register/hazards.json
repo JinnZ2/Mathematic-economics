@@ -4,6 +4,7 @@
  "threshold_status": [
   "SOURCED",
   "NC_CLAUDE_RECALL",
+  "NO_BODY_THRESHOLD",
   "UNKNOWN"
  ],
  "exposure_values": [
@@ -17,11 +18,12 @@
    "kind": "cold",
    "quantity": "core body temperature",
    "unit": "C",
-   "hazardous": "below 35 (hypothermia, clinical definition)",
+   "hazardous": "below 35 C (hypothermia); occupational goal: keep deep core at or above 36 C (ACGIH)",
    "source": "UNKNOWN",
    "status": "NC_CLAUDE_RECALL",
    "class": "THERMAL",
-   "basis": "PHYSIOLOGY"
+   "basis": "PHYSIOLOGY",
+   "note": "Grok, GPT, Indus agree on 35 C and the 36 C goal; primary not attached here"
   },
   {
    "id": "H2",
@@ -39,11 +41,12 @@
    "kind": "cold",
    "quantity": "work and warm-up schedule by air temperature and wind",
    "unit": "C, m/s",
-   "hazardous": "ACGIH cold-stress TLV table",
-   "source": "UNKNOWN",
-   "status": "NC_CLAUDE_RECALL",
+   "hazardous": "ACGIH work/warm-up schedule: work stops at -43 C with no noticeable wind, and at about -40 to -42 C with a 5 mph wind; the schedule's goal is deep core above 36 C",
+   "source": "ACGIH TLV cold stress work/warm-up schedule, as reproduced by OSHA; read by Indus (WO-X21)",
+   "status": "SOURCED",
    "class": "THERMAL",
-   "basis": "PHYSIOLOGY"
+   "basis": "PHYSIOLOGY",
+   "read_depth": "CARRIED"
   },
   {
    "id": "H4",
@@ -235,12 +238,12 @@
   {
    "id": "H21",
    "kind": "air",
-   "quantity": "indoor CO2 (a ventilation marker, not itself the hazard at office levels)",
+   "quantity": "indoor air: CO2 and contaminants inhaled (ventilation adequacy is the control, not the hazard)",
    "unit": "ppm",
    "hazardous": "OSHA PEL 5,000 ppm TWA",
    "source": "UNKNOWN",
    "status": "NC_CLAUDE_RECALL",
-   "class": "SUPPLY",
+   "class": "CHEMICAL_BIOLOGICAL",
    "basis": "LEGAL"
   },
   {
@@ -329,7 +332,7 @@
   {
    "id": "H29",
    "kind": "physical",
-   "class": "THERMAL",
+   "class": "OPTICAL_RADIATION",
    "quantity": "radiation: sun (UV) and medical",
    "unit": "UNKNOWN",
    "hazardous": "UNKNOWN threshold",
@@ -377,7 +380,7 @@
   {
    "id": "H33",
    "kind": "physical",
-   "class": "MECHANICAL",
+   "class": "OPTICAL_RADIATION",
    "quantity": "poor lighting and glare, screen strain",
    "unit": "UNKNOWN",
    "hazardous": "UNKNOWN threshold",
@@ -498,49 +501,53 @@
    "id": "H43",
    "kind": "access",
    "class": "SUPPLY",
-   "quantity": "drinking water supplied at the workplace (H6 is the body's loss)",
+   "quantity": "no drinking water supplied at the workplace (H6 is the body's loss)",
    "unit": "UNKNOWN",
    "hazardous": "UNKNOWN threshold",
    "source": "UNKNOWN",
    "status": "UNKNOWN",
    "basis": "PHYSIOLOGY",
-   "added_by": "Aisha, WO-X21-AISHA"
+   "added_by": "Aisha, WO-X21-AISHA",
+   "polarity": "YES = the supply is missing (GPT, WO-X21 D)"
   },
   {
    "id": "H44",
    "kind": "access",
    "class": "SUPPLY",
-   "quantity": "food access during the shift",
+   "quantity": "no food access during the shift",
    "unit": "UNKNOWN",
    "hazardous": "UNKNOWN threshold",
    "source": "UNKNOWN",
    "status": "UNKNOWN",
    "basis": "PHYSIOLOGY",
-   "added_by": "Aisha, WO-X21-AISHA"
+   "added_by": "Aisha, WO-X21-AISHA",
+   "polarity": "YES = the supply is missing (GPT, WO-X21 D)"
   },
   {
    "id": "H45",
    "kind": "access",
    "class": "SUPPLY",
-   "quantity": "shelter from weather during breaks",
+   "quantity": "no shelter from weather during breaks",
    "unit": "UNKNOWN",
    "hazardous": "UNKNOWN threshold",
    "source": "UNKNOWN",
    "status": "UNKNOWN",
    "basis": "PHYSIOLOGY",
-   "added_by": "Aisha, WO-X21-AISHA"
+   "added_by": "Aisha, WO-X21-AISHA",
+   "polarity": "YES = the supply is missing (GPT, WO-X21 D)"
   },
   {
    "id": "H46",
    "kind": "access",
    "class": "SUPPLY",
-   "quantity": "secure parking and rest places",
+   "quantity": "no secure parking or rest place",
    "unit": "UNKNOWN",
    "hazardous": "UNKNOWN threshold",
    "source": "UNKNOWN",
    "status": "UNKNOWN",
    "basis": "LEGAL",
-   "added_by": "Aisha, WO-X21-AISHA"
+   "added_by": "Aisha, WO-X21-AISHA",
+   "polarity": "YES = the supply is missing (GPT, WO-X21 D)"
   },
   {
    "id": "H47",
@@ -610,301 +617,357 @@
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "WORKER"
+    "control_supplier": "WORKER",
+    "evidence": "owner, voice 14:08 too cold, temperatures out of range"
    },
    "H2": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "WORKER"
+    "control_supplier": "WORKER",
+    "evidence": "owner, voice 14:08 too cold; -50 F nights"
    },
    "H3": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "WORKER"
+    "control_supplier": "WORKER",
+    "evidence": "owner, voice 14:08 too cold"
    },
    "H4": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "WORKER"
+    "control_supplier": "WORKER",
+    "evidence": "owner, voice 14:08 too hot; 100+ F summers"
    },
    "H5": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "WORKER"
+    "control_supplier": "WORKER",
+    "evidence": "owner, voice 14:08 too hot"
    },
    "H6": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "WORKER"
+    "control_supplier": "WORKER",
+    "evidence": "owner, voice 14:08 not enough water; 12:01 carries water"
    },
    "H7": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "WORKER"
+    "control_supplier": "WORKER",
+    "evidence": "owner, voice 14:08 not enough food; 12:01 carries food"
    },
    "H8": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "owner, voice 14:08 rock salt, road salt"
    },
    "H9": {
-    "presence": "YES",
+    "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "was": "YES",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H10": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "owner, voice 14:08 lubricants, gear, maintenance"
    },
    "H11": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "owner, voice 14:08 maintenance at pre-trip and post-trip"
    },
    "H12": {
-    "presence": "YES",
+    "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "was": "YES",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H13": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H14": {
-    "presence": "YES",
+    "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "was": "YES",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H15": {
-    "presence": "YES",
+    "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "was": "YES",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H16": {
-    "presence": "YES",
+    "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "was": "YES",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H17": {
-    "presence": "YES",
+    "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "was": "YES",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H18": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "owner, field record: 70 h on duty a week, driving"
    },
    "H19": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "owner, voice 09:58 help five days away"
    },
    "H20": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "owner, voice 12:01 detours to use facilities"
    },
    "H21": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H22": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "owner, voice: steering wheel, HOS tablet"
    },
    "H23": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H24": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H25": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H26": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H27": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H28": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "owner, fires on the route"
    },
    "H29": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H30": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H31": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H32": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H33": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H34": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H35": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H36": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H37": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "owner, remote, nobody near"
    },
    "H38": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "owner, nights, weekends, holidays"
    },
    "H39": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H40": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "owner, responsible for truck and trailer"
    },
    "H41": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H42": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "owner, float driver"
    },
    "H43": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "WORKER"
+    "control_supplier": "WORKER",
+    "evidence": "owner, supplies her own water"
    },
    "H44": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "WORKER"
+    "control_supplier": "WORKER",
+    "evidence": "owner, supplies her own food"
    },
    "H45": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H46": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "owner, free parking only; a truck fits fewer places"
    },
    "H47": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "owner, fires, floods, washouts 'sometimes'"
    },
    "H48": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "owner, the road is the work"
    },
    "H49": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "owner, contract-limited repair"
    },
    "H50": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (Claude's line; no evidence on file)"
    },
    "H51": {
     "presence": "YES",
@@ -913,316 +976,378 @@
     "control_supplier": "WORKER",
     "note": "owner: 'I have to be able to put out trailer tire fires. Any kind of fires on the vehicle ... including any kind of vehicles that are out on the road that need help ... Otherwise, you watch somebody else burn to death.' Carrier supplies one fire extinguisher with the truck; the worker supplies any additional extinguishers and all first aid (Celox, bandages). 'that's just part of living in a rural area ... to help assist people in the community when they're out on the roads in crashes.'",
     "why": "owner, voice 14:21: 'simply because there is not anything else. There's nobody else around.' Not a job duty and not a choice of style: with no responder near, whoever is on the road is the response. Drivers of cars do the same, usually less equipped ('not used to fire extinguishers or carrying trauma gear'), some with minimal first aid, 'because it's part of being the lifeline between these communities.' The road users are the rural emergency layer; its gear is bought by them and appears in no budget",
-    "dose_note": "owner, voice 14:23: a near-stop on 2026-12-06 north of Janesville, WI: a car blew a tire on wet, foggy roads and lodged under a trailer; three people already on scene, one with a paramedic plate, 14 cars stopped; she judged that one more vehicle would add hazard, not help. The decision not to stop is part of the skill (reading the scene, not only responding)"
+    "dose_note": "owner, voice 14:23: a near-stop on Friday 2026-12-04 (owner corrected the day, voice 14:2x) north of Janesville, WI: a car blew a tire on wet, foggy roads and lodged under a trailer; three people already on scene, one with a paramedic plate, 14 cars stopped; she judged that one more vehicle would add hazard, not help. The decision not to stop is part of the skill (reading the scene, not only responding)",
+    "evidence": "owner, voice 14:17-14:23"
    }
   },
   "desk (Claude's same-scale row, PROPOSED)": {
    "H1": {
-    "presence": "NO",
+    "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "EMPLOYER"
+    "control_supplier": "EMPLOYER",
+    "was": "NO",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H2": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H3": {
-    "presence": "NO",
+    "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "EMPLOYER"
+    "control_supplier": "EMPLOYER",
+    "was": "NO",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H4": {
-    "presence": "NO",
+    "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "EMPLOYER"
+    "control_supplier": "EMPLOYER",
+    "was": "NO",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H5": {
-    "presence": "NO",
+    "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "EMPLOYER"
+    "control_supplier": "EMPLOYER",
+    "was": "NO",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H6": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H7": {
-    "presence": "NO",
+    "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "was": "NO",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H8": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H9": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H10": {
-    "presence": "NO",
+    "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "was": "NO",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H11": {
-    "presence": "NO",
+    "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "was": "NO",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H12": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H13": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H14": {
-    "presence": "NO",
+    "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "was": "NO",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H15": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H16": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H17": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H18": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "Aisha, WO-X21-AISHA [NC]"
    },
    "H19": {
-    "presence": "NO",
+    "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "was": "NO",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H20": {
-    "presence": "NO",
+    "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "was": "NO",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H21": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "Aisha, WO-X21-AISHA [NC]"
    },
    "H22": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "Aisha, WO-X21-AISHA [NC]"
    },
    "H23": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H24": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H25": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H26": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H27": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H28": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H29": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H30": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H31": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H32": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H33": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "Aisha, WO-X21-AISHA [NC]"
    },
    "H34": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H35": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H36": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H37": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H38": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H39": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H40": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H41": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H42": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H43": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H44": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H45": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H46": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H47": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H48": {
     "presence": "YES",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "Aisha, WO-X21-AISHA [NC]"
    },
    "H49": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H50": {
     "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
-    "control_supplier": "UNKNOWN"
+    "control_supplier": "UNKNOWN",
+    "evidence": "UNKNOWN (a NO needs evidence; true of the room, not of the worker's day: Indus, WO-X21)"
    },
    "H51": {
-    "presence": "NO",
+    "presence": "UNKNOWN",
     "dose": "UNKNOWN",
     "duration": "UNKNOWN",
     "control_supplier": "PUBLIC",
-    "note": "Claude, PROPOSED: in town, fire and EMS arrive in minutes; a desk worker is not the first responder by default"
+    "note": "Claude, PROPOSED: in town, fire and EMS arrive in minutes; a desk worker is not the first responder by default",
+    "evidence": "UNKNOWN (no source)"
    }
   }
  },
@@ -1231,6 +1356,7 @@
   "THERMAL",
   "CHEMICAL_BIOLOGICAL",
   "MECHANICAL",
+  "OPTICAL_RADIATION",
   "SUPPLY",
   "TIME_RHYTHM",
   "SOCIAL_PSYCHOLOGICAL",
@@ -1274,5 +1400,14 @@
   "source": "owner, voice 2026-12-07 14:13",
   "note": "people who can handle outside conditions have a wider band; 'that's not due to anything that they're special at ... that is just their makeup. And some people need more shelter ... But to say that being sheltered is the default and that anything outside of that is just taken for granted, then that part of the flexibility of those other human beings is not being accounted for as its skill. So obviously it's going to be utilized and misused and abused.'",
   "record": "a wider band is drawn on by the work; the draw is recorded (hours beyond the sheltered band, per class) so it cannot be taken unrecorded; it is never a reason to push past the band. Values UNKNOWN"
- }
+ },
+ "notes": {
+  "EVENT": "EVENT names a cause, not a route to the body; kept so fire, flood, crash and failure stay visible, and flagged: the same event also shows up in THERMAL, MECHANICAL and ACCESS lines (GPT, Indus, WO-X21)",
+  "double_counts": "co-linked pairs (H1/H2/H3, H4/H5, H6/H43, H7/H44, H17/H38/H39/H42/H46) are not independent; a per-class count is a count of lines, not of harm (Indus, GPT)",
+  "candidates": "sourced thresholds from GPT and Indus (WO-X21) are filed in sourced_candidates/, not merged: they differ in method (GPT 13 conditional criteria; Indus 30 rows NO_BODY_THRESHOLD); a reconcile is the next step"
+ },
+ "workplaces": [
+  "cab (float driver, owner's record)",
+  "desk (Claude's same-scale row, PROPOSED)"
+ ]
 }

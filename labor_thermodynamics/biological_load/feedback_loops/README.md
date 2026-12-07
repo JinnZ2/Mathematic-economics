@@ -1,5 +1,5 @@
 Status: PROPOSED record, 2026-12-07. One loop, from the owner's voice account, with a status on every arrow (Aisha,
-WO-X18-AISHA-B). No arrow is DOCUMENTED yet; sourcing is queued for the next family order.
+WO-X18-AISHA-B). Sourced by Indus (WO-X20 E): churn_loop_sourced.json, filed as received beside the original.
 written by: Claude (claude-opus-5-5) · feedback loops · 2026-12-07 · co-authored, CC0
 
 ```text
@@ -15,3 +15,23 @@ cut link: churn cost and its causes in different columns (UNKNOWN; no joint reco
 Rule (Aisha): every arrow carries a measure, a source and a status (documented / inferred / voice / UNKNOWN), and
 names the party that holds it. "The industry as an organism" is kept as the owner's shape; each arrow is the part
 that can be tested.
+
+After WO-X20 E (Indus; churn_loop_sourced.json, CARRIED):
+
+```text
+conditions -> turnover          DOCUMENTED as a measure: ATA via National Academies 2024, truckload ($30M+) 92.7%,
+                                under $30M 77.6%, LTL 11.8%, private 15%; ATRI 2024 sector-weighted 48.0%.
+                                INFERRED as a cause. ATA has no regional cut and no series for 1-10 truck fleets: the
+                                owner's ~90% regional matches the large-truckload average; no series exists to test
+                                it for regional fleets (T1 on "regional")
+inexperienced -> crashes        DOCUMENTED: VTTI/FMCSA (9,136 drivers) highest crash rates under 1 year; LTCCS
+                                conditional odds 1.41x under 5 years
+new rules -> slack              DOCUMENTED mechanism / VOICE for the body (the ELD mandate's hours)
+slack -> experienced leave      DOCUMENTED exit: ELD mandate, exits 10-20% higher among affected owner-operators
+                                (Production and Operations Management 2024); INFERRED that it is the experienced
+crashes -> new rules            UNKNOWN (no count of rules citing crash data)
+cut link                        DOCUMENTED as a split (churn cost $8,234-$12,799 per driver in three sources;
+                                causes in another literature); NONE_FOUND as one record joining them
+market loop                     workers' compensation experience rating returns cost to the employer, weakest for
+                                small employers (W small): weakest where the owner works (Indus)
+```

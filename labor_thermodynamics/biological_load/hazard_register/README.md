@@ -36,6 +36,26 @@ outside of that is just taken for granted, then that part of the flexibility of 
 being accounted for as its skill. So obviously it's going to be utilized and misused and abused." Recorded: the draw
 on a wider band is counted (hours beyond the sheltered band, per class), never a reason to push past it.
 
+After WO-X21 (GPT, Indus; Grok answered in principle without the repo):
+
+```text
+checker        was a vocabulary check (Indus: 9 of 11 mutations passed; GPT: a whole workplace could vanish, every
+               YES could flip to NO). Now: vocabularies fixed in code; a roster of workplaces that cannot shrink;
+               a YES or a NO needs evidence or it is UNKNOWN; no total key; a dose is UNKNOWN or {value, unit}.
+               test_hazards.py holds the mutations
+cells          the cab keeps YES only where the owner named the condition (evidence field quotes her); Claude's
+               added lines went to UNKNOWN. The desk's NOs were true of the room, not of the worker's day (the
+               commute): all to UNKNOWN until evidenced (Indus). Counts print YES / UNKNOWN per class
+classes        UV and glare to OPTICAL_RADIATION; indoor air to CHEMICAL_BIOLOGICAL; EVENT kept and flagged as a cause
+               class; co-linked lines named (not independent)
+polarity       supply lines H43-H46 now read YES = the supply is missing (GPT)
+thresholds     a fourth state, NO_BODY_THRESHOLD (Indus: 30 of 50 rows have none in any standard). H3 sourced: the
+               ACGIH schedule stops work at -43 C with no wind (via Indus, CARRIED). GPT's and Indus's sourced files
+               are in sourced_candidates/, not merged: their methods differ; reconcile next
+tolerance      cold tolerance varies by about 10 F in shivering onset and 8-fold in onset time in healthy groups
+               (Indus); no heat-side distribution found
+```
+
 This is the other side of "unusually severe": that phrase asks how rare the weather is; this register asks whether
 the body is past its range, whatever the weather's rarity.
 

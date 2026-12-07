@@ -1,0 +1,1301 @@
+{
+ "written_by": "written by: Indus (Sarvam) · WO-X21 · 2026-12-08",
+ "rule": "owner, voice 2026-12-07 14:08: 'what is considered hazardous for any human being. That needs to be just a this is hazardous. So, exposure to temperatures beyond this range is considered hazardous.' A threshold here is set by the human body, not by the region, the job or how often it happens. The same list is asked of every workplace.",
+ "threshold_status": [
+  "SOURCED",
+  "NO_BODY_THRESHOLD",
+  "UNKNOWN",
+  "NC_CLAUDE_RECALL"
+ ],
+ "exposure_values": [
+  "YES",
+  "NO",
+  "UNKNOWN"
+ ],
+ "hazards": [
+  {
+   "id": "H1",
+   "kind": "cold",
+   "quantity": "core body temperature",
+   "unit": "C",
+   "hazardous": "below 35 (hypothermia, clinical definition)",
+   "source": "STANDARD EXISTS, NOT FETCHED: clinical definition of hypothermia (core below 35 C) - a WHO/ICD locator was not fetched this order",
+   "status": "UNKNOWN",
+   "class": "THERMAL",
+   "basis": "PHYSIOLOGY",
+   "band": "UNKNOWN"
+  },
+  {
+   "id": "H2",
+   "kind": "cold",
+   "quantity": "skin exposure to wind-chilled air",
+   "unit": "minutes to frostbite",
+   "hazardous": "frostbite of exposed skin in 30 minutes or less, read from the NWS wind chill chart; the chart also marks 5, 10 and 15 minute bands",
+   "source": "NWS Wind Chill Chart: 'If the temperature is 0F and the wind is blowing at 15 mph, the wind chill is -19F. At this wind chill temperature, exposed skin can freeze in 30 minutes.' Frostbite times 30 / 15 / 10 / 5 minutes are printed on the chart. https://www.weather.gov/safety/cold-wind-chill-chart",
+   "status": "SOURCED",
+   "class": "THERMAL",
+   "basis": "PHYSIOLOGY",
+   "band": "band: the chart is a grid of air temperature x wind speed; the threshold is the wind-chill value at which the 30-minute band starts, not a single temperature"
+  },
+  {
+   "id": "H3",
+   "kind": "cold",
+   "quantity": "work and warm-up schedule by air temperature and wind",
+   "unit": "C, m/s",
+   "hazardous": "the ACGIH Work/Warm-up Schedule for a 4-hour shift, by air temperature and wind speed, with warm-up breaks of 10 minutes in a warm location",
+   "source": "ACGIH TLVs, reproduced by OSHA: 'Adapted from ACGIH 2012 TLVs' https://www.osha.gov/sites/default/files/windchill_table.pdf and on OSHA's winter weather page https://obis.osha.gov/dts/weather/winter_weather/windchill.html",
+   "status": "SOURCED",
+   "class": "THERMAL",
+   "basis": "PHYSIOLOGY",
+   "band": "band: a schedule, not a point - e.g. -32 to -34 C with 10 mph wind gives 40 min work and 4 breaks; -40 to -42 C with 5 mph gives 30 min work and 5 breaks; -43 C and below with no wind, and -40 to -42 C at 5 mph, are 'non-emergency work should cease'. Applies to moderate-to-heavy work in dry clothing, with normal breaks"
+  },
+  {
+   "id": "H4",
+   "kind": "heat",
+   "quantity": "core body temperature",
+   "unit": "C",
+   "hazardous": "above 38 sustained (heat strain); 40 and above with symptoms (heat stroke)",
+   "source": "STANDARD EXISTS, NOT FETCHED: heat strain and heat stroke core-temperature lines (38 C sustained, 40 C with symptoms) - clinical, locator not fetched",
+   "status": "UNKNOWN",
+   "class": "THERMAL",
+   "basis": "PHYSIOLOGY",
+   "band": "UNKNOWN"
+  },
+  {
+   "id": "H5",
+   "kind": "heat",
+   "quantity": "WBGT against workload",
+   "unit": "C",
+   "hazardous": "WBGT above the NIOSH RAL (unacclimatized) or REL (acclimatized) for the metabolic rate, as a 1-hour TWA",
+   "source": "NIOSH Publication 2016-106, Criteria for a Recommended Standard: Occupational Exposure to Heat and Hot Environments, section 8.1 and Figures 8-1/8-2: RAL [C-WBGT] = 59.9 - 14.1 log10 M[W]; REL [C-WBGT] = 56.7 - 11.5 log10 M[W]. https://www.cdc.gov/niosh/docs/2016-106/pdfs/2016-106.pdf",
+   "status": "SOURCED",
+   "class": "THERMAL",
+   "basis": "PHYSIOLOGY",
+   "band": "band: two limits for the same work (RAL unacclimatized, REL acclimatized), about 2-3 C apart, each with work/rest options at 60, 45, 30 and 15 minutes per hour; for conventional one-layer clothing"
+  },
+  {
+   "id": "H6",
+   "kind": "water",
+   "quantity": "body mass lost as water",
+   "unit": "% body mass",
+   "hazardous": "2% and more (performance and thermoregulation fall)",
+   "source": "STANDARD EXISTS, NOT FETCHED: 2% body-mass water deficit - ACSM/NIOSH position stands exist, not fetched",
+   "status": "UNKNOWN",
+   "class": "SUPPLY",
+   "basis": "PHYSIOLOGY",
+   "band": "UNKNOWN"
+  },
+  {
+   "id": "H7",
+   "kind": "food",
+   "quantity": "energy intake against expenditure over days",
+   "unit": "kcal/day",
+   "hazardous": "UNKNOWN threshold; a sustained deficit in cold raises hypothermia risk",
+   "source": "NONE_FOUND: a sustained energy deficit is real, but no standard sets a kcal/day line; it depends on body mass, work and duration",
+   "status": "NO_BODY_THRESHOLD",
+   "class": "SUPPLY",
+   "basis": "PHYSIOLOGY",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H8",
+   "kind": "chemical",
+   "quantity": "road salt brine (NaCl, CaCl2, MgCl2) on skin and eyes",
+   "unit": "contact",
+   "hazardous": "irritant; per the product SDS",
+   "source": "NONE_FOUND: threshold is per product, set by each SDS; there is no category-level number",
+   "status": "NO_BODY_THRESHOLD",
+   "class": "CHEMICAL_BIOLOGICAL",
+   "basis": "PHYSIOLOGY",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H9",
+   "kind": "chemical",
+   "quantity": "diesel engine exhaust",
+   "unit": "contact / inhalation",
+   "hazardous": "IARC Group 1 (carcinogenic to humans), 2012",
+   "source": "STANDARD EXISTS, NOT FETCHED: diesel engine exhaust, IARC Group 1 (2012), Monograph 105 - not fetched",
+   "status": "UNKNOWN",
+   "class": "CHEMICAL_BIOLOGICAL",
+   "basis": "PHYSIOLOGY",
+   "band": "UNKNOWN"
+  },
+  {
+   "id": "H10",
+   "kind": "chemical",
+   "quantity": "used engine oil, lubricants, greases on skin",
+   "unit": "contact",
+   "hazardous": "untreated or mildly treated mineral oils IARC Group 1; per SDS",
+   "source": "STANDARD EXISTS, NOT FETCHED: untreated and mildly treated mineral oils, IARC Group 1 - not fetched",
+   "status": "UNKNOWN",
+   "class": "CHEMICAL_BIOLOGICAL",
+   "basis": "PHYSIOLOGY",
+   "band": "UNKNOWN"
+  },
+  {
+   "id": "H11",
+   "kind": "chemical",
+   "quantity": "coolant (ethylene glycol), battery acid, brake dust, DEF",
+   "unit": "contact / inhalation",
+   "hazardous": "per SDS of each",
+   "source": "NONE_FOUND: per product SDS (ethylene glycol, sulfuric acid, brake dust, DEF); no category-level number",
+   "status": "NO_BODY_THRESHOLD",
+   "class": "CHEMICAL_BIOLOGICAL",
+   "basis": "PHYSIOLOGY",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H12",
+   "kind": "chemical",
+   "quantity": "carbon monoxide (sleeper cab, idling, heater fault)",
+   "unit": "ppm",
+   "hazardous": "TWA 35 ppm (40 mg/m3) with a ceiling of 200 ppm (229 mg/m3)",
+   "source": "NIOSH Pocket Guide to Chemical Hazards, carbon monoxide: 'NIOSH REL TWA 35 ppm (40 mg/m3) C 200 ppm (229 mg/m3)'; OSHA PEL TWA 50 ppm. https://www.cdc.gov/niosh/npg/npgd0105.html",
+   "status": "SOURCED",
+   "class": "CHEMICAL_BIOLOGICAL",
+   "basis": "PHYSIOLOGY",
+   "band": "band: a two-part limit - an 8-hour average and a ceiling that may not be exceeded at any time; the 1972 criteria document sets both"
+  },
+  {
+   "id": "H13",
+   "kind": "physical",
+   "quantity": "noise",
+   "unit": "dBA, 8-h TWA",
+   "hazardous": "85 dBA as an 8-hour TWA, with a 3 dB exchange rate",
+   "source": "NIOSH: 'The NIOSH recommended exposure limit (REL) for occupational noise exposure is 85 A-weighted decibels (dBA) over an eight-hour shift.' https://www.cdc.gov/niosh/noise/prevent/understand.html - dose table 8 h/85 dBA, 4 h/88, 2 h/91, 60 min/94, 30 min/97, 15 min/100",
+   "status": "SOURCED",
+   "class": "MECHANICAL",
+   "basis": "PHYSIOLOGY",
+   "band": "band: a dose curve, not a point; NIOSH states that at the REL about 8% of workers could still develop hearing loss, which is why hearing protection is recommended above 85 dBA regardless of duration"
+  },
+  {
+   "id": "H14",
+   "kind": "physical",
+   "quantity": "whole-body vibration",
+   "unit": "m/s2 A(8)",
+   "hazardous": "ISO 2631 health guidance zone",
+   "source": "STANDARD EXISTS, NOT FETCHED: whole-body vibration - ISO 2631-1 health guidance caution zone, and EU Directive 2002/44/EC action and limit values (0.5 and 1.15 m/s2 A(8)) - not fetched",
+   "status": "UNKNOWN",
+   "class": "MECHANICAL",
+   "basis": "PHYSIOLOGY",
+   "band": "UNKNOWN"
+  },
+  {
+   "id": "H15",
+   "kind": "physical",
+   "quantity": "manual lifting",
+   "unit": "kg",
+   "hazardous": "above the revised NIOSH lifting equation's limit for the task (load constant 23 kg, ideal conditions)",
+   "source": "STANDARD EXISTS, NOT FETCHED: revised NIOSH lifting equation, load constant 23 kg, task-dependent - not fetched this order (the equation was used in WO-X18/X19)",
+   "status": "UNKNOWN",
+   "class": "MECHANICAL",
+   "basis": "PHYSIOLOGY",
+   "band": "UNKNOWN"
+  },
+  {
+   "id": "H16",
+   "kind": "physical",
+   "quantity": "slips and falls on ice: climbing in and out of the cab, trailer, dock",
+   "unit": "events",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: an event, not a dose: the threshold would be a friction coefficient or a probability, not a body limit",
+   "status": "NO_BODY_THRESHOLD",
+   "class": "MECHANICAL",
+   "basis": "PHYSIOLOGY",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H17",
+   "kind": "sleep",
+   "quantity": "sleep in 24 h; hours awake",
+   "unit": "h",
+   "hazardous": "UNKNOWN threshold to source (hours of service are a rule, not a body threshold)",
+   "source": "STANDARD EXISTS, NOT FETCHED: sleep duration - AASM/SRS consensus 7+ h and the 17-hour-awake impairment studies exist, not fetched",
+   "status": "UNKNOWN",
+   "class": "TIME_RHYTHM",
+   "basis": "PHYSIOLOGY",
+   "band": "UNKNOWN"
+  },
+  {
+   "id": "H18",
+   "kind": "sedentary",
+   "quantity": "continuous sitting",
+   "unit": "h/day",
+   "hazardous": "UNKNOWN threshold to source",
+   "source": "NONE_FOUND: no standard sets hours/day of sitting; WHO 2020 gives a direction (limit sedentary time), not a number",
+   "status": "NO_BODY_THRESHOLD",
+   "class": "TIME_RHYTHM",
+   "basis": "EPIDEMIOLOGY",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H19",
+   "kind": "access",
+   "quantity": "time to medical help",
+   "unit": "h",
+   "hazardous": "UNKNOWN threshold; depends on the injury",
+   "source": "NONE_FOUND: time to help is a function of the injury, not a body threshold; the 'golden hour' is a clinical convention, not a standard",
+   "status": "NO_BODY_THRESHOLD",
+   "class": "ACCESS_RECOVERY",
+   "basis": "PHYSIOLOGY",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H20",
+   "kind": "access",
+   "quantity": "toilet access",
+   "unit": "h between",
+   "hazardous": "UNKNOWN threshold to source",
+   "source": "NONE_FOUND: no standard sets an interval; OSHA 1910.141 requires toilets to be available, with no time limit",
+   "status": "NO_BODY_THRESHOLD",
+   "class": "ACCESS_RECOVERY",
+   "basis": "PHYSIOLOGY",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H21",
+   "kind": "air",
+   "quantity": "indoor CO2 (a ventilation marker, not itself the hazard at office levels)",
+   "unit": "ppm",
+   "hazardous": "OSHA PEL 5,000 ppm TWA",
+   "source": "STANDARD EXISTS, NOT FETCHED: CO2, OSHA PEL 5,000 ppm TWA (29 CFR 1910.1000 Table Z-1) - not fetched",
+   "status": "UNKNOWN",
+   "class": "SUPPLY",
+   "basis": "LEGAL",
+   "band": "UNKNOWN"
+  },
+  {
+   "id": "H22",
+   "kind": "physical",
+   "quantity": "repetitive hand and wrist motion (keyboard, steering wheel, tablet)",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold (no OSHA standard since 2001)",
+   "source": "NONE_FOUND: no federal standard since the 2001 repeal (Pub. L. 107-5), and the CRA bars a substantially similar rule; exposure limits exist only as guidelines",
+   "status": "NO_BODY_THRESHOLD",
+   "class": "MECHANICAL",
+   "basis": "EPIDEMIOLOGY",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H23",
+   "kind": "biological",
+   "class": "CHEMICAL_BIOLOGICAL",
+   "quantity": "infectious exposure (patients, children, sick coworkers, bodily fluids)",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: per pathogen; no single number covers patients, children and coworkers",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "EPIDEMIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H24",
+   "kind": "biological",
+   "class": "CHEMICAL_BIOLOGICAL",
+   "quantity": "mold and damp",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: per species and per person; dampness indices exist, thresholds do not",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "EPIDEMIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H25",
+   "kind": "chemical",
+   "class": "CHEMICAL_BIOLOGICAL",
+   "quantity": "cleaning and disinfecting agents (bleach, ammonia blends)",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: per agent (bleach, quaternary ammonium, ammonia); no category-level number",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "PHYSIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H26",
+   "kind": "chemical",
+   "class": "CHEMICAL_BIOLOGICAL",
+   "quantity": "pesticides and fertilizers",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: per active ingredient; pesticide OELs are per chemical",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "PHYSIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H27",
+   "kind": "chemical",
+   "class": "CHEMICAL_BIOLOGICAL",
+   "quantity": "silica, wood and grain dust",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "STANDARD EXISTS, NOT FETCHED: silica, OSHA PEL 50 ug/m3 8-h TWA (29 CFR 1910.1053) - not fetched",
+   "status": "UNKNOWN",
+   "basis": "PHYSIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "UNKNOWN"
+  },
+  {
+   "id": "H28",
+   "kind": "chemical",
+   "class": "CHEMICAL_BIOLOGICAL",
+   "quantity": "smoke, including wildfire smoke",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "STANDARD EXISTS, NOT FETCHED: wildfire smoke - no federal standard; EPA AQI PM2.5 breakpoints exist, not fetched",
+   "status": "UNKNOWN",
+   "basis": "PHYSIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "UNKNOWN"
+  },
+  {
+   "id": "H29",
+   "kind": "physical",
+   "class": "THERMAL",
+   "quantity": "radiation: sun (UV) and medical",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "STANDARD EXISTS, NOT FETCHED: UV - ACGIH TLV and the WHO UV Index exist, not fetched",
+   "status": "UNKNOWN",
+   "basis": "PHYSIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "UNKNOWN"
+  },
+  {
+   "id": "H30",
+   "kind": "physical",
+   "class": "MECHANICAL",
+   "quantity": "sharps and needlesticks",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: a percutaneous injury is binary: any contaminated needlestick is an exposure event, not a dose below a line",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "PHYSIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H31",
+   "kind": "physical",
+   "class": "MECHANICAL",
+   "quantity": "working at height",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "STANDARD EXISTS, NOT FETCHED: fall protection - OSHA 1910.28 trigger height (4 ft general industry) - not fetched",
+   "status": "UNKNOWN",
+   "basis": "PHYSIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "UNKNOWN"
+  },
+  {
+   "id": "H32",
+   "kind": "physical",
+   "class": "MECHANICAL",
+   "quantity": "confined spaces",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: a condition, not a dose; the threshold is atmospheric testing (oxygen, flammable, toxic), per entry",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "PHYSIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H33",
+   "kind": "physical",
+   "class": "MECHANICAL",
+   "quantity": "poor lighting and glare, screen strain",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "STANDARD EXISTS, NOT FETCHED: lighting - IES illuminance recommendations and OSHA 1926.56 exist, not fetched",
+   "status": "UNKNOWN",
+   "basis": "PHYSIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "UNKNOWN"
+  },
+  {
+   "id": "H34",
+   "kind": "physical",
+   "class": "MECHANICAL",
+   "quantity": "awkward posture and kneeling",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: posture limits are task-specific (RULA/REBA scores), not body thresholds",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "EPIDEMIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H35",
+   "kind": "social",
+   "class": "SOCIAL_PSYCHOLOGICAL",
+   "quantity": "violence or threat from the public, patients or customers",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: violence has no exposure threshold; the standard is a control obligation, not a dose",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "EPIDEMIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H36",
+   "kind": "social",
+   "class": "SOCIAL_PSYCHOLOGICAL",
+   "quantity": "harassment and discrimination",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: legal, not physiological: Title VII and equivalent statutes define the duty; there is no dose",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "LEGAL",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H37",
+   "kind": "social",
+   "class": "SOCIAL_PSYCHOLOGICAL",
+   "quantity": "isolation and lone working",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: lone working has no numeric limit; guidance is about check-in intervals, set per task",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "EPIDEMIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H38",
+   "kind": "time",
+   "class": "TIME_RHYTHM",
+   "quantity": "night and rotating shifts",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "STANDARD EXISTS, NOT FETCHED: night shift work - IARC Group 2A (circadian disruption) - not fetched",
+   "status": "UNKNOWN",
+   "basis": "EPIDEMIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "UNKNOWN"
+  },
+  {
+   "id": "H39",
+   "kind": "time",
+   "class": "TIME_RHYTHM",
+   "quantity": "lack of scheduled rest breaks",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: no federal standard sets break frequency; rest-break rules are state or contract",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "EPIDEMIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H40",
+   "kind": "control",
+   "class": "SOCIAL_PSYCHOLOGICAL",
+   "quantity": "inability to leave the job (debt, visa, housing tied to employer, a vehicle in transit)",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: a condition of the relationship, not a dose",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "LEGAL",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H41",
+   "kind": "control",
+   "class": "SOCIAL_PSYCHOLOGICAL",
+   "quantity": "monitoring stress (quotas, cameras, scoring software)",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: monitoring intensity has no unit that maps to a body threshold",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "EPIDEMIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H42",
+   "kind": "time",
+   "class": "TIME_RHYTHM",
+   "quantity": "schedule unpredictability",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: unpredictability has no unit; it is measured in notice hours, which no standard sets",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "EPIDEMIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H43",
+   "kind": "access",
+   "class": "SUPPLY",
+   "quantity": "drinking water supplied at the workplace (H6 is the body's loss)",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: supply, not body state; the body's side of it is H6",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "PHYSIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H44",
+   "kind": "access",
+   "class": "SUPPLY",
+   "quantity": "food access during the shift",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: supply, not body state; the body's side of it is H7",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "PHYSIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H45",
+   "kind": "access",
+   "class": "SUPPLY",
+   "quantity": "shelter from weather during breaks",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: supply, not body state; the body's side of it is H1-H3",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "PHYSIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H46",
+   "kind": "access",
+   "class": "SUPPLY",
+   "quantity": "secure parking and rest places",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: supply, not body state",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "LEGAL",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H47",
+   "kind": "event",
+   "class": "EVENT",
+   "quantity": "fire, flood and washout on the route",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: an event with a probability, not a body threshold",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "PHYSIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H48",
+   "kind": "event",
+   "class": "EVENT",
+   "quantity": "road crash exposure, including the commute",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: a rate per mile, not a threshold below which the body is safe",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "EPIDEMIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H49",
+   "kind": "event",
+   "class": "EVENT",
+   "quantity": "equipment failure with no repair option",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: a condition, not a dose",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "PHYSIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  },
+  {
+   "id": "H50",
+   "kind": "emotional",
+   "class": "SOCIAL_PSYCHOLOGICAL",
+   "quantity": "grief, trauma and moral injury (care, emergency work, teaching)",
+   "unit": "UNKNOWN",
+   "hazardous": "UNKNOWN threshold",
+   "source": "NONE_FOUND: grief and moral injury have no exposure threshold; instruments (e.g. PCL-5) measure response, not dose",
+   "status": "NO_BODY_THRESHOLD",
+   "basis": "EPIDEMIOLOGY",
+   "added_by": "Aisha, WO-X21-AISHA",
+   "band": "n/a - the threshold is not a number"
+  }
+ ],
+ "exposure": {
+  "cab (float driver, owner's record)": {
+   "H1": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "WORKER"
+   },
+   "H2": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "WORKER"
+   },
+   "H3": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "WORKER"
+   },
+   "H4": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "WORKER"
+   },
+   "H5": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "WORKER"
+   },
+   "H6": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "WORKER"
+   },
+   "H7": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "WORKER"
+   },
+   "H8": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H9": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H10": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H11": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H12": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H13": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H14": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H15": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H16": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H17": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H18": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H19": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H20": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H21": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H22": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H23": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H24": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H25": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H26": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H27": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H28": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H29": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H30": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H31": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H32": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H33": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H34": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H35": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H36": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H37": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H38": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H39": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H40": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H41": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H42": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H43": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "WORKER"
+   },
+   "H44": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "WORKER"
+   },
+   "H45": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H46": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H47": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H48": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H49": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H50": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   }
+  },
+  "desk (Claude's same-scale row, PROPOSED)": {
+   "H1": {
+    "presence": "NO",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "EMPLOYER"
+   },
+   "H2": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H3": {
+    "presence": "NO",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "EMPLOYER"
+   },
+   "H4": {
+    "presence": "NO",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "EMPLOYER"
+   },
+   "H5": {
+    "presence": "NO",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "EMPLOYER"
+   },
+   "H6": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H7": {
+    "presence": "NO",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H8": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H9": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H10": {
+    "presence": "NO",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H11": {
+    "presence": "NO",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H12": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H13": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H14": {
+    "presence": "NO",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H15": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H16": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H17": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H18": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H19": {
+    "presence": "NO",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H20": {
+    "presence": "NO",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H21": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H22": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H23": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H24": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H25": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H26": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H27": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H28": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H29": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H30": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H31": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H32": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H33": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H34": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H35": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H36": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H37": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H38": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H39": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H40": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H41": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H42": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H43": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H44": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H45": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H46": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H47": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H48": {
+    "presence": "YES",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H49": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   },
+   "H50": {
+    "presence": "UNKNOWN",
+    "dose": "UNKNOWN",
+    "duration": "UNKNOWN",
+    "control_supplier": "UNKNOWN"
+   }
+  }
+ },
+ "exposure_basis": "cab: named by the owner (voice 14:08): H1-H8 (too hot, too cold, water, food, temperature out of range), H8 road salt, H10-H11 lubricants, gear, maintenance at pre-trip and post-trip; added by Claude, PROPOSED: H9, H12-H22. YES = present in the work; dose and duration UNKNOWN. Desk: Claude's reading of a typical office, PROPOSED; UNKNOWN where commute or building varies. H23-H50 added by Aisha (WO-X21-AISHA); cab YES on H28, H37, H38, H40, H42-H44, H46-H49 from the owner's own words; desk YES on H33 and H48 from Aisha. control_supplier: cab WORKER on thermal and supply lines (owner: 'I have to provide everything'); desk EMPLOYER on thermal lines (the building), PROPOSED.",
+ "classes": [
+  "THERMAL",
+  "CHEMICAL_BIOLOGICAL",
+  "MECHANICAL",
+  "SUPPLY",
+  "TIME_RHYTHM",
+  "SOCIAL_PSYCHOLOGICAL",
+  "ACCESS_RECOVERY",
+  "EVENT"
+ ],
+ "basis_values": [
+  "PHYSIOLOGY",
+  "EPIDEMIOLOGY",
+  "LEGAL"
+ ],
+ "control_values": [
+  "EMPLOYER",
+  "WORKER",
+  "PUBLIC",
+  "NONE",
+  "UNKNOWN"
+ ],
+ "sensitivity_table": {
+  "source": "Aisha, WO-X21-AISHA",
+  "rows": [
+   "pregnancy",
+   "age",
+   "disability",
+   "chronic conditions (asthma, diabetes, heart disease)",
+   "medication effects",
+   "body size",
+   "prior injury",
+   "skin or eye conditions",
+   "cannot leave the job (H40)",
+   "not acclimatized (new workers)"
+  ],
+  "rules": [
+   "the table feeds the employer's duty to adapt the job; no screening role at hiring",
+   "every entry names a control the employer supplies; an entry with no control is incomplete",
+   "the worker holds the choice to disclose; a hazard line reads the same for every worker"
+  ],
+  "entries": "UNKNOWN until sourced"
+ },
+ "tolerance_band": {
+  "source": "owner, voice 2026-12-07 14:13",
+  "note": "people who can handle outside conditions have a wider band; 'that's not due to anything that they're special at ... that is just their makeup. And some people need more shelter ... But to say that being sheltered is the default and that anything outside of that is just taken for granted, then that part of the flexibility of those other human beings is not being accounted for as its skill. So obviously it's going to be utilized and misused and abused.'",
+  "record": "a wider band is drawn on by the work; the draw is recorded (hours beyond the sheltered band, per class) so it cannot be taken unrecorded; it is never a reason to push past the band. Values UNKNOWN"
+ },
+ "status_note": "WO-X21 adds NO_BODY_THRESHOLD to threshold_status. The original vocabulary (SOURCED / NC_CLAUDE_RECALL / UNKNOWN) cannot say 'the hazard is real and no standard sets a number', so it would force 36 rows to read as 'nobody has looked yet'. That is the same conflation W6 fixed in conflict_map. The checker in hazards.py rejects the new value - see break_the_checker.txt."
+}

@@ -250,8 +250,22 @@ these conditions')
         where these cold extremes and pockets always exist.' Cold air drains into low ground at night, so
         airports read warmer than the pockets [DERIVED]; Tower holds the MN record, -60 F (1996). The station
         table is a sample of the wrong places for this route: a selection bias, now named
-      owner: -50 F on her routes 'sometimes' [VOICE]; four airports, 0 days at -50 F. Not the same places (T2);
-        the cold-pocket stations and road-weather sensors are the next read (WO-X20)
+      owner: -50 F on her routes 'sometimes' [VOICE]. WO-X20 read the pocket stations (NOAA co-op, GHCN-Daily):
+        days at or below -50 F observed 1991-2020 [R, GPT; Grok on ACIS agrees for Tower and Embarrass]:
+          Tower 2S 7 · Embarrass 8 · Couderay 5 · Cotton 4 · Babbitt 2   (airports: 0)
+        records: Tower -60 F (1996-02-02) · Embarrass -57 · Cotton -56 (2019) · Couderay -55 · Babbitt -51 ·
+          Minong -51 (1972) · Nome -54 · Bettles -70 · Tok -71
+        the earlier 0 hid them: every one fell in a winter with a missing day, and the method kept only
+        complete winters (GPT found its own filter erased them). Rule now: report the complete-winter
+        statistic AND every observed extreme AND the missing-day count; a missing day never erases a cold one
+        the owner's report stands on the station record; Z2 closed toward her (place, then method)
+      the grid (NASA MERRA-2, Indus, the only source its sandbox could reach): 0 days at -50 F at every pocket;
+        station minus grid runs -5.5 F (Minong) to +27.5 F (Vanderbilt). A smooth product cannot resolve a
+        pocket in either direction; it is what a rule writer would reach for (Indus). Station > grid > dash
+      the dash reading: the outside-air sensor sits near the bumper, mirror or condenser; engine heat raises
+        it at idle; at key-on with a warm engine it shows the last stored value, then moves 1 F a minute above
+        19 mph (Ford, Mack service notes, via Indus). Error band at -40 F: NONE_FOUND. Wind chill is another
+        quantity: -40 F air in a 20 mph wind reads -74 F on the NWS chart (Indus)
       float route (owner, voice 13:35-13:36): 'you have to be prepared for all of the variables' - the next
         delivery can be any stop in the region (Grand Forks, Fargo, Marquette, Sault Ste Marie, the pockets),
         so the kit is sized to the worst place on any route that can be assigned, not to one route's worst
