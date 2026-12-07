@@ -252,6 +252,10 @@ these conditions')
         table is a sample of the wrong places for this route: a selection bias, now named
       owner: -50 F on her routes 'sometimes' [VOICE]; four airports, 0 days at -50 F. Not the same places (T2);
         the cold-pocket stations and road-weather sensors are the next read (WO-X20)
+      float route (owner, voice 13:35-13:36): 'you have to be prepared for all of the variables' - the next
+        delivery can be any stop in the region (Grand Forks, Fargo, Marquette, Sault Ste Marie, the pockets),
+        so the kit is sized to the worst place on any route that can be assigned, not to one route's worst
+        night [DERIVED]: the cost an average or an airport baseline hides
       two axes, not one (GPT): how rare the weather is, and whether ordinary gear can control the exposure;
         a frequent extreme can still need employer-paid gear
       the job's-own-exposure baseline read as rarity: the more routine the extreme, the less the employer owes;
