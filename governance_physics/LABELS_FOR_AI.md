@@ -31,7 +31,9 @@ legal (WTO SCM Agreement, Art. 1.1)   "a financial contribution by a government 
                                             collected (e.g. fiscal incentives such as tax credits)"
                                       (iii) "a government provides goods or services other than general
                                             infrastructure, or purchases goods"
-                                      (iv)  payments to a funding mechanism, or entrusting a private body
+                                      (iv)  "makes payments to a funding mechanism, or entrusts or directs a private body to carry out" one or
+                                            more of the functions in (i)-(iii) ("or directs" was dropped inside an
+                                            earlier paraphrase; Kimi, WO-X16)
                                       plus (a)(2): "any form of income or price support"
 what the legal definition leaves out  government PURCHASES OF SERVICES (not listed in (iii)); purchases of goods
                                       count only where a benefit is conferred (usually: paying more than

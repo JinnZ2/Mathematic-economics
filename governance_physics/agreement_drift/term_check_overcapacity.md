@@ -107,7 +107,7 @@ M1 sector utilization     capacity used below a normal threshold in one industry
                           below a certain 'normal' threshold")
 M2 domestic gap (macro)   "growth in domestic capacity that exceeds growth in domestic demand"
                           (Pettis, Carnegie, 2023-12-04); production above consumption by policy (Pettis,
-                          IMF F&D Sept 2025, as cited in USTR's 2026-11-13 report fn.136, per Kimi)
+                          IMF F&D Sept 2025, as cited in USTR's SECP 301 China report (Nov. 2026, announced 2026-11-25; Kimi corrected its own 11-13 reading, WO-X16: the only 11-13 string in the PDF is a p.81 event date) fn.136, per Kimi)
 M3 global need            capacity measured against world demand, e.g. solar (Sachs: "great capacity, but
                           not overcapacity", 2025)
 policy use                "used in policy/economic/geopolitical discussion ... in a much more undefined/

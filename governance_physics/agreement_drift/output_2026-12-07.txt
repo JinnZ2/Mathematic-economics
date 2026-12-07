@@ -1,12 +1,12 @@
 case: US-China trade order, first pass
 status: PROPOSED skeleton, 2026-12-07. Co-authored. CARRIED = Claude's or a fetch-tool summary's statement, not re-read at source; [NC] in a note = not checked. Rows nobody has filled stay UNKNOWN. Filled by WO-X13 returns and later orders.
 
-T1_dispute_appeals       OPEN (other side UNKNOWN)   US=DRIFTED/UNKNOWN[UNKNOWN]  China=UNKNOWN/UNKNOWN[UNKNOWN]
+T1_dispute_appeals       OPEN (other side UNKNOWN)   US=DRIFTED/UNKNOWN[CARRIED]  China=UNKNOWN/UNKNOWN[UNKNOWN]
 T2_accession_terms       OPEN                        US=UNKNOWN/UNKNOWN[UNKNOWN]  China=UNKNOWN/UNKNOWN[UNKNOWN]
 T3_export_buildup        NO_BASELINE                 US=UNKNOWN/UNKNOWN[UNKNOWN]  China=UNKNOWN/UNKNOWN[UNKNOWN]
 T4_sea_lanes_for_access  OPEN                        US=UNKNOWN/UNKNOWN[UNKNOWN]  China=UNKNOWN/UNKNOWN[UNKNOWN]
-T5_tariff_authority      ONE_SIDED                   US=DRIFTED/TERM_MEANING_SHIFTED[UNKNOWN]  China=NOT_A_PARTY/NOT_APPLICABLE[UNKNOWN]
-T6_overcapacity_term     NO_BASELINE + NOT_COMPARABLE  US=UNKNOWN/UNKNOWN[UNKNOWN]  China=UNKNOWN/UNKNOWN[UNKNOWN]
+T5_tariff_authority      ONE_SIDED                   US=DRIFTED/TERM_MEANING_SHIFTED[CARRIED]  China=NOT_A_PARTY/NOT_APPLICABLE[CARRIED]
+T6_overcapacity_term     NO_BASELINE + NOT_COMPARABLE  US=UNKNOWN/UNKNOWN[CARRIED]  China=UNKNOWN/UNKNOWN[CARRIED]
 
 excluded as NOT_COMPARABLE (parties mean different things by the term): 1
 

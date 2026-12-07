@@ -27,10 +27,12 @@ No verdict on any party; nothing is totalled.
 import json
 import sys
 
-SORTS = {"REAL_SCARCITY", "GOAL_CONFLICT", "MEASUREMENT_GAP", "LABEL_FOR_MEASUREMENT", "UNKNOWN"}
+SORTS = {"REAL_SCARCITY", "GOAL_CONFLICT", "MEASUREMENT_GAP", "LABEL_FOR_MEASUREMENT", "OTHER", "UNKNOWN"}
+# OTHER: a kind not in the list (basis must say what it is); UNKNOWN: not yet measured. Two different states (Kimi, WO-X16 W5)
 REFERENT = {"SAME", "DIFFERENT", "UNKNOWN"}
 STATUS = {"OBSERVED", "DERIVED", "PROPOSED", "CARRIED", "UNKNOWN"}
-MOTIVE_WORDS = ("intends", "intention", "deliberately", "on purpose", "wants to harm", "scheme", "plot")
+MOTIVE_WORDS = ("intend", "intention", "deliberate", "on purpose", "wants to harm", "scheme", "plot", "orchestrat",
+                "campaign to", "in order to harm", "designed to hurt")   # stems; scanned in title, claims and bases (Kimi, WO-X16 B4)
 
 
 def _unk(v):
@@ -52,7 +54,14 @@ def check(case):
         names = [r.get("party") for r in c.get("claims", [])]
         if sorted(names) != sorted(parties):
             errs.append(f"{cid}: claims for {sorted(names)} but parties are {sorted(parties)} (one per party, exactly)")
+        text = (str(c.get("stated_as", "")) + " " + " ".join(str(r.get("claim", "")) for r in c.get("claims", []))).lower()
+        hit = [w for w in MOTIVE_WORDS if w in text]
+        if hit:
+            errs.append(f"{cid}: the contention or a claim states a motive {hit}; quote it as a party's claim with a source, "
+                        "or restate the fact (Kimi, WO-X16 B4)")
         for t in c.get("scope", []):
+            if _unk(t.get("term")):
+                errs.append(f"{cid}: a scope row has no term (Kimi, WO-X16 B2)")
             if t.get("referent") not in REFERENT:
                 errs.append(f"{cid}: scope term {t.get('term')!r} referent {t.get('referent')!r} not in {sorted(REFERENT)}")
         for p in c.get("physical", []):
@@ -121,7 +130,7 @@ def render(case):
     for c in case["contentions"]:
         lines.append(f"{c['id']}  {c['stated_as']}")
         lines.append("    sort: " + " + ".join(f"{s['kind']} [{s['status']}]" for s in c["sort"]))
-        refs = ", ".join(f"{t['term']}={t['referent']}" for t in c["scope"]) or "none recorded"
+        refs = ", ".join(f"{t.get('term', '?')}={t.get('referent', '?')}" for t in c["scope"]) or "none recorded"
         lines.append(f"    scope: {refs}")
         known = sum(1 for p in c["physical"] if not _unk(p.get("value")))
         lines.append(f"    physical rows: {len(c['physical'])} ({known} with a value)")
