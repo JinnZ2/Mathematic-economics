@@ -120,7 +120,8 @@ ERCOT, February 2021 [CARRIED: Kimi WO-X22 G4, Doss-Gollin 2021; one family]
   extreme winter planning figure 67,208 MW vs 76,819 MW ESTIMATED no-shed demand (not load served; GPT WO-X24);
   1989 more severe by local temperature or estimated heating demand per capita, not at every station; deaths "at
   least 111" (June report) and 246 (Texas DSHS, as of Oct 27, certifier records, direct, indirect and possible):
-  an earlier and a later count by different methods (T3, GPT), both kept
+  an earlier and a later count by different methods (T3, GPT), both kept; a third frame: excess-death estimate
+  426-978 (BuzzFeed; Kimi). 111+ was the Texas Tribune count carried by Doss-Gollin
 Edenville / Sanford dams, Michigan, 2020 [CARRIED: GPT WO-X23 G4, independent forensic team final report p S-6]
   a 25-50 yr rainfall produced a 100-200 yr flood (35% runoff vs 12% in 1986); the embankment failed by static
   liquefaction at a section not analysed: two sections evaluated on a ~6,000 ft embankment. Sanford downstream then
@@ -130,7 +131,10 @@ the cold tail itself [R: Indus, GPT WO-X24 C1]
   absolute level: annual minimum and 2nd percentile warm 1.2-1.5x the DJF mean (medians, 31 stations); relative to
   the mean (spread): less. Near-zero point estimates at several stations (Intl Falls, Grand Forks AP, Hibbing), 
   negative at two short records. 19 of 31 positive, 12 negative on GPT's relative measure. One regional number would
-  hide which places carry which trend. T5 OPEN: level or spread
+  hide which places carry which trend. Indus: T5 (level or spread); Kimi WO-X24 C1: dissolved, no station changes
+  sign once the statistic is fixed (shape: sig+ at 5, sig- at 2; level: sig+ at 10; Intl Falls exactly flat, Tower
+  level +2.47 sig). Sorted (G8): two propositions, each with its own truth; what is left is which one a design rule
+  names, a choice, not a disagreement about the data
 the completeness filter [CARRIED: Kimi WO-X22 C]
   a "complete winters only" rule CAN remove the record winters (it did at Tower, Embarrass, Cotton); an averaging rule
   applied to time. Keep observed extremes regardless of a year's fit eligibility (GPT)
@@ -145,12 +149,15 @@ Outside engineering: the sheltered station in people [Aisha WO-X24 candidates; p
                    documentation, not automatic [C, GPT]
   trial enrolment  FDA Drug Trials Snapshots 2020: 8% Black, 75% White, 6% Asian, 11% Hispanic, 32,000 participants,
                    53 approvals [C]; that cohort only; the site-location mechanism UNSOURCED
-  home language    King v. Ann Arbor, 473 F.Supp. 1371, 1382-83 (E.D. Mich. 1979), under 20 USC 1703(f): failure to
+  home language    King v. Ann Arbor, 473 F.Supp. 1371, 1382-83 (E.D. Mich. 1979; liability 1978-12-29, remedy 1979;
+                   counsel Gabe Kaimowitz, Michigan Legal Services, not "Gabrielle Kurz": Kimi), 20 USC 1703(f): failure to
                    account for the home language in teaching standard English reading can be a barrier [C]; the
                    court required appropriate action, not one program
   housing          FHA Underwriting Manual 1938 para 937 [C, GPT]: neighbourhood racial composition and "change in
                    occupancy" treated as negative risk in valuation: a group-level rule applied to each property; a
-                   rule, not a fitted average
+                   rule, not a fitted average. Louis v. SafeRent (D. Mass.) [C, Kimi]: a tenant score built on average
+                   lease performance applied to voucher holders whose rent is ~73% publicly paid; motion to dismiss
+                   denied 2023; settled 2024-11-20 (~$2.275M, product changes): settled, not adjudicated
   shape            the instrument or the sample sits where measuring is easy, and the result is applied to everyone
 ```
 

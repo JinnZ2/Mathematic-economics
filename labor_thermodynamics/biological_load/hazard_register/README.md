@@ -66,6 +66,12 @@ third read     WO-X24, GPT and Indus (each [C] for its rows; proposals, file une
                non-professional responder (Grok, GPT, Indus); OSHA 1910.151(b) "near proximity" duty on the
                employer; bloodborne standard excludes unanticipated Good Samaritan acts; USFA: "Do not try to fight
                the fire yourself" (public guidance). Next: apply the splits and states in hazards.json, then a read
+Kimi third read (WO-X24 D): H2 the NWS chart has three frostbite bands (30 / 10 / 5 min), Indus's 15-min band
+               is wrong (G7; GPT the same); H31, H32, H39 carried SOURCED_NUMBER against their own NONE_FOUND text:
+               UNKNOWN, scoped; H51 UNKNOWN (NFPA 1710 / 1720 are deployment standards for departments, rural
+               volunteer <= 14 min; Good Samaritan laws shield liability; no lay-responder body threshold) vs
+               Indus LEGAL_NO_NUMBER: OPEN. Splits: H11 and H27 split by all three; H8 split (GPT, Indus) vs one
+               row (Kimi: same mechanism, route, control): OPEN
 tolerance      cold tolerance varies by about 10 F in shivering onset and 8-fold in onset time in healthy groups
                (Indus); no heat-side distribution found
 ```
