@@ -231,7 +231,8 @@ def main():
         print(f"  {lpd} L/day over {DAYS*24} h in the box: {lpd*DAYS:.1f} L carried in and back out")
     d_net, d_lat = load(22, 0.98, A_SHELL[1])
     print(f"  moisture brought in by ventilation: summer day {load(33, 0.60, A_SHELL[1], SOLAR_W)[1]:.0f} W; dawn at 98% RH"
-          f" {d_lat:.0f} W, which is most of the dawn's {abs(d_net):.0f} W cooling need")
+          f" {d_lat:.0f} W, against a net cooling need of {abs(d_net):.0f} W (air cooler than 24 C offsets the rest):"
+          " at dawn the load is mostly water, not heat")
     print("  the person's own moisture (breath, sweat) is not in it (Indus, GPT WO-X16)")
     print("\nNOT MODELLED: wind; a running reefer next to the sleeper; outdoor hours during pre-trip, fuelling and")
     print("unloading (UNKNOWN); the desk worker's commute exposure (taken as 2 h/week, [NC]); real cab geometry and U.")

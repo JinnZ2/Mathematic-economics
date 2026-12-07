@@ -114,7 +114,7 @@ WHEN NOTHING AROUND THE TRUCK WORKS (owner, voice 2026-12-07 09:58)
 WATER AND AIR
   2.5 L/day over 120 h in the box: 12.5 L carried in and back out
   3.0 L/day over 120 h in the box: 15.0 L carried in and back out
-  moisture brought in by ventilation: summer day 75 W; dawn at 98% RH 54 W, which is most of the dawn's 46 W cooling need
+  moisture brought in by ventilation: summer day 75 W; dawn at 98% RH 54 W, against a net cooling need of 46 W (air cooler than 24 C offsets the rest): at dawn the load is mostly water, not heat
   the person's own moisture (breath, sweat) is not in it (Indus, GPT WO-X16)
 
 NOT MODELLED: wind; a running reefer next to the sleeper; outdoor hours during pre-trip, fuelling and
