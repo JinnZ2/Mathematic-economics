@@ -48,8 +48,9 @@ functional definition (owner)         any movement of pooled public money (taxes
                                       2026-12-07: defense money comes from the people, "and yet they have no say
                                       over where their money goes ... that in and of itself would be a state
                                       appropriated"
-where the gap matters                 a government purchase of goods at a market price confers no benefit under
-                                      Art. 1.1(b), so that purchase alone is not a "subsidy" in law; a separate
+where the gap matters                 a government purchase of goods confers a benefit, in the usual reading, only
+                                      when it pays more than adequate remuneration (Art. 14(d), not re-read
+                                      here), so a purchase at a market price alone is not a "subsidy" in law; a separate
                                       contribution in the same program (a below-market loan, a guarantee) is
                                       judged on its own (GPT, WO-X17: the earlier blanket line overreached), and
                                       purchases of services are not in (iii). Procurement can still build whole
