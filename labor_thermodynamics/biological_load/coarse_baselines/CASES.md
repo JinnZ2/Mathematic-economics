@@ -120,3 +120,22 @@ Outside engineering: the sheltered station in people [Aisha WO-X24, all NC, cand
   King v. Ann Arbor (1979) on home language. Same shape: the instrument or the sample sits where measuring is easy,
   and the result is applied to everyone
 ```
+
+## Absorbed cost: when prevention works, the record shows nothing (2026-12-07)
+
+```text
+owner [OBSERVED, voice 16:00]   "I have never missed a delivery ... I deliver in all of these things on time. So that
+                                is the result of the way that I prepare for every single outlook of every single
+                                case." And: "when you are prepared for these kind of things, nothing does show up in
+                                the records."
+reading [DERIVED]               an on-time record is read as "the routes are fine". The loss was paid in advance, by
+                                the worker's kit, planning, body and judgment, so it never reaches a record. A clean
+                                outcome column is not evidence of a low hazard; it can be evidence of an absorbed
+                                one. Same shape as the airport: the record is taken where the cost does not land
+named elsewhere [NC, Claude's   "John Henryism" (Sherman James): high-effort coping that beats the odds, with the
+ recall]                        cost appearing later in the body (blood pressure); "weathering" (Arline Geronimus):
+                                sustained load wearing bodies down while other records look normal. Both documented
+                                in Black communities in the US; primary texts to read (WO-X24-AISHA-C, next order)
+to measure                      per-stop: what the worker's preparation absorbed (gear, heat, hours, rescues), dated;
+                                the stake tool's error_borne_by = WORKER, with no record that reaches the decider
+```
