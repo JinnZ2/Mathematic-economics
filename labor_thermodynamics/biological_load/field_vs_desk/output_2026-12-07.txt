@@ -266,6 +266,9 @@ these conditions')
     selection on bad days  dedicated: none beyond the route
                            float:     positive: the open routes are the bad-weather routes [owner VOICE; rate UNKNOWN]
     to measure: call-off rate by weather (cold, snow, wind) and which drivers fill those routes: UNKNOWN
+    scope of the first-hand rows: the owner's experience is float driving (voice 13:39: 'what it's like to have a
+    regular route, I don't know ... I don't have a dedicated route'). Every owner-sourced row in this file is a
+    FLOAT record; the dedicated column is Claude's construction, PROPOSED, not from her experience
       two axes, not one (GPT): how rare the weather is, and whether ordinary gear can control the exposure;
         a frequent extreme can still need employer-paid gear
       the job's-own-exposure baseline read as rarity: the more routine the extreme, the less the employer owes;
