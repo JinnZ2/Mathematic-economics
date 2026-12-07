@@ -72,6 +72,11 @@ port dwell (median days)    2022: US 5.1, China 3.7 · 2024: US 3.4, China 4.0. 
                             window, so neither reading ranks either side
 ```
 
+coverage (Indus, WO-X14)    the fields are now on one scale; the coverage is not: 4 US nodes, 1 China, 1 EU,
+                            1 aggregate partner node, 1 multilateral; and fixes 1-3 mostly name US offices.
+                            The map shows US machinery in more detail because more of it was read, not because
+                            the stops are there. Equal coverage before any side is compared
+
 ## Gaps (kept as slots)
 
 57 partners (3 to 6 read); the inclusions process status (sources conflict); what became of the 17,064 pending
@@ -105,6 +110,9 @@ WO-X14 (GPT, first return of the reread): track 2 is 14 of 16, not finished ("bo
 applying of Indus's finding); the 06-02 / 06-05 conflict resolved as determination and publication; EU 18
 months removed, anti-dumping 14 and anti-subsidy 13; Section 122 a scheduled end, not a measured delay; MOFCOM
 counts "not located", not "never published"; dwell readings are two samples, not a trend; Canada, Japan and UK
-rows still to carry with their own locators. Kimi, Indus and Grok WO-X14 returns pending.
+rows still to carry with their own locators.
+WO-X14 (Indus, Grok): Indus agrees EU 18 is wrong and withdraws it; the Appellate Body dates resolve in shape (WTO
+annual report: in 2019 "no Division of the Appellate Body could be established to hear the appeal", WT/DS436/22);
+Indus names the coverage imbalance above; Grok confirms its own WO-X13 values applied as meant. Kimi pending.
 
 Claude's error, recorded: the order pinned a JinnZ2 head (4c2ffca) that did not contain the order itself.
