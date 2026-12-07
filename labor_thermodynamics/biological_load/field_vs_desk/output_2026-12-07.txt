@@ -1,5 +1,5 @@
 ASSUMPTIONS
-  shell 18/21/24 m2, U 3.0 W/m2K, vent 9.0 m3/h, hold 18 C winter / 24 C 50% summer, sun 600 W [NC]
+  shell 18/21/24 m2, U 3.0 W/m2K, vent 9.0 m3/h, setpoints 18 C heat / 24 C cool (outdoor no-load band about 16-22 C with the body's 125 W; RH not controlled inside it), sun 600 W summer days only [NC]
   body 125 W awake-light-work, 80 W at rest | office 50-100 W/m2 x 15 m2/person [NC]
   year: CONSTRUCTED season profile (hours, weeks), not station normals; replace for a real route
 
@@ -20,7 +20,8 @@ THE YEAR, BY SEASON (mid shell area)    + = heat to add, - = heat to remove
 
 THE DESK, SAME UNITS
   1,560-3,120 kWh/yr per occupant at design load all 2080 h (an upper bound: buildings run below design most hours)
-  who pays: desk -> the building's bill; cab -> fuel bought for the truck, or the body when it is not run
+  who pays: desk -> the building's bill; cab -> fuel bought for the truck; when it is not run the deficit is
+  unsupplied and the person bears the exposure (the body does not pay it: Indus, WO-X18)
 
 THE BODY'S SHARE, WHEN THE HEAT IS NOT RUN
   deep winter  -50..-20 F     body covers  3.6% of the cab's gross loss; asleep (80 W) needs about  9.9 clo
@@ -90,6 +91,11 @@ THE SENSOR ACCOUNT: gating sensors in series (owner, voice 2026-12-07 09:54)
   the chance of STARTING by r, so the chance of a stopped state, 1 - r^N, grows (GPT, WO-X17: it is the start
   probability that multiplies, not the failure); fully shared-cause gates would not compound. Who carries the
   stopped state is the driver, not the sensor's designer
+  DEF in cold [CARRIED, Indus and GPT, WO-X18]: DEF freezes near -12 C and the SCR system is designed to freeze
+  and thaw, its tank heated by engine coolant (NHTSA TSB MC-10175592); level monitors do not run below 4 C, and
+  ice or crystals set false low-level codes as the tank thaws (Stellantis TSB 18-034-21); a failed quality
+  sensor can derate the engine until the truck is undrivable (CARB field evaluation 2020: one no-start at
+  1,570 miles, DEF heater code). A failure or no-start RATE by ambient temperature: NONE_FOUND (all three)
   desk equivalent: a failed office sensor means a service ticket in a heated building
 
   heater hours: each hour run is an hour off its service interval (500 h = about 4 weeks at 120 h/week)
@@ -113,12 +119,19 @@ has insulation ... that's great, but the physics of it still doesn't change')
   glass, doors and seams near U 0.1 is known here [NC: not a proof that none can exist]; heat-recovery
   ventilation would shrink the vent term (GPT, WO-X16 A2e). Insulation lowers the bill; it does not remove
   the need for bought heat
+  heat recovery [CARRIED, Indus WO-X18: Aalto University thesis 2022, measured on a Scania R20H cab in a climate
+  chamber]: exhaust ventilation was 7-42% of heat loss; an air-to-air recovery unit cut heating load 20-53%, with
+  1.7-3.3x the electrical draw. No OEM fitting found (GPT, Grok, Indus). On this model, sensible effectiveness
+    eta 0.3: crossover awake -39 C, asleep -18 C [DERIVED; ignores fan power, frost, shell]
+    eta 0.5: crossover awake -62 C, asleep -33 C [DERIVED; ignores fan power, frost, shell]
 
 WHEN NOTHING AROUND THE TRUCK WORKS (owner, voice 2026-12-07 09:58)
   'when I'm delivering to these areas, there's nobody that's going to come and save me ... if they are coming
   to save me, they're going to be five days ... only certain people can come and help you if you have a tire
   blowout' 
-  time until help          UNKNOWN per route; owner reports up to 5 days. At -35 C the cab still needs
+  time until help          UNKNOWN per route; owner: help 'going to be five days' on these routes (voice,
+                           09:58); the five-day work stretch (12:01) is a different quantity (GPT, WO-X18).
+                           For a five-day wait at -35 C the cab still needs
                            3.4 kW net: 406 kWh over 5 days. The body cannot supply it:
                            at 80 W it makes about 10 kWh in 120 h; asleep the net is 411 kWh (one basis per line, GPT WO-X17); the rest comes from fuel on
                            board, or is not supplied and the cab and the person cool (GPT, WO-X16 A2f)
@@ -126,7 +139,8 @@ WHEN NOTHING AROUND THE TRUCK WORKS (owner, voice 2026-12-07 09:58)
                            cost with no line on any bill (VOID, never zero)
   the downstream chain     freight that cannot reach a rural stop -> the people there are not supplied ->
                            the mine, the mill, the timber and farm operations, their repair and their software
-                           lose the people who run them. Which raw materials come from the areas served:
+                           can lose the people who run them, depending on stock cover, substitutes and time
+                           (GPT, WO-X18: conditional, not certain). Which raw materials come from the areas served:
                            UNKNOWN in this file; the question to ask of every supply-chain account is
                            whether any of its inputs come from rural areas, and if yes, whether the rural
                            delivery leg is in it
@@ -143,15 +157,26 @@ these conditions')
                        a parking place that fits the truck, and the engine OFF while inside. Engine off =
                        one more cool-down and one more start, which belong in the reliability and sensor
                        accounts above (each start is a draw on r^N) [DERIVED]; shower: paid, price UNKNOWN
-  captive pricing      the set of places a tractor-trailer can enter and park is a physical subset of the
-                       places a car can [DERIVED from vehicle size]; inside that subset the price is taken,
-                       not chosen (owner, first-hand). Price gap against car-accessible stores: UNKNOWN
-  desk, same scale     food from home or any store in reach by car; a kitchen; a shower at home, unpriced;
+  few alternatives     owner, first-hand: 'you're a captive audience. You can't fit at places that cars can.'
+                       Vehicle size excludes most car-sized lots [DERIVED]; truck-only spaces also exist that a
+                       car cannot use, so it is not a strict subset (GPT, Indus, WO-X18). Few alternatives is
+                       sourced; how far prices sit above car-accessible stores is not (the line said 'price is
+                       taken', a market claim beyond the source: GPT, Indus)
+    prices [CARRIED, Indus]  one 2013 journalist's basket, one truck stop vs one Walmart: ketchup 2.49 vs 0.87,
+                       bar soap 1.29 vs 0.53, peanut butter 4.69 vs 2.99, milk 4.29 vs 3.99, an apple 0.69 vs
+                       0.99 USD. n = 1, 2013: a sample, not a measured gap. NATSO driver survey: perceived
+                       higher prices for some categories (GPT). Matched current basket: NONE_FOUND
+    parking [CARRIED, FHWA Jason's Law, 2014 data; GPT and Indus read the same table]  spaces per mile of NHS:
+                       MN 0.75 (4,266), WI 1.22 (7,813), MI 1.11 (7,392); rural and urban together; a
+                       rural-route count: NONE_FOUND
+  desk, same scale     food from home or a store in reach (by car, transit or foot, hours and access vary);
+                       a kitchen; a shower at home, not billed per use, but its water, energy and time are
+                       paid elsewhere (GPT, WO-X18);
                        no engine to cool or restart. Desk-side food cost: UNKNOWN
   who supplies         owner, voice 12:02: 'whatever kind of items I need for homeostasis in these conditions,
   homeostasis          I have to provide. I have to provide everything.' Rows (supplier: field | desk):
                        food, drink: worker | worker, with stores in reach; cold-rated clothing and bedding:
-                       worker | building heat; hygiene, shower: worker, paid | building restroom, home shower;
+                       worker | home bedding, building heat at work; hygiene, shower: worker, paid | building restroom, home shower;
                        medicine, first aid: worker | worker, with a pharmacy in reach; water: worker | the
                        building's tap. Cab heat and the truck: carrier's equipment, run by the worker.
                        owner, voice 12:03: 'basically, it's like expedition gear ... in any kind of
@@ -169,10 +194,24 @@ these conditions')
     why the swap [DERIVED]  sweat held in a base layer lowers its insulation; asleep, the body makes about 80 W
                        (above), so a wet layer at night draws on the smallest heat budget of the day
     count               at least two base layers in rotation; mass, cost, wear and replacement: UNKNOWN
-    who pays [CARRIED, 29 CFR 1910.132(h)(4)(iii)]  the employer 'is not required to pay for ... ordinary
-                       clothing ... used solely for protection from weather, such as winter coats, jackets,
-                       gloves, parkas, rubber boots, hats'. Whether furs, six layers and mukluks rated for
-                       -50 F are 'ordinary' under that line: UNKNOWN [NC: preamble, interpretations not read]
+    who pays [29 CFR 1910.132(h)(4)(iii)]  the employer 'is not required to pay for ... ordinary clothing ...
+                       used solely for protection from weather, such as winter coats, jackets, gloves,
+                       parkas'. The 2007 final rule preamble (72 FR, 2007-11-15), as read by GPT and Indus,
+                       repeated in OSHA directive CPL 02-01-050 (2011): 'In the rare case that ordinary weather
+                       gear is not sufficient to protect the employee, and special equipment or extraordinary
+                       clothing is needed to protect the employee from unusually severe weather conditions,
+                       the employer is required to pay for such protection.' Clothing for artificial extreme
+                       cold (freezers) is outside the weather exception. 1910.132(h)(6): an employee may not be
+                       required to provide or pay for PPE outside the listed exceptions (Indus). Claude fetched
+                       the OSHA page and confirmed the passage's opening and close [C].
+    so                  the earlier 'UNKNOWN' is answered against this file's first framing: extraordinary
+                       cold-weather gear is the employer's cost under the rule. Open, narrower: whether -50 F on
+                       these routes is 'unusually severe' or the ordinary winter there; whether the gear is
+                       needed beyond ordinary weather gear; employer status (an owner-operator is their own
+                       employer). Grok read the rule as leaving outdoor extreme cold under the exception; it
+                       read the rule and secondary pages, not the preamble (triage T4, WO-X18)
+    reefer             cold from a refrigerated trailer the worker loads or enters is artificial cold, the
+                       freezer case; whether that applies to a given task: UNKNOWN [DERIVED from the preamble]
     desk, same scale    a winter coat for the walk from the car; the building holds the rest
                        Desk-side rows: Claude, PROPOSED; values and costs on both sides: UNKNOWN
   billed to            worker, unless the carrier reimburses: per carrier, UNKNOWN; an unreimbursed meal or
