@@ -36,7 +36,8 @@ READ_DEPTH = {"PRIMARY_TEXT", "CARRIED", "NC", "UNKNOWN"}
 
 
 def _no_source(v):
-    return v in (None, "") or str(v).strip().upper().startswith("UNKNOWN")
+    """empty, whitespace, or UNKNOWN counts as no source (whitespace bypass: GPT, WO-X16 B-new1)"""
+    return v is None or str(v).strip() == "" or str(v).strip().upper().startswith("UNKNOWN")
 
 
 def check(case):
@@ -108,7 +109,9 @@ def check(case):
         drifted = [p for p in parties if rows.get(p, {}).get("drift") == "DRIFTED"]
         mutual = len(drifted) >= 2 and all(rows[p].get("cause") == "REACTION_TO_OTHER" for p in drifted)
         unknown = [p for p in members if rows.get(p, {}).get("drift", "UNKNOWN") == "UNKNOWN"]
-        if no_baseline:
+        if not members:
+            kind = "NO_MEMBERS"   # every party NOT_A_PARTY: nothing to score (GPT, WO-X16)
+        elif no_baseline:
             # nothing agreed is known, so nothing to drift from (Indus, WO-X14 D3); both reasons shown
             kind = "NO_BASELINE + NOT_COMPARABLE" if ref == "DIFFERENT" else "NO_BASELINE"
         elif ref == "DIFFERENT":
@@ -129,6 +132,7 @@ def check(case):
             kind = "HELD"
         report.append({"term": tid, "kind": kind, "referent": ref,
                        "power": {p: rows.get(p, {}).get("power_to_hold", "UNKNOWN") for p in parties},
+                       "depth": {p: rows.get(p, {}).get("read_depth", "UNKNOWN") for p in parties},
                        "rows": {p: (rows.get(p, {}).get("drift"), rows.get(p, {}).get("cause"))
                                 for p in parties}})
     return errs, report
@@ -138,7 +142,7 @@ def render(case, report):
     out = [f"case: {case.get('case')}", f"status: {case.get('status')}", ""]
     w = max([len(r["term"]) for r in report] + [4])
     for r in report:
-        cells = "  ".join(f"{p}={d}/{c}" for p, (d, c) in r["rows"].items())
+        cells = "  ".join(f"{p}={d}/{c}[{r['depth'][p]}]" for p, (d, c) in r["rows"].items())
         out.append(f"{r['term']:<{w}}  {r['kind']:<26}  {cells}")
         if r["kind"] in ("CROSSING", "MUTUAL_REACTION"):
             out.append(" " * (w + 2) + "power to hold: " + "  ".join(f"{p}={v}" for p, v in r["power"].items())

@@ -82,6 +82,16 @@ class Drift(unittest.TestCase):
         c["terms"][0]["rows"][0]["status"] = "PRIMARY_TEXT"
         self.assertTrue(any("put it in read_depth" in e for e in drift.check(c)[0]))       # Kimi B3
 
+    def test_wo_x16(self):
+        c = copy.deepcopy(CASE); t = c["terms"][0]; t["referent"] = "SAME"
+        for r in t["rows"]:
+            r.update(drift="DRIFTED", cause="UNKNOWN", source=" ", measure=" ", read_depth="PRIMARY_TEXT")
+        self.assertTrue(drift.check(c)[0])                                   # whitespace bypass refused
+        c = copy.deepcopy(CASE); t = c["terms"][1]
+        for r in t["rows"]:
+            r.update(drift="NOT_A_PARTY", cause="NOT_APPLICABLE", source="x", status="DERIVED")
+        self.assertEqual(drift.check(c)[1][1]["kind"], "NO_MEMBERS")
+
     def test_bad_cause_refused(self):
         c = copy.deepcopy(CASE); c["terms"][0]["rows"][0]["cause"] = "BLAME"
         self.assertTrue(drift.check(c)[0])
