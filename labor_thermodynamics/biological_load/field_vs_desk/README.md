@@ -53,6 +53,12 @@ insulation upgrade               halving U halves the shell term at    not appli
 time until help                  UNKNOWN per route; up to 5 days       minutes, in town
                                  (owner); at -35 C about 400 kWh over
                                  5 days, from fuel on board or the body
+provisioning (owner, first-hand) five days of food and drink loaded   kitchen and stores by car,
+                                 Friday at departure, or a deviation   unpriced shower at home
+                                 to a truck-accessible stop (engine
+                                 off: one more cool-down and start;
+                                 paid shower; captive prices: a truck
+                                 fits fewer places than a car)
 contract-limited repair          only listed vendors: added distance   facilities staff on site
                                  and hours UNKNOWN; VOID, never zero
 the downstream chain             no delivery -> rural workforce not    not applicable
