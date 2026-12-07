@@ -1,0 +1,472 @@
+{
+ "written_by": "written by: Indus (Sarvam) · WO-X22 · 2026-12-08",
+ "rule": "one row per hazard; state from the 5-state vocabulary; both source files' evidence kept",
+ "vocabulary": [
+  "SOURCED_NUMBER",
+  "SOURCED_BAND",
+  "LEGAL_NO_NUMBER",
+  "NO_BODY_THRESHOLD",
+  "UNKNOWN"
+ ],
+ "rows": [
+  {
+   "id": "H1",
+   "gpt_status": "SOURCED",
+   "gpt_source": "“mild at 35 to 32°C” — WMS 2019, Field Assessment, https://doi.org/10.1016/j.wem.2019.10.002",
+   "indus_status": "UNKNOWN",
+   "indus_source": "STANDARD EXISTS, NOT FETCHED: clinical definition of hypothermia (core below 35 C) - a WHO/ICD locator was not fetched this order",
+   "state": "SOURCED_NUMBER",
+   "reason": "both sourced; GPT's WMS 2019 band (35-32-28 C) is fuller than the clinical line alone"
+  },
+  {
+   "id": "H2",
+   "gpt_status": "SOURCED",
+   "gpt_source": "“30, 10 and 5 minutes” — NWS, Wind Chill Chart, https://www.weather.gov/fsd/winter_preparedness",
+   "indus_status": "SOURCED",
+   "indus_source": "NWS Wind Chill Chart: 'If the temperature is 0F and the wind is blowing at 15 mph, the wind chill is -19F. At this wind chill temperature, exposed skin can freeze in 30 minutes.' Frostbite times 30 / 15 / 10 / 5 minutes are printed on the chart. https://www.weather.gov/safety/cold-wind-chill-chart",
+   "state": "SOURCED_BAND",
+   "reason": "both sourced; the chart's frostbite bands. GPT reads '30, 10 and 5 minutes', Indus '30, 15, 10 and 5' - the published chart shows 30/15/10/5, so GPT's middle band is missing 15"
+  },
+  {
+   "id": "H3",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“Work/Warm-up Schedule for a Four-Hour Shift” — FAA order VS 3900.82 Table C-1 https://www.faa.gov/documentLibrary/media/Order/VS_3900.82.pdf#page=21 ; EPA adapted ACGIH table https://www.epa.gov/system/files/documents/2023-04/Health%20%20Safety%20Plan%20EPTD%2020230330.pdf#page=196",
+   "indus_status": "SOURCED",
+   "indus_source": "ACGIH TLVs, reproduced by OSHA: 'Adapted from ACGIH 2012 TLVs' https://www.osha.gov/sites/default/files/windchill_table.pdf and on OSHA's winter weather page https://obis.osha.gov/dts/weather/winter_weather/windchill.html",
+   "state": "SOURCED_BAND",
+   "reason": "GPT marked UNKNOWN while quoting the FAA order's Work/Warm-up Schedule; Indus sourced the ACGIH table via OSHA. A schedule is a band and it is sourced, so SOURCED_BAND"
+  },
+  {
+   "id": "H4",
+   "gpt_status": "SOURCED",
+   "gpt_source": "“diagnostic threshold of 40°C” — WMS heat illness 2024 Temperature Measurement https://journals.sagepub.com/doi/full/10.1177/10806032241227924 ; NIOSH 2016-106 PDF p133 https://www.cdc.gov/niosh/docs/2016-106/pdfs/2016-106.pdf#page=133",
+   "indus_status": "UNKNOWN",
+   "indus_source": "STANDARD EXISTS, NOT FETCHED: heat strain and heat stroke core-temperature lines (38 C sustained, 40 C with symptoms) - clinical, locator not fetched",
+   "state": "SOURCED_NUMBER",
+   "reason": "GPT sourced 40 C from WMS 2024; the 38 C strain line is still clinical and not in an occupational standard"
+  },
+  {
+   "id": "H5",
+   "gpt_status": "SOURCED",
+   "gpt_source": "“RAL [°C-WBGT] = 59.9 − 14.1 log₁₀ M [W]” — NIOSH 2016-106 p93, PDF p125–126 https://www.cdc.gov/niosh/docs/2016-106/pdfs/2016-106.pdf#page=125",
+   "indus_status": "SOURCED",
+   "indus_source": "NIOSH Publication 2016-106, Criteria for a Recommended Standard: Occupational Exposure to Heat and Hot Environments, section 8.1 and Figures 8-1/8-2: RAL [C-WBGT] = 59.9 - 14.1 log10 M[W]; REL [C-WBGT] = 56.7 - 11.5 log10 M[W]. https://www.cdc.gov/niosh/docs/2016-106/pdfs/2016-106.pdf",
+   "state": "SOURCED_BAND",
+   "reason": "both sourced, same equations, same page of NIOSH 2016-106"
+  },
+  {
+   "id": "H6",
+   "gpt_status": "SOURCED",
+   "gpt_source": "“1.5% to 2% of body weight” — NIOSH 2016-106 ch9 PDF p150 https://www.cdc.gov/niosh/docs/2016-106/pdfs/2016-106.pdf#page=150",
+   "indus_status": "UNKNOWN",
+   "indus_source": "STANDARD EXISTS, NOT FETCHED: 2% body-mass water deficit - ACSM/NIOSH position stands exist, not fetched",
+   "state": "SOURCED_NUMBER",
+   "reason": "GPT sourced 1.5-2% body weight (NIOSH 2016-106 ch9); Indus had it UNKNOWN"
+  },
+  {
+   "id": "H7",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“range: 539–948 kJ” — Human cold exposure with shivering, https://doi.org/10.1152/japplphysiol.00642.2020 Results",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: a sustained energy deficit is real, but no standard sets a kcal/day line; it depends on body mass, work and duration",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "no standard sets a kcal/day deficit; GPT's energy-balance citation measures expenditure, not a threshold"
+  },
+  {
+   "id": "H8",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“Eye Irritation Category 2A” — ES Deicing brine SDS §2 https://www.esdeicing.com/wp-content/uploads/2022/01/Salt-Brine-SDS.pdf ; Northern Salt liquid SDS §2 https://northernsalt.com/wp-content/uploads/2021/01/Ignite-SDS-Liquid.pdf",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: threshold is per product, set by each SDS; there is no category-level number",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "per-product SDS; a category-level number does not exist, and one SDS's Category 2A is one product"
+  },
+  {
+   "id": "H9",
+   "gpt_status": "SOURCED",
+   "gpt_source": "“carcinogenic to humans (Group 1)” — IARC decision 12 June 2012 https://www.iarc.who.int/media-centre-iarc-news-58/",
+   "indus_status": "UNKNOWN",
+   "indus_source": "STANDARD EXISTS, NOT FETCHED: diesel engine exhaust, IARC Group 1 (2012), Monograph 105 - not fetched",
+   "state": "SOURCED_NUMBER",
+   "reason": "both: IARC Group 1. Not a dose threshold - a classification - but it is a sourced state, and the class is what matters"
+  },
+  {
+   "id": "H10",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“Mineral oils, untreated and mildly treated” — IARC working group list https://publications.iarc.fr/_publications/media/download/6357/d2f48b2706910a463799dc821a0044b15f20aa60.pdf#page=66",
+   "indus_status": "UNKNOWN",
+   "indus_source": "STANDARD EXISTS, NOT FETCHED: untreated and mildly treated mineral oils, IARC Group 1 - not fetched",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "IARC classification exists for the substance group, not a body threshold; GPT kept it UNKNOWN, which is also defensible"
+  },
+  {
+   "id": "H11",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“Ethylene Glycol 50-50” — Graco SDS MSD130 §1 https://www.graco.com/content/dam/graco/tech_documents/msds/MSD130/MSD130EN-D.pdf ; Dyno Nobel Urea Solution SDS §2 https://www.dynonobel.com/siteassets/product-hub/safety-data-sheets/1135_urea_solution.pdf ; EnerSys battery SDS p4 https://www.enersys.com/48e5c2/globalassets/documents/corporate/sds-or-msds/amer/english/sds-853027.pdf",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: per product SDS (ethylene glycol, sulfuric acid, brake dust, DEF); no category-level number",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "per product; four agents in one row"
+  },
+  {
+   "id": "H12",
+   "gpt_status": "SOURCED",
+   "gpt_source": "“TWA 35 ppm ... C 200 ppm” — NIOSH NPG carbon monoxide Exposure Limits https://www.cdc.gov/niosh/npg/npgd0105.html",
+   "indus_status": "SOURCED",
+   "indus_source": "NIOSH Pocket Guide to Chemical Hazards, carbon monoxide: 'NIOSH REL TWA 35 ppm (40 mg/m3) C 200 ppm (229 mg/m3)'; OSHA PEL TWA 50 ppm. https://www.cdc.gov/niosh/npg/npgd0105.html",
+   "state": "SOURCED_BAND",
+   "reason": "both: 35 ppm TWA + 200 ppm ceiling - a two-part limit"
+  },
+  {
+   "id": "H13",
+   "gpt_status": "SOURCED",
+   "gpt_source": "“85 dBA using a 3-decibel (dB) exchange rate” — NIOSH 98-126 §1.1.1–1.1.2 https://www.cdc.gov/niosh/docs/98-126/pdfs/CriteriaDoc_98-126.pdf#page=19",
+   "indus_status": "SOURCED",
+   "indus_source": "NIOSH: 'The NIOSH recommended exposure limit (REL) for occupational noise exposure is 85 A-weighted decibels (dBA) over an eight-hour shift.' https://www.cdc.gov/niosh/noise/prevent/understand.html - dose table 8 h/85 dBA, 4 h/88, 2 h/91, 60 min/94, 30 min/97, 15 min/100",
+   "state": "SOURCED_BAND",
+   "reason": "both: 85 dBA with the 3 dB exchange curve"
+  },
+  {
+   "id": "H14",
+   "gpt_status": "SOURCED",
+   "gpt_source": "“health guidance caution zone” — ISO 2631-1:1997 Annex B §§B.1–B.3, Fig B.1 pp21–22 (indexed text of 1997 edition, https://media.springernature.com/original/springer-static/esm/art%3A10.1007%2Fs40996-024-01448-z/MediaObjects/40996_2024_1448_MOESM8_ESM.pdf ); NASA Stanch slide 17 https://ntrs.nasa.gov/api/citations/20140003886/downloads/20140003886.pdf#page=17 ; EU Directive 2002/44/EC Art3(2) https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=celex:32002L0044",
+   "indus_status": "UNKNOWN",
+   "indus_source": "STANDARD EXISTS, NOT FETCHED: whole-body vibration - ISO 2631-1 health guidance caution zone, and EU Directive 2002/44/EC action and limit values (0.5 and 1.15 m/s2 A(8)) - not fetched",
+   "state": "SOURCED_BAND",
+   "reason": "GPT sourced the ISO 2631-1 health guidance caution zone; a zone is a band"
+  },
+  {
+   "id": "H15",
+   "gpt_status": "SOURCED",
+   "gpt_source": "“23kg” — NIOSH Applications Manual revised lifting equation §1.3 p7 https://www.cdc.gov/niosh/media/pdfs/2026/06/94-110_2021-revision.pdf#page=23",
+   "indus_status": "UNKNOWN",
+   "indus_source": "STANDARD EXISTS, NOT FETCHED: revised NIOSH lifting equation, load constant 23 kg, task-dependent - not fetched this order (the equation was used in WO-X18/X19)",
+   "state": "SOURCED_NUMBER",
+   "reason": "GPT sourced the 23 kg load constant; the limit is task-specific, which is a band, but the constant is a number"
+  },
+  {
+   "id": "H16",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“snow, and ice” — OSHA 1910.22(a)(3) https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.22/",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: an event, not a dose: the threshold would be a friction coefficient or a probability, not a body limit",
+   "state": "LEGAL_NO_NUMBER",
+   "reason": "OSHA 1910.22(a)(3) requires walking surfaces to be kept free of snow and ice; a duty, no number"
+  },
+  {
+   "id": "H17",
+   "gpt_status": "SOURCED",
+   "gpt_source": "“7 hours” — AASM/SRS 2015 consensus https://pmc.ncbi.nlm.nih.gov/articles/PMC4434546/ ",
+   "indus_status": "UNKNOWN",
+   "indus_source": "STANDARD EXISTS, NOT FETCHED: sleep duration - AASM/SRS consensus 7+ h and the 17-hour-awake impairment studies exist, not fetched",
+   "state": "SOURCED_NUMBER",
+   "reason": "GPT sourced the AASM/SRS 7-hour consensus; a consensus floor, not a standard, but sourced"
+  },
+  {
+   "id": "H18",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“limit the amount of time spent being sedentary” — WHO guideline 2020 p48 PDF https://iris.who.int/bitstream/handle/10665/336656/9789240015128-eng.pdf?sequence1=#page=48",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: no standard sets hours/day of sitting; WHO 2020 gives a direction (limit sedentary time), not a number",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "WHO 2020 gives a direction, not an hours/day limit"
+  },
+  {
+   "id": "H19",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“near proximity” — OSHA 1910.151(b) https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.151",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: time to help is a function of the injury, not a body threshold; the 'golden hour' is a clinical convention, not a standard",
+   "state": "LEGAL_NO_NUMBER",
+   "reason": "OSHA 1910.151(b) 'near proximity' is the closest thing to a time-to-help standard and it has no number - which is the finding, not a gap"
+  },
+  {
+   "id": "H20",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“toilet facilities” — OSHA 1910.141(c) https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.141 ; OSHA sanitation guidance https://www.osha.gov/restrooms-sanitation",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: no standard sets an interval; OSHA 1910.141 requires toilets to be available, with no time limit",
+   "state": "LEGAL_NO_NUMBER",
+   "reason": "1910.141(c) requires toilets; no interval is set anywhere"
+  },
+  {
+   "id": "H21",
+   "gpt_status": "SOURCED",
+   "gpt_source": "“TWA 5000 ppm ... ST 30,000 ppm” — NIOSH NPG CO2 https://www.cdc.gov/niosh/npg/npgd0103.html ; OSHA Table Z-1 https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1000tablez1",
+   "indus_status": "UNKNOWN",
+   "indus_source": "STANDARD EXISTS, NOT FETCHED: CO2, OSHA PEL 5,000 ppm TWA (29 CFR 1910.1000 Table Z-1) - not fetched",
+   "state": "SOURCED_BAND",
+   "reason": "GPT sourced 5,000 ppm TWA and 30,000 ppm STEL from NPG/Table Z-1"
+  },
+  {
+   "id": "H22",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“highly repetitive work and CTS” — NIOSH 97-141 https://stacks.cdc.gov/view/cdc/21745/cdc_21745_DS1.pdf#page=271",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: no federal standard since the 2001 repeal (Pub. L. 107-5), and the CRA bars a substantially similar rule; exposure limits exist only as guidelines",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "no federal standard since 2001 (Pub. L. 107-5); NIOSH 97-141 is evidence, not a limit"
+  },
+  {
+   "id": "H23",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“other potentially infectious materials” — OSHA 1910.1030(d)(2) https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: per pathogen; no single number covers patients, children and coworkers",
+   "state": "LEGAL_NO_NUMBER",
+   "reason": "1910.1030 requires precautions; per-pathogen, no single number"
+  },
+  {
+   "id": "H24",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“no quantitative, health-based guideline values” — WHO Dampness and Mould p112 PDF https://iris.who.int/bitstream/handle/10665/164348/9789289041683-eng.pdf?sequence=1#page=112",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: per species and per person; dampness indices exist, thresholds do not",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "WHO says there are 'no quantitative, health-based guideline values' - the source states the absence"
+  },
+  {
+   "id": "H25",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“Chlorine” — OSHA Table Z-1 https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1000tablez1",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: per agent (bleach, quaternary ammonium, ammonia); no category-level number",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "per agent (chlorine has a PEL; bleach does not)"
+  },
+  {
+   "id": "H26",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“restricted-entry interval” — EPA WPS guidance https://www.epa.gov/pesticide-worker-safety/restrictions-protect-workers-after-pesticide-applications",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: per active ingredient; pesticide OELs are per chemical",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "restricted-entry intervals are per product and legal, not a body threshold"
+  },
+  {
+   "id": "H27",
+   "gpt_status": "SOURCED",
+   "gpt_source": "“25 μg/m³” — OSHA 1910.1053(b),(c) https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1053 ; NIOSH NPG Wood dust https://www.cdc.gov/Niosh/npg/npgd0667.html ; Grain dust https://www.cdc.gov/niosh/npg/npgd0305.html",
+   "indus_status": "UNKNOWN",
+   "indus_source": "STANDARD EXISTS, NOT FETCHED: silica, OSHA PEL 50 ug/m3 8-h TWA (29 CFR 1910.1053) - not fetched",
+   "state": "SOURCED_NUMBER",
+   "reason": "CORRECTION: GPT quotes 25 ug/m3, which is the ACTION LEVEL in 1910.1053(c); the PEL is 50 ug/m3 8-h TWA in 1910.1053(b). Both are real, and the row should say which"
+  },
+  {
+   "id": "H28",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“35.5 µg/m³” — Washington WAC 296-820 wildfire rule https://pwia.websupport.lni.wa.gov/safety-health/safety-rules/rules-by-chapter/WAC296-820.pdf#page=5",
+   "indus_status": "UNKNOWN",
+   "indus_source": "STANDARD EXISTS, NOT FETCHED: wildfire smoke - no federal standard; EPA AQI PM2.5 breakpoints exist, not fetched",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "no federal standard; a state rule (WA WAC 296-820, 35.5 ug/m3) is one jurisdiction's action level"
+  },
+  {
+   "id": "H29",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“30 J m⁻²” — ICNIRP UV guidelines 2004 p174 https://www.icnirp.org/cms/upload/publications/ICNIRPUV2004.pdf#page=5",
+   "indus_status": "UNKNOWN",
+   "indus_source": "STANDARD EXISTS, NOT FETCHED: UV - ACGIH TLV and the WHO UV Index exist, not fetched",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "ICNIRP gives spectral limits (30 J/m2 effective) for one waveband; the row mixes UV and medical radiation"
+  },
+  {
+   "id": "H30",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“contaminated needles” — OSHA 1910.1030(d)(2) https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1030",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: a percutaneous injury is binary: any contaminated needlestick is an exposure event, not a dose below a line",
+   "state": "LEGAL_NO_NUMBER",
+   "reason": "a needlestick is an event; 1910.1030 sets a duty, not a dose"
+  },
+  {
+   "id": "H31",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“4 feet (1.2 m)” — OSHA 1910.28(b) https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.28",
+   "indus_status": "UNKNOWN",
+   "indus_source": "STANDARD EXISTS, NOT FETCHED: fall protection - OSHA 1910.28 trigger height (4 ft general industry) - not fetched",
+   "state": "SOURCED_NUMBER",
+   "reason": "GPT marked UNKNOWN while quoting 4 ft from 1910.28(b) - that is a sourced legal trigger and it belongs in SOURCED_NUMBER"
+  },
+  {
+   "id": "H32",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“10 percent of its lower flammable limit” — OSHA 1910.146(b) https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.146",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: a condition, not a dose; the threshold is atmospheric testing (oxygen, flammable, toxic), per entry",
+   "state": "SOURCED_NUMBER",
+   "reason": "1910.146(b) 10% LFL is a test criterion, not a body limit; sourced as a legal number with that caveat"
+  },
+  {
+   "id": "H33",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“eyestrain or headaches” — OSHA eTool Workstation Environment https://www.osha.gov/etools/computer-workstations/workstation-environment",
+   "indus_status": "UNKNOWN",
+   "indus_source": "STANDARD EXISTS, NOT FETCHED: lighting - IES illuminance recommendations and OSHA 1926.56 exist, not fetched",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "OSHA's eTool names eyestrain; IES gives illuminance recommendations, no body threshold"
+  },
+  {
+   "id": "H34",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“Awkward posture” — NIOSH 97-141 evidence table PDF p13 https://stacks.cdc.gov/view/cdc/21745/cdc_21745_DS1.pdf#page=13",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: posture limits are task-specific (RULA/REBA scores), not body thresholds",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "RULA/REBA scores, not body limits"
+  },
+  {
+   "id": "H35",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“Threat” — OSHA internal SHMS ch10 https://www.osha.gov/shms/chapter-10 ; public guidance https://www.osha.gov/workplace-violence/",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: violence has no exposure threshold; the standard is a control obligation, not a dose",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "a threat is an event; the duty is to control it"
+  },
+  {
+   "id": "H36",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“severe or pervasive” — EEOC enforcement guidance summary https://www.eeoc.gov/harassment",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: legal, not physiological: Title VII and equivalent statutes define the duty; there is no dose",
+   "state": "LEGAL_NO_NUMBER",
+   "reason": "'severe or pervasive' is a legal test with no number, which is the honest state"
+  },
+  {
+   "id": "H37",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“harder for lone workers to get help” — UK HSE guidance https://www.hse.gov.uk/lone-working/employer/training-supervision-monitoring.htm",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: lone working has no numeric limit; guidance is about check-in intervals, set per task",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "check-in intervals are set per task, not per body"
+  },
+  {
+   "id": "H38",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“disturbing sleep and circadian rhythms” — NIOSH training module 2 https://www.cdc.gov/niosh/work-hour-training-for-nurses/longhours/mod2/01.html",
+   "indus_status": "UNKNOWN",
+   "indus_source": "STANDARD EXISTS, NOT FETCHED: night shift work - IARC Group 2A (circadian disruption) - not fetched",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "IARC 2A is a classification; no exposure threshold"
+  },
+  {
+   "id": "H39",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“30-minute break” — FMCSA guidance https://www.fmcsa.dot.gov/regulations/hours-service/summary-hours-service-regulations",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: no federal standard sets break frequency; rest-break rules are state or contract",
+   "state": "SOURCED_NUMBER",
+   "reason": "the FMCSA 30-minute break is a legal number (49 CFR 395.8/395.3); it is a rule, not a body threshold, and the register's own rule says thresholds are set by the body - so the state should carry the caveat"
+  },
+  {
+   "id": "H40",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“under the threat of a penalty” — ILO Convention 29 definition reproduced at https://www.ilo.org/topics/forced-labour-modern-slavery-and-trafficking-persons/what-forced-labour",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: a condition of the relationship, not a dose",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "ILO Convention 29 defines forced labour; a condition, not a dose"
+  },
+  {
+   "id": "H41",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“increased worker stress” — Electronic performance monitoring meta-analysis https://doi.org/10.1111/peps.12514 abstract",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: monitoring intensity has no unit that maps to a body threshold",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "no unit maps monitoring intensity to a body limit"
+  },
+  {
+   "id": "H42",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“Routine Work-Schedule Instability” — Schneider & Harknett 2019 https://doi.org/10.1177/0003122418823184 ; indexed abstract https://pubmed.ncbi.nlm.nih.gov/33311716/",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: unpredictability has no unit; it is measured in notice hours, which no standard sets",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "instability is measured in notice hours; no standard sets a minimum"
+  },
+  {
+   "id": "H43",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“Potable water” — OSHA 1910.141(b)(1) https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.141",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: supply, not body state; the body's side of it is H6",
+   "state": "LEGAL_NO_NUMBER",
+   "reason": "1910.141(b)(1) requires potable water; no volume or interval"
+  },
+  {
+   "id": "H44",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“range: 539–948 kJ” — Cold expenditure study https://doi.org/10.1152/japplphysiol.00642.2020 ",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: supply, not body state; the body's side of it is H7",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "food access has no numeric standard; the body's side is H7"
+  },
+  {
+   "id": "H45",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“warm areas” — NIOSH Cold Stress employer measures https://www.cdc.gov/niosh/cold-stress/about/",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: supply, not body state; the body's side of it is H1-H3",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "no standard sets a warm-area interval; NIOSH's cold-stress guidance recommends one without a number"
+  },
+  {
+   "id": "H46",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“unsafe locations” — FHWA Jason's Law survey ch1 https://ops.fhwa.dot.gov/freight/infrastructure/truck_parking/jasons_law/truckparkingsurvey/ch1.htm",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: supply, not body state",
+   "state": "LEGAL_NO_NUMBER",
+   "reason": "Jason's Law surveys supply; no standard sets parking per mile"
+  },
+  {
+   "id": "H47",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“6 inches of fast-moving water” — NWS flood hazard brochure https://www.weather.gov/media/safety/flood_brochure12A.pdf",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: an event with a probability, not a body threshold",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "NWS flood guidance gives 6 inches of fast-moving water for a vehicle - a hazard cue, not a body threshold"
+  },
+  {
+   "id": "H48",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“visibility or traction” — FMCSA document reproduces 49 CFR 392.14 p139 https://www.fmcsa.dot.gov/sites/fmcsa.dot.gov/files/2024-10/HUckaby%20v%20CRST%20Discovery%20Files%20including%20Driver%20Handbook.pdf#page=139",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: a rate per mile, not a threshold below which the body is safe",
+   "state": "LEGAL_NO_NUMBER",
+   "reason": "49 CFR 392.14 requires stopping when hazardous; no number"
+  },
+  {
+   "id": "H49",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“Unsafe operations forbidden” — FMCSA rule list 396.7 https://www.fmcsa.dot.gov/sites/fmcsa.dot.gov/files/docs/SFD_NPRM_01-14-16.pdf#page=233",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: a condition, not a dose",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "396.7 forbids unsafe operation; a duty"
+  },
+  {
+   "id": "H50",
+   "gpt_status": "UNKNOWN",
+   "gpt_source": "“moral injury” — Occupational moral injury systematic review https://pmc.ncbi.nlm.nih.gov/articles/PMC10882372/ abstract",
+   "indus_status": "NO_BODY_THRESHOLD",
+   "indus_source": "NONE_FOUND: grief and moral injury have no exposure threshold; instruments (e.g. PCL-5) measure response, not dose",
+   "state": "NO_BODY_THRESHOLD",
+   "reason": "instruments measure response, not dose"
+  },
+  {
+   "id": "H51",
+   "gpt_status": "absent",
+   "gpt_source": "",
+   "indus_status": "absent",
+   "indus_source": "",
+   "state": "LEGAL_NO_NUMBER",
+   "reason": "first responder on rural roads: no US standard sets a rural response time; NFPA 1710's urban objectives not read this order [NC]"
+  }
+ ]
+}
