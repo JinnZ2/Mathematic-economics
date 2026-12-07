@@ -116,6 +116,26 @@ WHEN NOTHING AROUND THE TRUCK WORKS (owner, voice 2026-12-07 09:58)
                            whether any of its inputs come from rural areas, and if yes, whether the rural
                            delivery leg is in it
 
+PROVISIONING AND ACCESS (owner, voice 2026-12-07 12:01, first-hand: 'I am that source. I am the worker living
+these conditions')
+  'Five days for me, I take off from home Friday morning, very early, and I have to have all of my food and all
+  of my drinks in here at that time. Or I have to deviate from my route and go find somewhere to park the truck,
+  turn off the truck to go inside ... their shower, which I have to pay for ... any truck stops, you're a
+  captive audience. You can't fit at places that cars can.'
+  branch A: carry it   five days of food and drink loaded at departure, kept in the cab; storage, cooling
+                       and spoilage across the week's temperatures: UNKNOWN; mass and volume: UNKNOWN
+  branch B: stop for it  every stop off the route is a deviation: miles, minutes, hours-of-service clock,
+                       a parking place that fits the truck, and the engine OFF while inside. Engine off =
+                       one more cool-down and one more start, which belong in the reliability and sensor
+                       accounts above (each start is a draw on r^N) [DERIVED]; shower: paid, price UNKNOWN
+  captive pricing      the set of places a tractor-trailer can enter and park is a physical subset of the
+                       places a car can [DERIVED from vehicle size]; inside that subset the price is taken,
+                       not chosen (owner, first-hand). Price gap against car-accessible stores: UNKNOWN
+  desk, same scale     food from home or any store in reach by car; a kitchen; a shower at home, unpriced;
+                       no engine to cool or restart. Desk-side food cost: UNKNOWN
+  billed to            worker, unless the carrier reimburses: per carrier, UNKNOWN; an unreimbursed meal or
+                       shower is a cost with no line on the carrier's books (VOID, never zero)
+
 WHO CAN REFUSE, AND WHAT A FAIR COMPARISON STILL LACKS (Aisha, WO-X16; every value UNKNOWN until sourced)
   refusal room        alternative income: yes / no / UNKNOWN, beside every cost row; a visa, a debt or one
                       employer in town leaves the least room
@@ -125,8 +145,10 @@ WHO CAN REFUSE, AND WHAT A FAIR COMPARISON STILL LACKS (Aisha, WO-X16; every val
   exit cost           cost and time to change jobs, each side: UNKNOWN
   desk-side costs     commute, sedentary load, layoff exposure, on the same scale: UNKNOWN
   variation           by region, carrier and season, each side: UNKNOWN
-  time until help     'up to five days' is a maximum from one route's experience; a location, a source and a
-                      typical value beside it: UNKNOWN
+  time until help     source: the owner, first-hand (VOICE, 2026-12-07 12:01): the work stretch is five days
+                      from an early Friday departure, supplied from what is loaded at departure or bought
+                      at truck-accessible stops. Typical time until help on a breakdown, as distinct from
+                      the five-day stretch: UNKNOWN
 
 WATER AND AIR
   2.5 L/day over 120 h in the box: 12.5 L carried in and back out
