@@ -59,3 +59,28 @@ Sources: [Carnegie 2023-12-04](https://carnegieendowment.org/chinafinancialmarke
 [Jamestown 2024-11-01](https://jamestown.org/?p=100227) ·
 [Luk thread 2025-10-21](https://threadreaderapp.com/thread/1980620186878165008.html) ·
 [IELP 2024-04-14](https://ielp.worldtradelaw.net/2024/04/subsidies-overcapacity-and-domestic-demand/)
+
+## What the unmarked term cost to check (owner, voice 2026-12-07)
+
+"this needs to be chalked up to extra work and labor that has been done not only on your side but on my side
+... for us to sit there and keep double checking this when it is a misunderstanding and should be well
+established and well documented as a misunderstanding instead of rhetoric the weight of rhetoric is once again
+making us do labor here."
+
+Cost rows, in the notice's form (billed · pays_physically · clock). Count rule: one per pass that had to read for
+the term's meaning because the sources did not state it.
+
+```text
+row                                   billed   pays_physically                                  clock
+WO-X13 part C (stance rows)           none     4 model runs (GPT, Indus, Grok, Kimi); hours UNKNOWN   2026-12-07
+WO-X13 part D (Chinese arm)           none     2 runs (Indus attempted, Kimi native); hours UNKNOWN   2026-12-07
+this term check                       none     1 run (Claude), 3 searches, 5 page reads              2026-12-07
+WO-X14 part E (queued)                none     up to 4 runs; hours UNKNOWN                            open
+the owner: relay, listening, reading  none     person-hours UNKNOWN; done on top of a driving shift   2026-12-07
+compute energy, all runs              none     UNKNOWN (no per-run energy published by any vendor)    -
+```
+
+Where the cost could have been paid once: by the author, a line naming which meaning (M1 / M2 / M3) a claim uses;
+by a citing report, the same line beside the quote. Neither is found in what was read. Each reader pays it again
+instead, so the cost multiplies with readers. Who gains from the term staying unmarked: UNKNOWN; recorded as a
+slot (delay_gain form), not a motive.
