@@ -34,7 +34,7 @@ MOTIVE_WORDS = ("intends", "intention", "deliberately", "on purpose", "wants to 
 
 
 def _unk(v):
-    return v in (None, "") or str(v).strip().upper().startswith("UNKNOWN")
+    return v is None or str(v).strip() == "" or str(v).strip().upper().startswith("UNKNOWN")
 
 
 def check(case):
@@ -72,13 +72,22 @@ def check(case):
                 errs.append(f"{cid}: sort {kind} status {s.get('status')!r} not in {sorted(STATUS)}")
             if any(w in str(s.get("basis", "")).lower() for w in MOTIVE_WORDS):
                 errs.append(f"{cid}: sort {kind} basis reads a motive; record the fact, not the intent")
-            if kind == "REAL_SCARCITY" and not any(isinstance(p.get("value"), (int, float)) and not isinstance(p.get("value"), bool)
-                                                   for p in c.get("physical", [])):
-                errs.append(f"{cid}: REAL_SCARCITY needs a physical row with a measured value")
-            if kind == "LABEL_FOR_MEASUREMENT" and not any(t.get("referent") in ("DIFFERENT", "UNKNOWN") for t in c.get("scope", [])):
-                errs.append(f"{cid}: LABEL_FOR_MEASUREMENT needs a scope term whose referent is DIFFERENT or UNKNOWN")
-            if kind == "GOAL_CONFLICT" and any(_unk(r.get("goal_source")) for r in c.get("claims", [])):
-                errs.append(f"{cid}: GOAL_CONFLICT needs each side's stated goal with a source (goal_source)")
+            if kind == "REAL_SCARCITY" and not any(
+                    isinstance(p.get("value"), (int, float)) and not isinstance(p.get("value"), bool)
+                    and not _unk(p.get("source")) and not _unk(p.get("need_or_limit"))
+                    for p in c.get("physical", [])):
+                errs.append(f"{cid}: REAL_SCARCITY needs a physical row with a measured value, a source, and the need or "
+                            "limit it falls short of (need_or_limit); a number alone is not a scarcity (GPT, WO-X16 D5)")
+            if kind == "LABEL_FOR_MEASUREMENT" and not any(
+                    t.get("referent") in ("DIFFERENT", "UNKNOWN") and not _unk(t.get("source"))
+                    and str(t.get("term", "")).lower() in (c.get("stated_as", "") + " " + " ".join(
+                        str(r.get("claim", "")) for r in c.get("claims", []))).lower()
+                    for t in c.get("scope", [])):
+                errs.append(f"{cid}: LABEL_FOR_MEASUREMENT needs a sourced scope term, DIFFERENT or UNKNOWN, that appears "
+                            "in the contention or a claim (GPT, WO-X16 D8)")
+            if kind == "GOAL_CONFLICT" and any(_unk(r.get("goal_source")) or _unk(r.get("goal")) for r in c.get("claims", [])):
+                errs.append(f"{cid}: GOAL_CONFLICT needs each side's stated goal (goal) with a source (goal_source) "
+                            "(GPT, WO-X16 D6)")
     return errs
 
 

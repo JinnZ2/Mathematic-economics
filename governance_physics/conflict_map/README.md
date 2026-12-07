@@ -51,4 +51,7 @@ weaknesses
                           means not measured, never "measured and absent"
 ```
 
+  W5  instrumented only   the physical-row gate can exclude lived experience that has not yet been instrumented;
+                          the map then under-weights the field conditions it was meant to surface (Grok, WO-X16)
+
 Add to this list when a family or a reader finds another; keep the first wording when a line is corrected.

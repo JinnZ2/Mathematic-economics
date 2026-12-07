@@ -30,7 +30,8 @@
      "term": "overcapacity",
      "referent": "DIFFERENT",
      "meanings": "M1 sector utilization; M2 domestic gap (Pettis); M3 world need (Sachs); M4 USTR legal counterfactual",
-     "source": "agreement_drift/term_check_overcapacity.md"
+     "source": "agreement_drift/term_check_overcapacity.md",
+     "dissent": "GPT (WO-X16): DIFFERENT is stronger than the record supports, since USTR's M4 and China's own definition are not paired in this row; they could share a referent and dispute the diagnosis. Indus and Kimi (WO-X14) read the referents as different. Kept DIFFERENT, dissent recorded"
     }
    ],
    "physical": [
@@ -70,7 +71,7 @@
   },
   {
    "id": "K2_rare_earth_licences",
-   "stated_as": "China slows rare-earth and magnet exports; buyers abroad stop lines",
+   "stated_as": "contention: China's licensing slows rare-earth and magnet exports and buyers abroad stop lines (as alleged; GPT WO-X16 asked for allegation wording)",
    "claims": [
     {
      "party": "US",
@@ -134,7 +135,7 @@
   },
   {
    "id": "K3_dispute_settlement",
-   "stated_as": "the WTO cannot settle trade disputes",
+   "stated_as": "contention: the WTO cannot finish trade disputes (panels still rule; the appeal stage cannot sit)",
    "claims": [
     {
      "party": "US",
@@ -179,7 +180,7 @@
   },
   {
    "id": "K4_subsidy",
-   "stated_as": "each side says the other subsidizes",
+   "stated_as": "each side calls the other's support a subsidy",
    "claims": [
     {
      "party": "US",
@@ -199,9 +200,10 @@
    "scope": [
     {
      "term": "subsidy",
-     "referent": "DIFFERENT",
+     "referent": "UNKNOWN",
      "meanings": "legal (WTO SCM Art. 1.1: excludes government purchases of services) vs functional (pooled public money to chosen sectors, incl. procurement)",
-     "source": "governance_physics/LABELS_FOR_AI.md"
+     "source": "governance_physics/LABELS_FOR_AI.md",
+     "note": "was DIFFERENT; GPT (WO-X16 D10): the two meanings listed are the legal one and a functional one proposed here, not the two parties' own definitions; UNKNOWN until each side's definition is paired"
     }
    ],
    "physical": [
@@ -218,7 +220,7 @@
     {
      "kind": "LABEL_FOR_MEASUREMENT",
      "basis": "the legal word decides which transfers count; counted functionally, both sides move public money to chosen sectors",
-     "status": "DERIVED"
+     "status": "PROPOSED"
     }
    ]
   },

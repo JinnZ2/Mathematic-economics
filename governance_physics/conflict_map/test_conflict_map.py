@@ -22,7 +22,7 @@ class Map(unittest.TestCase):
     def test_label_needs_unmatched_term(self):
         c = copy.deepcopy(CASE); k = c["contentions"][4]
         k["sort"] = [{"kind": "LABEL_FOR_MEASUREMENT", "basis": "x", "status": "PROPOSED"}]
-        self.assertTrue(any("referent is DIFFERENT or UNKNOWN" in e for e in cm.check(c)))
+        self.assertTrue(any("LABEL_FOR_MEASUREMENT needs" in e for e in cm.check(c)))
 
     def test_goal_conflict_needs_both_goals(self):
         c = copy.deepcopy(CASE); k = c["contentions"][1]
@@ -32,6 +32,21 @@ class Map(unittest.TestCase):
     def test_no_motive(self):
         c = copy.deepcopy(CASE); c["contentions"][1]["sort"][0]["basis"] = "China deliberately delays"
         self.assertTrue(any("motive" in e for e in cm.check(c)))
+
+    def test_wo_x16_gates(self):
+        c = copy.deepcopy(CASE); k = c["contentions"][2]
+        k["physical"] = [{"flow": "unrelated", "unit": "x", "value": 0, "per": "x", "source": "UNKNOWN"}]
+        k["sort"] = [{"kind": "REAL_SCARCITY", "basis": "x", "status": "PROPOSED"}]
+        self.assertTrue(any("need or limit" in e for e in cm.check(c)))          # D5
+        c = copy.deepcopy(CASE); k = c["contentions"][4]
+        k["scope"] = [{"term": "zzz", "referent": "UNKNOWN", "source": "UNKNOWN"}]
+        k["sort"] = [{"kind": "LABEL_FOR_MEASUREMENT", "basis": "x", "status": "PROPOSED"}]
+        self.assertTrue(any("appears in the contention" in e for e in cm.check(c)))  # D8
+        c = copy.deepcopy(CASE); k = c["contentions"][1]
+        for r in k["claims"]:
+            r.update(goal="UNKNOWN", goal_source="x")
+        k["sort"] = [{"kind": "GOAL_CONFLICT", "basis": "x", "status": "PROPOSED"}]
+        self.assertTrue(any("stated goal" in e for e in cm.check(c)))            # D6
 
     def test_empty_refused(self):
         c = copy.deepcopy(CASE); c["contentions"] = []

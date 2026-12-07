@@ -5,24 +5,24 @@ K1_overcapacity  China has structural overcapacity that harms other economies
     sort: LABEL_FOR_MEASUREMENT [CARRIED] + MEASUREMENT_GAP [DERIVED] + UNKNOWN [PROPOSED]
     scope: overcapacity=DIFFERENT
     physical rows: 2 (1 with a value)
-K2_rare_earth_licences  China slows rare-earth and magnet exports; buyers abroad stop lines
+K2_rare_earth_licences  contention: China's licensing slows rare-earth and magnet exports and buyers abroad stop lines (as alleged; GPT WO-X16 asked for allegation wording)
     sort: MEASUREMENT_GAP [CARRIED] + UNKNOWN [CARRIED]
     scope: promptly=UNKNOWN
     physical rows: 3 (1 with a value)
-K3_dispute_settlement  the WTO cannot settle trade disputes
+K3_dispute_settlement  contention: the WTO cannot finish trade disputes (panels still rule; the appeal stage cannot sit)
     sort: UNKNOWN [UNKNOWN]
     scope: Appellate Body overreach=UNKNOWN
     physical rows: 1 (0 with a value)
-K4_subsidy  each side says the other subsidizes
-    sort: LABEL_FOR_MEASUREMENT [DERIVED]
-    scope: subsidy=DIFFERENT
+K4_subsidy  each side calls the other's support a subsidy
+    sort: LABEL_FOR_MEASUREMENT [PROPOSED]
+    scope: subsidy=UNKNOWN
     physical rows: 1 (0 with a value)
 K5_who_pays_the_duty  tariffs protect producers; who carries their cost
     sort: MEASUREMENT_GAP [CARRIED]
     scope: none recorded
     physical rows: 2 (1 with a value)
 
-measure next (29 empty cells; count rule: one per UNKNOWN cell):
+measure next (30 empty cells; count rule: one per UNKNOWN cell):
   - K1_overcapacity: US's stated goal, with a source
   - K1_overcapacity: China's stated goal, with a source
   - K1_overcapacity: capacity above a market-conditions counterfactual (UNKNOWN, per sector per year)
@@ -45,6 +45,7 @@ measure next (29 empty cells; count rule: one per UNKNOWN cell):
   - K4_subsidy: US's stated goal, with a source
   - K4_subsidy: China's own statement of the contention
   - K4_subsidy: China's stated goal, with a source
+  - K4_subsidy: whether both sides mean the same thing by 'subsidy'
   - K4_subsidy: pooled public money to chosen manufacturing sectors (UNKNOWN (one unit, both sides), per year, US and China alike)
   - K4_subsidy: the original agreement and each side's drift
   - K5_who_pays_the_duty: US's own statement of the contention
