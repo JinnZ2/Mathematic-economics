@@ -46,6 +46,10 @@ insulation upgrade               halving U halves the shell term at    not appli
                                  breathing air alone takes more heat
                                  than the body makes, so no insulation
                                  lets the body hold the cab
+                                 crossover: below the printed outside
+                                 temperature, fresh air alone outruns
+                                 the body; Kimi's inputs put it at
+                                 -16..-22 C (WO-X16, CARRIED)
 time until help                  UNKNOWN per route; up to 5 days       minutes, in town
                                  (owner); at -35 C about 400 kWh over
                                  5 days, from fuel on board or the body

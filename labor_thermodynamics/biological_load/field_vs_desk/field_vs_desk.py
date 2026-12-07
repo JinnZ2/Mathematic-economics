@@ -205,6 +205,11 @@ def main():
         u_need = (LIGHT - m * dT) / (A_SHELL[1] * dT)
         need = f"{u_need:.2f} W/m2K" if u_need > 0 else "none: unrecovered ventilation alone exceeds the body"
         print(f"  {name:<27}{cells[0]:>10}{cells[1]:>9}{cells[2]:>9}   {need}")
+    t_cross = T_IN_WINTER - LIGHT / m
+    print(f"  crossover [DERIVED]: below {t_cross:.0f} C outside, unrecovered fresh air ({VENT_M3_H} m3/h) alone takes more heat than")
+    print("  the body makes; there no U at all lets the body hold the cab, and the vent term, not the shell, is the term")
+    print("  that binds. Kimi (WO-X16, CARRIED, its own inputs): crossover -16..-22 C; U needed 0.07-0.11 W/m2K against")
+    print("  about 0.6 for an aerogel panel. Different inputs from the rows above; both kept, not reconciled")
     print("  halving U halves the shell term; the ventilation term (fresh air to breathe) does not move. No cab with")
     print("  glass, doors and seams near U 0.1 is known here [NC: not a proof that none can exist]; heat-recovery")
     print("  ventilation would shrink the vent term (GPT, WO-X16 A2e). Insulation lowers the bill; it does not remove")

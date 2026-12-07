@@ -90,6 +90,10 @@ has insulation ... that's great, but the physics of it still doesn't change')
   deep winter  -50..-20 F        3.51kW    1.84kW    1.00kW   none: unrecovered ventilation alone exceeds the body
   winter        -20..20 F        2.18kW    1.14kW    0.62kW   0.03 W/m2K
   shoulder       20..50 F        0.99kW    0.52kW    0.28kW   0.25 W/m2K
+  crossover [DERIVED]: below -22 C outside, unrecovered fresh air (9.0 m3/h) alone takes more heat than
+  the body makes; there no U at all lets the body hold the cab, and the vent term, not the shell, is the term
+  that binds. Kimi (WO-X16, CARRIED, its own inputs): crossover -16..-22 C; U needed 0.07-0.11 W/m2K against
+  about 0.6 for an aerogel panel. Different inputs from the rows above; both kept, not reconciled
   halving U halves the shell term; the ventilation term (fresh air to breathe) does not move. No cab with
   glass, doors and seams near U 0.1 is known here [NC: not a proof that none can exist]; heat-recovery
   ventilation would shrink the vent term (GPT, WO-X16 A2e). Insulation lowers the bill; it does not remove
