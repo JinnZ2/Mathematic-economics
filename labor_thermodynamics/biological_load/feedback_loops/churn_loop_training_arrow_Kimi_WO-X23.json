@@ -1,0 +1,63 @@
+{
+  "_signature": "written by: Kimi (Kimi K3) · WO-X23 · 2026-12-08",
+  "_order": "WO-X23 F4 -- arrow for labor_thermodynamics/biological_load/feedback_loops/",
+  "_schema": "same fields as churn_loop_sourced.json (Indus WO-X20): from/to/was/now/measure/source/why",
+  "_status_legend": [
+    "DOCUMENTED",
+    "INFERRED",
+    "VOICE",
+    "UNKNOWN"
+  ],
+  "arrows": [
+    {
+      "from": "public training money",
+      "to": "hiring and training",
+      "status": "DOCUMENTED",
+      "was": "WOTC (25% @>=120h / 40% @>=400h of first-year wages, typical cap $6k wages); WIOA OJT reimburse <=50-75% of wage during training; ITA tuition via ETPL; state CDL grant rounds; GI Bill housing allowance to the veteran",
+      "now": "same, PLUS 2026 apprenticeship Pay-for-Performance: $162M to 5 administrators July 2026, six funds ~$200M, $2,500-$6,000 per apprentice paid on retention milestones",
+      "measure": "WOTC certifications by FY (1,577,683 in FY2024; wage-band tables; no retention column); DOL PfP milestone claims via RAPIDS; state grant seat/completion counts",
+      "source": "irs.gov/businesses/small-businesses-self-employed/work-opportunity-tax-credit; dol.gov/agencies/eta/wotc/performance; dol.gov/agencies/eta/wioa/programs/on-the-job-training; dol.gov/index.php/newsroom/releases/eta/eta20261102; apprenticeship.gov PfP-FAQ-for-Sponsors-20261101.pdf; mn.gov/deed dual-training-grants; va.gov OJT/apprenticeship page",
+      "why": "payment instruments and their counts are published; the money side of the arrow is the only side with a ledger"
+    },
+    {
+      "from": "hiring and training",
+      "to": "turnover",
+      "status": "DOCUMENTED (as measure, not as causal link)",
+      "was": "NAS 2024 turnover: TL >$30M 92.7%, TL <$30M 77.6%, LTL 11.8%, private 15%, sector-weighted 48.0% (ATRI 2025) [carried from Indus churn_loop_sourced.json]",
+      "now": "same series; ATRI 2025 new-entrant retention study adds early-career exits but requires >=25 new entrants per carrier -- small fleets outside the instrument",
+      "measure": "annualized driver turnover by revenue bracket; no series covers 1-10-truck fleets",
+      "source": "NAS Advisory Committee 2024; ATRI truckingresearch.org 2025; ME register labor_thermodynamics/biological_load/feedback_loops/churn_loop_sourced.json",
+      "why": "turnover is measured where fleets are large enough to count; the bracket labeled 'small' still ends at $30M revenue"
+    },
+    {
+      "from": "public training money",
+      "to": "turnover",
+      "status": "INFERRED",
+      "was": "WO-X22 F: NONE_FOUND for retention-after-payment",
+      "now": "still no dataset joining subsidy receipt to individual exit dates; retention comparison of subsidised vs unsubsidised hires at 6/12/24 months NONE_FOUND; last WOTC evaluation 2001",
+      "measure": "none -- IRS WOTC records and UI wage records exist separately; no published join",
+      "source": "search of DOL/ETA performance pages, CRS R43729, GAO/DOL evaluation history; see partF_subsidies.txt F3",
+      "why": "the arrow the order asked about is the one nobody meters; recording it INFERRED rather than NONE_FOUND because both endpoints are individually DOCUMENTED and the join is absent, not disproven"
+    },
+    {
+      "from": "retention measured after payment",
+      "to": "program design",
+      "status": "DOCUMENTED absence, one partial exception",
+      "was": "no federal hiring/training payment conditioned on retention found in WO-X22",
+      "now": "exception: 2026 PfP apprenticeship funds pay on 90-day retention + 9-to-12-month progression milestones (ASE transportation fund: $2,500 @90d + $1,000 @9mo) -- but for automotive/truck TECHNICIANS, not drivers, and at apprenticeship scale",
+      "measure": "RAPIDS enrollment verification at day 90; no partial payment before day 90",
+      "source": "dol.gov/index.php/newsroom/releases/eta/eta20261102; apprenticeship.gov PfP-FAQ-for-Sponsors-20261101.pdf",
+      "why": "the first federal structure that pays on a retention milestone; recorded so the NONE_FOUND from WO-X22 is narrowed, not silently overwritten (missing-is-valid: the old state stays in the log)"
+    },
+    {
+      "from": "CDL training-repayment agreements (TRAPs)",
+      "to": "exit during repayment window",
+      "status": "DOCUMENTED (mechanism) / UNKNOWN (quantified effect)",
+      "was": "carrier/school fronts tuition; 12-24 month pro-rata note; early exit triggers balance",
+      "now": "CFPB issue spotlight + SBPC trucking report document terms and harms; exit-rate comparison TRAP vs non-TRAP NONE_FOUND",
+      "measure": "contract terms documented; exits not measured against contract status",
+      "source": "consumerfinance.gov TRAP issue spotlight 2022-2023; SBPC 2023 [title NC]",
+      "why": "a TRAP does not appear in turnover statistics as retention; it appears as debt -- the two systems meet only at the driver"
+    }
+  ]
+}

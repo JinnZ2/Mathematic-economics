@@ -65,28 +65,53 @@ pays. Counterpart: design standards that size to a tail event (WO-X22 A).
 ## Added 2026-12-07 from WO-X22 (Kimi), WO-X23 (Indus), WO-X24 (Aisha)
 
 ```text
-Coon Creek dams, 2018 [CARRIED: Indus WO-X23 G1, NRCS 2019 investigation, NRCS PEIS April 2024; Kimi WO-X22 G]
-  design     principal spillway design storm 4.6 in (West Fork Kickapoo 3.9 in), mid-20th-century statistics
-  event      9+ in in about six hours (Kimi: 12 in / ~6 h); 15 dams over principal spillway capacity, 9 overtopped,
-             4 overtopped and breached, 1 breached without overtopping; "in every case where a breach occurred, the dam
-             had already exceeded its hydrologic design limits"; many past their 50-year O&M agreements
-  outcome    NRCS decision (2024) to decommission all 14 PL-566 dams in the watershed
-  holder     USDA NRCS (formerly SCS), PL-566. The owner recalled the Army Corps: T4, the NRCS plan is the record;
-             her point (structures sized to old statistics failed) stands on the NRCS record
-  2007       15.10 in / 24 h, 1.95x the published 100-yr depth (Kimi); 2008: 21 USGS record gauges (Kimi)
-"three 500-year floods in a decade" [R: Indus G2, Kimi G2]
-  one gauge, 10 yr      P(>=3) = 9.5e-7: not chance; the baseline moved or the record is wrong
-  region of 100 gauges  about 2 per decade expected: unremarkable
-  so                    the sentence is regional unless it names a gauge; gauge identities and their labels UNKNOWN
+Coon Creek dams, 2018 [CARRIED: NRCS 2019 forensic report, NRCS PEIS 2024; Indus, Kimi, GPT WO-X23]
+  design     per dam, not one number: CC23 principal spillway 25-yr / 4.6 in, freeboard 100-yr / 5.79 in; CC21
+             principal 100-yr; others undocumented (GPT). Original rainfall data and station years UNKNOWN. "TP-40"
+             is Kimi's and Grok's label; GPT: not shown without the original plan
+  event      radar rainfall 9.4-11 in / 24 h (300-600 yr assigned), 7.1-7.8 in / 6 h (~400 yr) at the five dams
+             (NRCS tables 3-4, rainfall not river flow); overtopped / failed counts differ by source: 15 / 9 / 4+1
+             (Indus) vs 12 / 5 (Kimi, NRCS 2026 deck): OPEN
+  cause      CORRECTED (G7). NRCS 2019 p20: "There is no evidence that the five dams breached because the hydrologic
+             design criteria was insufficient." Four of five exceeded design capacity (and "in every case where a
+             breach occurred, the dam had already exceeded its hydrologic design limits", Indus); WFK1 did not
+             overtop. Mechanisms named: abutment and spillway erosion, weak fractured sandstone, seepage. This file
+             earlier read exceedance as the cause; the record does not support that
+  coarse     the coarse input the forensic record does show is spatial: at CC23 the geotechnical borings sat ~900 ft
+  input      upstream of the dam axis (GPT). Remote samples standing in for the site, the same shape as an airport
+             standing in for a pocket
+  age        many past their 50-year O&M agreements; Atlas 14 (2013) raised the 100-yr 24-h rainfall 24-36.5%
+             over TP-40 (1961) across Wisconsin counties (Kimi)
+  outcome    NRCS RODs 2024: decommission all 14 Coon Creek and 9 West Fork Kickapoo dams; the decommission notch is
+             sized to pass "up to the 100-year flood event" (Kimi: the same stationary class)
+  holder     roles split (GPT): SCS/NRCS designed (PL-566); counties sponsor; WI DNR oversees hazard; the Corps'
+             National Inventory of Dams holds inventory records. The owner's Army Corps recollection is one of those
+             roles, not the designer
+  2007       15.10 in / 24 h, 1.95x the published 100-yr depth (Kimi); 2008: 21 USGS record gauges (Kimi, GPT)
+"three 500-year floods in a decade" [R: Indus, Kimi, GPT WO-X23]
+  one gauge, ~10 yr   P(>=3) ~1e-6: not chance; the baseline moved or the record is wrong
+  a region            depends on gauge count and correlation: N=32 independent 0.034, N=64 0.17 (GPT); N=60-120
+                      15-49% (Kimi). Same watersheds hit in 2007 and 2018: ~2.2e-4 (Kimi)
+  stage is not flow   Steuben 2018 crested higher than 2008 on less discharge (GPT); rainfall return periods are not
+                      flood return periods (Edenville: a 25-50 yr rain gave a 100-200 yr flood)
+  gauge ranks [R GPT] Baraboo 2008 #1 of 87 yr; La Farge 2018 #1 of 82; Steuben 2008 #1 of 87
+  so                  the sentence is regional unless it names gauges; per-gauge discharge AEP for 2007 and 2018 UNKNOWN
 AMOC and model resolution [CARRIED: Indus G3]
   mean state  eddy-rich models 3-4 Sv stronger (20-25%) than ~100 km models (Hirschi 2020)
+  not monotonic  25-km NEMO >20% weakening, 10-km CESM ~10% (Roberts 2020, GPT); RAPID -1.3 -> -0.8 Sv/decade
+              after a cable correction (Volkov 2024)
   trend       higher resolution declines faster (Roberts 2020) vs no obvious influence of resolution on the forced
               response (Jackson 2022): OPEN, both kept; the owner's resolution point is documented for the mean
 ERCOT, February 2021 [CARRIED: Kimi WO-X22 G4, Doss-Gollin 2021; one family]
-  extreme winter planning figure 67,208 MW vs 76,819 MW realized no-shed peak; 1989 was colder at several stations
-the cold tail itself [CARRIED: Indus WO-X23 H]
-  the coldest night warms ~3x faster than the winter mean (1980-2024) and the airport shows no change in -40 F days
-  while Tower's halved: the airport misses the trend as well as the pocket
+  extreme winter planning figure 67,208 MW vs 76,819 MW realized no-shed peak; 1989 was colder at several stations;
+  deaths 111+ (Doss-Gollin) vs official 246 (Kimi, WO-X23): two counts, both kept
+Edenville / Sanford dams, Michigan, 2020 [CARRIED: GPT WO-X23 G4, independent forensic team final report p S-6]
+  a 25-50 yr rainfall produced a 100-200 yr flood (35% runoff vs 12% in 1986); the embankment failed by static
+  liquefaction at a section not analysed: two sections evaluated on a ~6,000 ft embankment. Coarse sampling of the
+  ground, not of the weather
+the cold tail itself [CARRIED: Indus, Kimi, GPT WO-X23 H]
+  the coldest night warms faster than the winter mean at most stations since ~1980 and is flat at others (Intl Falls,
+  Hibbing, Embarrass, Grand Forks AP). One regional number would hide which places carry which trend
 the completeness filter [CARRIED: Kimi WO-X22 C]
   a "complete winters only" rule removes the record winters; an averaging rule applied to time
 

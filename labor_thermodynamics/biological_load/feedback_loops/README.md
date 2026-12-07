@@ -37,9 +37,15 @@ market loop                     workers' compensation experience rating returns 
 public training money -> hiring  DOCUMENTED for what is paid (Indus WO-X23 F, Kimi WO-X22 F): WOTC credit 40% of
                                 first-year wages at 400+ h, 25% at 120-399 h, $6,000 cap, lapsed for wages after
                                 2025-12-31 (26 USC 51, CRS R43729); WIOA OJT up to 50%, costs need not be documented
-                                (20 CFR 680.700, 680.720). "Retention" = hours inside year one. Retention after payment:
-                                NONE_FOUND in any industry; the one federal same-employer retention indicator is the one
-                                delayed from assessment (DOL TEN 03-26, Kimi). Share by carrier size: NONE_FOUND;
+                                (20 CFR 680.700, 680.720). "Retention" = hours inside year one; WOTC closed to new hires
+                                after 2025-12-31. CORRECTED (G7, GPT and Kimi WO-X23): retention-conditioned money does
+                                exist (WisTRAIN's last 10% at 6 months; DOL Pay-for-Performance milestones at 90 days
+                                and 9 months, for truck technicians, not drivers); none found for CDL drivers. Matched
+                                6/12/24-month retention of subsidised hires: NONE_FOUND. Repayment contracts at one
+                                large carrier reduced quits (Hoffman & Burks 2017; transportability UNKNOWN). WOTC
+                                dollars concentrate in large firms across industries (GAO-01-329: >= $1bn firms took
+                                ~2/3 of 1997 claims; not a trucking split). The one federal same-employer retention
+                                indicator is the one delayed from assessment (DOL TEN 03-26, Kimi). Share by carrier size: NONE_FOUND;
                                 mechanism (nonrefundable credit, no school paid) DOCUMENTED. The link with no holder is
                                 the cut. Indus's arrow file: churn_loop_training_arrow_Indus_WO-X23.json
 ```
