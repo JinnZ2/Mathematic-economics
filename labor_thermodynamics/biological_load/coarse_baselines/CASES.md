@@ -172,3 +172,33 @@ named elsewhere [NC, Claude's   "John Henryism" (Sherman James): high-effort cop
 to measure                      per-stop: what the worker's preparation absorbed (gear, heat, hours, rescues), dated;
                                 the stake tool's error_borne_by = WORKER, with no record that reaches the decider
 ```
+
+## Buffers sized by the carried record (2026-12-07)
+
+```text
+owner [OBSERVED, voice 16:1x-16:21]
+  consequence   "the consequences ... borne the most heavy in the rural areas ... with no outside help. So ...
+                if the freeze ... could get up to negative 50 ... at any given year, that means the pipes have to be
+                designed or your water freezes and your family, your neighbors, everybody goes without water."
+  carried       "The authorities said that the information was not supposed to happen or could never happen, and
+                yet it did. And so those are the stories that we carry through. And that is why we build and design
+                to those kind of standards instead of what anybody says."
+  buffer        "our idea of planning or the amount of buffer we give ourselves ... is going to be very different from
+                those that are used to ... nice, comfortable offices ... But it's also the reason why those buffers
+                are so important. And what those buffers could teach in a changing environment."
+  example       "we carry stories from 1880s talking about ... places that were covered over with snow so much you
+                could not get out of your house."
+reading [DERIVED]
+  where help is far, nobody absorbs a design error for you, so the margin is built in up front: pipes below the
+  deepest frost remembered, not the average; a cab kit past the forecast (Green Bay). From a sheltered office the
+  buffer reads as waste because the bad night never arrives there. Carried stories are a long record of the times
+  the official number was wrong: a design value set at the worst event remembered, updated when a worse one comes.
+  Engineering standards are only now writing non-stationarity in (ASCE 7-28, NOAA Atlas 15; WO-X22); the carried
+  record already works that way: keep the extreme, keep the margin, revise from what happened
+documented 1880s winters on the northern plains, candidates for the stories' kind [NC, Claude's recall, to source]
+  the 1880-81 winter in Dakota Territory (trains stopped for months; De Smet); the January 1888 blizzard across
+  Dakota Territory and Nebraska. Not claimed as the owner's stories; these are written records of the same kind of
+  event, to set beside them
+to source  NWS and state climatology records of 1880s snow depth and duration in the Upper Midwest; frost depth
+           design rules (state plumbing codes) vs the deepest frost observed
+```
