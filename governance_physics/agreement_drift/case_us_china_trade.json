@@ -155,7 +155,7 @@
    "source": "",
    "status": "CARRIED",
    "referent": "DIFFERENT",
-   "note": "Indus, WO-X13 part D (attempted, not native): in Chinese official text 产能过剩 is a sectoral condition the state concedes and says it is cutting (供强需弱, 部分行业产能过剩); USTR's 2026 determinations use 'structural excess capacity' as a defined legal term for a national tariff. Kimi's native read pending",
+   "note": "Indus, WO-X13 part D (attempted, not native): in Chinese official text 产能过剩 is a sectoral condition the state concedes and says it is cutting (供强需弱, 部分行业产能过剩); USTR's 2026 determinations use 'structural excess capacity' as a defined legal term for a national tariff. Kimi's native read pending. Kimi (WO-X13 part D, native Chinese arm): MOFCOM answers the US with 所谓 ('so-called') 产能过剩, a contestation marker absent from USTR English; the two sides define the word differently (capacity above domestic demand vs supply matched to global demand); a 2009 Chinese rendering of Pettis mixes 生产过剩 and 过剩产能 in one piece. Indus and Kimi agree the referent differs: referent DIFFERENT stands",
    "rows": [
     {
      "party": "US",
@@ -170,7 +170,7 @@
      "party": "China",
      "drift": "UNKNOWN",
      "cause": "UNKNOWN",
-     "now": "产能过剩 conceded as sectoral; capacity monitoring and early-warning mechanism in the 15th Five-Year Plan",
+     "now": "产能过剩 conceded as sectoral; capacity monitoring and early-warning mechanism in the 15th Five-Year Plan; to the US, MOFCOM calls it 所谓 'so-called' overcapacity (2026-03-13) [Kimi]",
      "since": "",
      "source": "Indus WO-X13 return",
      "status": "CARRIED"
