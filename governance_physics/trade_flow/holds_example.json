@@ -1,0 +1,136 @@
+[
+ {
+  "id": "H1_magnets_awaiting_licence",
+  "status": "PROPOSED skeleton; values UNKNOWN until a hold is read from a source",
+  "goods": "rare-earth magnets, quantity UNKNOWN",
+  "where": "exporter's staging, China",
+  "since": "UNKNOWN",
+  "cause": {
+   "kind": "EXPORT_CONTROL",
+   "instrument": "PRC Dual-Use Items Export Control Regulations, Art. 17 (45 working days after acceptance, some intervals excluded)",
+   "issuing_state": "China",
+   "release_by": "MOFCOM licence"
+  },
+  "spend": [
+   {
+    "what": "magnets in storage",
+    "billed": "UNKNOWN",
+    "pays_physically": "EMPTY",
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "45 working days after acceptance (legal clock)",
+    "source": ""
+   },
+   {
+    "what": "downstream line stopped (EU plants, CLEPA June 2025)",
+    "billed": "EMPTY",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "line-hours",
+     "per": "per day of one stopped line"
+    },
+    "clock_to_harm": "when buffer stock runs out (UNKNOWN)",
+    "clock_to_relief": "licence + transit",
+    "source": "Indus WO-X13 (CARRIED)"
+   },
+   {
+    "what": "workers idled on that line",
+    "billed": "UNKNOWN",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "person-hours",
+     "per": "per day of one stopped line"
+    },
+    "clock_to_harm": "first unpaid shift",
+    "clock_to_relief": "UNKNOWN",
+    "source": ""
+   }
+  ],
+  "delay_gain": [
+   {
+    "who": "UNKNOWN",
+    "holds": "the release (licence) and the magnets",
+    "gains": "UNKNOWN: negotiating leverage is reported by MERICS ('a powerful negotiating tool'), price effect UNKNOWN",
+    "counted_as": "magnets held as exporter inventory (in China's output when produced); UNKNOWN beyond that",
+    "source": "MERICS (CARRIED)"
+   }
+  ]
+ },
+ {
+  "id": "H2_reefer_held_under_a_contract",
+  "status": "PROPOSED skeleton: shows that a contract cause must say which contract",
+  "goods": "perishable food, one 40ft reefer container",
+  "where": "port terminal",
+  "since": "UNKNOWN",
+  "cause": {
+   "kind": "CONTRACT",
+   "form": "UNKNOWN",
+   "parties": "UNKNOWN",
+   "clause": "UNKNOWN",
+   "stated_purpose": "UNKNOWN",
+   "release_by": "UNKNOWN"
+  },
+  "spend": [
+   {
+    "what": "reefer power",
+    "billed": "UNKNOWN (plug-in charge)",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "kWh",
+     "per": "per day of one 40ft reefer"
+    },
+    "clock_to_harm": "power loss or set point drift",
+    "clock_to_relief": "UNKNOWN",
+    "source": ""
+   },
+   {
+    "what": "load quality",
+    "billed": "EMPTY",
+    "pays_physically": {
+     "value": "UNKNOWN",
+     "unit": "fraction of shelf life",
+     "per": "per day of the load held"
+    },
+    "clock_to_harm": "shelf life left at arrival",
+    "clock_to_relief": "UNKNOWN",
+    "source": ""
+   },
+   {
+    "what": "demurrage or detention",
+    "billed": "UNKNOWN",
+    "pays_physically": "EMPTY",
+    "money_proxy": true,
+    "physical_under": "terminal ground slot, chassis and container out of use",
+    "clock_to_harm": "free time ends (UNKNOWN)",
+    "clock_to_relief": "UNKNOWN",
+    "source": ""
+   },
+   {
+    "what": "people who would have eaten it",
+    "billed": "EMPTY",
+    "pays_physically": "EMPTY",
+    "clock_to_harm": "UNKNOWN",
+    "clock_to_relief": "UNKNOWN",
+    "source": ""
+   }
+  ],
+  "delay_gain": [
+   {
+    "who": "UNKNOWN",
+    "holds": "UNKNOWN",
+    "gains": "UNKNOWN (e.g. demurrage income to the terminal, price on scarce stock elsewhere)",
+    "counted_as": "demurrage as terminal revenue; UNKNOWN beyond that",
+    "source": ""
+   }
+  ]
+ },
+ {
+  "id": "H3_refused_bare_word",
+  "status": "a hold the ledger refuses on purpose",
+  "goods": "UNKNOWN",
+  "where": "UNKNOWN",
+  "since": "UNKNOWN",
+  "cause": "contract",
+  "spend": [],
+  "delay_gain": []
+ }
+]

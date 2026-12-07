@@ -1,0 +1,36 @@
+hold: H1_magnets_awaiting_licence · rare-earth magnets, quantity UNKNOWN · exporter's staging, China · since UNKNOWN
+status: PROPOSED skeleton; values UNKNOWN until a hold is read from a source
+cause: EXPORT_CONTROL  instrument=PRC Dual-Use Items Export Control Regulations, Art. 17 (45 working days after acceptance, some intervals excluded)  issuing_state=China  release_by=MOFCOM licence
+
+  magnets in storage                                    VOID (billed unknown, physical none)           harm UNKNOWN  ·  relief 45 working days after acceptance (legal clock)
+  downstream line stopped (EU plants, CLEPA June 2025)  billed none · physical yes, amount unknown     harm when buffer stock runs out (UNKNOWN)  ·  relief licence + transit
+  workers idled on that line                            billed unknown · physical yes, amount unknown  harm first unpaid shift  ·  relief UNKNOWN
+
+energy rows totalled: 0 MJ (joule-convertible rows only)
+other units, never summed across units: none
+VOID rows (no known bill and no known physical figure; not zero): 1
+
+who gains from the delay (an incentive noted, not a cause claimed):
+  UNKNOWN · holds the release (licence) and the magnets · gains UNKNOWN: negotiating leverage is reported by MERICS ('a powerful negotiating tool'), price effect UNKNOWN · counted as magnets held as exporter inventory (in China's output when produced); UNKNOWN beyond that
+
+hold: H2_reefer_held_under_a_contract · perishable food, one 40ft reefer container · port terminal · since UNKNOWN
+status: PROPOSED skeleton: shows that a contract cause must say which contract
+cause: CONTRACT  form=UNKNOWN  parties=UNKNOWN  clause=UNKNOWN  stated_purpose=UNKNOWN  release_by=UNKNOWN
+
+  reefer power                    billed unknown · physical yes, amount unknown  harm power loss or set point drift  ·  relief UNKNOWN
+  load quality                    billed none · physical yes, amount unknown     harm shelf life left at arrival  ·  relief UNKNOWN
+  demurrage or detention          VOID (billed unknown, physical none)           harm free time ends (UNKNOWN)  ·  relief UNKNOWN
+  people who would have eaten it  VOID (billed none, physical none)              harm UNKNOWN  ·  relief UNKNOWN
+
+energy rows totalled: 0 MJ (joule-convertible rows only)
+other units, never summed across units: none
+VOID rows (no known bill and no known physical figure; not zero): 2
+
+who gains from the delay (an incentive noted, not a cause claimed):
+  UNKNOWN · holds UNKNOWN · gains UNKNOWN (e.g. demurrage income to the terminal, price on scarce stock elsewhere) · counted as demurrage as terminal revenue; UNKNOWN beyond that
+money rows present: each is a proxy; see physical_under
+
+REFUSED H3_refused_bare_word:
+  cause must be an object with a kind, not a word
+  delay_gain must list at least one row; a row may be all UNKNOWN, an empty list is not allowed
+

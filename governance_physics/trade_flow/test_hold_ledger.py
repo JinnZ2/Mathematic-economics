@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: CC0-1.0
+"""Tests. The numbers in FIX are CONSTRUCTED to exercise the arithmetic; they are not findings."""
+import copy, json, pathlib, unittest
+import hold_ledger as hl
+
+EX = json.loads((pathlib.Path(__file__).parent / "holds_example.json").read_text())
+FIX = {"id": "T", "goods": "g", "where": "w", "since": "s",
+       "cause": {"kind": "ADMIN_PROCESSING", "office": "o", "step": "s", "legal_clock": "UNKNOWN", "release_by": "r"},
+       "delay_gain": [{"who": "UNKNOWN", "holds": "UNKNOWN", "gains": "UNKNOWN", "counted_as": "UNKNOWN", "source": ""}],
+       "spend": [
+           {"what": "a", "billed": "x", "pays_physically": {"value": 10, "unit": "kWh", "per": "per day of one unit"}, "clock_to_harm": "h", "clock_to_relief": "r", "source": "CONSTRUCTED"},
+           {"what": "b", "billed": "EMPTY", "pays_physically": {"value": 2, "unit": "MJ", "per": "per day of one unit"}, "clock_to_harm": "h", "clock_to_relief": "r", "source": "CONSTRUCTED"},
+           {"what": "c", "billed": "EMPTY", "pays_physically": {"value": 3, "unit": "person-hours", "per": "per day of one line"}, "clock_to_harm": "h", "clock_to_relief": "r", "source": "CONSTRUCTED"},
+           {"what": "d", "billed": "EMPTY", "pays_physically": "EMPTY", "clock_to_harm": "h", "clock_to_relief": "r", "source": ""}]}
+
+
+class Hold(unittest.TestCase):
+    def test_examples(self):
+        self.assertEqual(hl.check(EX[0]), [])
+        self.assertEqual(hl.check(EX[1]), [])
+        self.assertTrue(any("not a word" in e for e in hl.check(EX[2])))
+
+    def test_bare_word_in_field(self):
+        h = copy.deepcopy(FIX); h["cause"]["step"] = "administrative"
+        self.assertTrue(any("bare word" in e for e in hl.check(h)))
+
+    def test_contract_needs_form_and_purpose(self):
+        h = copy.deepcopy(EX[1]); h["cause"]["form"] = "SIGNED"
+        self.assertTrue(any("contract form" in e for e in hl.check(h)))
+        h = copy.deepcopy(EX[1]); del h["cause"]["stated_purpose"]
+        self.assertTrue(any("stated_purpose" in e for e in hl.check(h)))
+
+    def test_delay_gain_required(self):
+        h = copy.deepcopy(FIX); h["delay_gain"] = []
+        self.assertTrue(any("delay_gain" in e for e in hl.check(h)))
+        h = copy.deepcopy(FIX); del h["delay_gain"]
+        self.assertTrue(any("delay_gain" in e for e in hl.check(h)))
+        h = copy.deepcopy(FIX); h["delay_gain"][0]["gains"] = ""
+        self.assertTrue(any("must name gains" in e for e in hl.check(h)))
+
+    def test_basis_required(self):
+        h = copy.deepcopy(FIX); h["spend"][0]["pays_physically"]["per"] = "per day"
+        self.assertTrue(any("per what, of what" in e for e in hl.check(h)))
+
+    def test_money_proxy_needs_physical(self):
+        h = copy.deepcopy(EX[1]); del h["spend"][2]["physical_under"]
+        self.assertTrue(any("physical_under" in e for e in hl.check(h)))
+
+    def test_ledger_units_and_void(self):
+        self.assertEqual(hl.check(FIX), [])
+        rows, mj, by_unit, void = hl.ledger(FIX)
+        self.assertAlmostEqual(mj, 10 * 3.6 + 2)          # kWh and MJ total; person-hours never added
+        self.assertEqual(by_unit, {"person-hours (per day of one line)": 3})
+        self.assertEqual(void, 1)
+        self.assertEqual([r[1] for r in rows], ["billed yes · physical yes", "billed none · physical yes",
+                                                "billed none · physical yes", "VOID (billed none, physical none)"])
+
+
+if __name__ == "__main__":
+    unittest.main()
