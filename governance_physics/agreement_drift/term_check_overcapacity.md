@@ -4,6 +4,30 @@
 Status: first pass, 2026-12-07, by Claude (Opus 5.5), read through a fetch tool (CARRIED); CORRECTED the same day
 by GPT's WO-X14 part E (primary text, below). Co-authored.
 
+## Third read (Kimi, WO-X14 E, native Chinese arm: the run the order routed E3/E4 to)
+
+```text
+USTR fn.136   verified verbatim from the report PDF; Sec. I.2 states the report's meaning and sets M1 aside: "the
+              difference between ordinary variations in capacity utilization ... and structural excess capacity
+              that persists because government policies and interventions sustain production and capacity above
+              the levels that market forces alone would support. This investigation is directed at the second
+              category." Pettis is cited at fns. 112, 129, 135, 136 for his mechanism, with no note that his
+              definition is M2. Kimi: "they defined their term; they did not mark the borrowing"
+Pettis        a maintained separation NOT_FOUND; he moves between macro identity (IMF F&D 2025) and sector data
+              (polysilicon, utilization under 40%, 2025) without flagging it; M3: NONE_FOUND
+in Chinese    his one concept arrives as three words: 生产过剩 and 过剩产能 (both in one 2009 YaleGlobal Chinese article)
+              and 生产和消费的失衡 (Chinese edition of The Great Rebalancing, 《伟大的再平衡》). Kimi: 产能过剩 is NOT his
+              carrier in the texts it located. CONFLICT kept: Indus located FT中文网 2009-12-14 rendering his
+              mechanism as 产能过剩 ("更多地投资生产部门并不能从根本上解决中国产能过剩的问题"). Both are renderings by
+              translators, not his own Chinese; a Chinese text by him defining the term: NONE_FOUND (both families)
+              Kimi: "The same man is one word in English and three in Chinese"
+rebuttals     count rule: located Chinese pieces answering Pettis specifically: 1 (Guancha, 2025-03-25), which states
+              him fairly and answers at M3 (the world needs the capacity); official texts (MOFCOM 2026-03-13) reject
+              the domestic-demand benchmark itself; his transfer mechanism (household income → low consumption →
+              external surplus): unanswered in what was found. Indus's article (names M2, answers M1) and Kimi's
+              (answers M3) are two different pieces: two ways past the claim, not one
+```
+
 ## Second correction (Indus, WO-X14 E; read through quoting sources, labelled PROVISIONAL where the order routed the
 ## item to Kimi or GPT)
 
