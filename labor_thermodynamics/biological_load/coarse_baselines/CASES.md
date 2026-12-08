@@ -200,7 +200,9 @@ owner [OBSERVED, voice 16:1x-16:21]
 reading [DERIVED]
   where outside help is far, more of a design error is borne locally (household, neighbours, community), so the
   margin is built in up front: pipes below the deepest frost remembered, not the average; a cab kit past the
-  forecast (Green Bay). A decision rule that scores only normal outcomes can classify such a buffer as excess; which
+  forecast (Green Bay). In a sheltered workspace (a physical condition: heated, lit, dry, help nearby; JinnZ2
+  projects/core/language-notes.md "Sheltered", owner) the bad night does not reach the work site, so a buffer sized
+  for it is not exercised there; a decision rule that scores only normal outcomes can classify it as excess. Which
   rule a given office uses is to check, not presumed. The carried stories she cites record times an official claim
   ("could never happen") was wrong; each account keeps its own place and time. Her practice: design past the
   average toward the extremes remembered, revised when a worse one comes (a practice she describes, not a numerical
