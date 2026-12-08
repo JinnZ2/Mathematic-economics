@@ -202,8 +202,10 @@ reading [DERIVED]
   margin is built in up front: pipes below the deepest frost remembered, not the average; a cab kit past the
   forecast (Green Bay). In a sheltered workspace (a physical condition: heated, lit, dry, help nearby; JinnZ2
   projects/core/language-notes.md "Sheltered", owner) the bad night does not reach the work site, so a buffer sized
-  for it is not exercised there; a decision rule that scores only normal outcomes can classify it as excess. Which
-  rule a given office uses is to check, not presumed. The carried stories she cites record times an official claim
+  for it is not exercised there; a decision rule that scores only normal outcomes can classify it as excess. Sheltered
+  and exposed are positions in the system, not moral qualities of the people in them (GPT, correcting its WO-X28 E).
+  The exposure conditions of the people who wrote a given rule: UNKNOWN (not documented); which rule a given office
+  uses: to check, not presumed. The carried stories she cites record times an official claim
   ("could never happen") was wrong; each account keeps its own place and time. Her practice: design past the
   average toward the extremes remembered, revised when a worse one comes (a practice she describes, not a numerical
   method for every structure). ASCE 7-28 and NOAA Atlas 15 add non-stationarity in specific places (WO-X22); which
