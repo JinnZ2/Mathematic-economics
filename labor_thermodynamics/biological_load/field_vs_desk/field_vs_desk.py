@@ -346,6 +346,8 @@ def main():
     print("      exit 37, not 38 (owner, voice 16:30) [OBSERVED]: an incident between 37 and 38 made the road look shut there;")
     print("      she left I-94 at 37, already off the closed freeway, and reached the truck stop at 38 by the local road.")
     print("      Route knowledge used under closure: where the refuge is, and which exit still reaches it [DERIVED]")
+    print("      exits 37 and 38 (owner, voice 2026-12-07 20:10) [OBSERVED]: both reach the Rothsay truck stop; the number")
+    print("      reads 37 one direction and 38 the other, and the map label can differ from the sign")
     print("    Wisconsin: a tornado that was 'not even on the forecast anywhere'")
     print("    range planned for: the Canadian border to Iowa, the Driftless, North Dakota, South Dakota at times; every event")
     print("      in that range, covered in the cab, with the driver as 'the warmer maintainer of whatever goes wrong'")
