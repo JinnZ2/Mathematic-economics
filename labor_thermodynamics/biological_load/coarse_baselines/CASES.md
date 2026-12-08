@@ -219,8 +219,11 @@ to source  NWS and state climatology records of 1880s snow depth and duration in
 sourced (WO-X29: Kimi and Indus, 2026-12-07; [C], their source texts filed in JinnZ2 dispatch/returns/WO-X29)
   1880-81   1880-10-15 to about 1881-04-11; De Smet cut off by rail 114 days; drifts 15-25 ft; coldest winter on
             record at Omaha; no station snow-depth series exists (missing, not reconstructed) (Kimi)
-  Jan 1888  12 Jan: Huron +40s F to -27 F the same day; -58 F at Neche; 4-12 in new snow, month-end cover 4-24 in,
-            drifts 5-20 ft (drifts are not depth); Bismarck -37 F (Kimi, Indus)
+  Jan 1888  12 Jan: 4-12 in new snow, month-end cover 4-24 in, drifts 5-20 ft (drifts are not depth); Bismarck
+            -37 F (Kimi, Indus). DISPUTED, both kept (Indus WO-X31 E): Huron "+40s F morning to -27 F night" (Kimi:
+            Census Bureau story) vs Signal Service noon +20 F, 10 PM -17 F, overnight -28 F (Indus; a +40s reading
+            that day belongs to Gibson, Kansas); "-58 F at Neche" (Kimi: press dispatch) vs Indus: that figure met
+            dated February 1936; the storm's lowest reading in Indus's sources -56.8 F at Poplar River
   codes     MN: water service 12 in below maximum frost, burial to 72 in (Zone I) (Kimi; Indus: 54-72 in by zone);
             WI: 48 in or deeper frost penetration, table to 10 ft in gravelly sand; ND: sized to the AVERAGE local
             frost (UPC 609.1 as adopted; state amendments repealed 2020) (Kimi)
