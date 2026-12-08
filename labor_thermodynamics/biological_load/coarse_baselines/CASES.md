@@ -168,8 +168,9 @@ owner [OBSERVED, voice 16:00]   "I have never missed a delivery ... I deliver in
                                 is the result of the way that I prepare for every single outlook of every single
                                 case." And: "when you are prepared for these kind of things, nothing does show up in
                                 the records."
-reading [DERIVED]               an on-time record is read as "the routes are fine". The loss was paid in advance, by
-                                the worker's kit, planning, body and judgment, so it never reaches a record. A clean
+reading [DERIVED]               an on-time record can be read as "the routes are fine". Preparation and exposure costs
+                                (kit, planning, body, judgment) may not appear in the delivery record; their size and
+                                the losses they avoided are unmeasured here (GPT WO-X28 E: narrowed). A clean
                                 outcome column is not evidence of a low hazard; it can be evidence of an absorbed
                                 one. Same shape as the airport: the record is taken where the cost does not land
 named elsewhere [NC, Claude's   "John Henryism" (Sherman James): high-effort coping that beats the odds, with the
@@ -177,7 +178,8 @@ named elsewhere [NC, Claude's   "John Henryism" (Sherman James): high-effort cop
                                 sustained load wearing bodies down while other records look normal. Both documented
                                 in Black communities in the US; primary texts to read (WO-X24-AISHA-C, next order)
 to measure                      per-stop: what the worker's preparation absorbed (gear, heat, hours, rescues), dated;
-                                the stake tool's error_borne_by = WORKER, with no record that reaches the decider
+                                the stake tool's error_borne_by: WORKER for what she reports carrying; other parties'
+                                share UNKNOWN (more than one bearer possible); which records reach the decider: to check
 ```
 
 ## Buffers sized by the carried record (2026-12-07)
@@ -196,12 +198,14 @@ owner [OBSERVED, voice 16:1x-16:21]
   example       "we carry stories from 1880s talking about ... places that were covered over with snow so much you
                 could not get out of your house."
 reading [DERIVED]
-  where help is far, nobody absorbs a design error for you, so the margin is built in up front: pipes below the
-  deepest frost remembered, not the average; a cab kit past the forecast (Green Bay). From a sheltered office the
-  buffer reads as waste because the bad night never arrives there. Carried stories are a long record of the times
-  the official number was wrong: a design value set at the worst event remembered, updated when a worse one comes.
-  Engineering standards are only now writing non-stationarity in (ASCE 7-28, NOAA Atlas 15; WO-X22); the carried
-  record already works that way: keep the extreme, keep the margin, revise from what happened
+  where outside help is far, more of a design error is borne locally (household, neighbours, community), so the
+  margin is built in up front: pipes below the deepest frost remembered, not the average; a cab kit past the
+  forecast (Green Bay). A decision rule that scores only normal outcomes can classify such a buffer as excess; which
+  rule a given office uses is to check, not presumed. The carried stories she cites record times an official claim
+  ("could never happen") was wrong; each account keeps its own place and time. Her practice: design past the
+  average toward the extremes remembered, revised when a worse one comes (a practice she describes, not a numerical
+  method for every structure). ASCE 7-28 and NOAA Atlas 15 add non-stationarity in specific places (WO-X22); which
+  earlier editions handled change, and how: not surveyed here (GPT WO-X28 E: narrowed from "only now")
 documented 1880s winters on the northern plains, candidates for the stories' kind [NC, Claude's recall, to source]
   the 1880-81 winter in Dakota Territory (trains stopped for months; De Smet); the January 1888 blizzard across
   Dakota Territory and Nebraska. Not claimed as the owner's stories; these are written records of the same kind of
