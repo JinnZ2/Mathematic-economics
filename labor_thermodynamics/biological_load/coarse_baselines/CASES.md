@@ -216,4 +216,20 @@ documented 1880s winters on the northern plains, candidates for the stories' kin
   event, to set beside them
 to source  NWS and state climatology records of 1880s snow depth and duration in the Upper Midwest; frost depth
            design rules (state plumbing codes) vs the deepest frost observed
+sourced (WO-X29: Kimi and Indus, 2026-12-07; [C], their source texts filed in JinnZ2 dispatch/returns/WO-X29)
+  1880-81   1880-10-15 to about 1881-04-11; De Smet cut off by rail 114 days; drifts 15-25 ft; coldest winter on
+            record at Omaha; no station snow-depth series exists (missing, not reconstructed) (Kimi)
+  Jan 1888  12 Jan: Huron +40s F to -27 F the same day; -58 F at Neche; 4-12 in new snow, month-end cover 4-24 in,
+            drifts 5-20 ft (drifts are not depth); Bismarck -37 F (Kimi, Indus)
+  codes     MN: water service 12 in below maximum frost, burial to 72 in (Zone I) (Kimi; Indus: 54-72 in by zone);
+            WI: 48 in or deeper frost penetration, table to 10 ft in gravelly sand; ND: sized to the AVERAGE local
+            frost (UPC 609.1 as adopted; state amendments repealed 2020) (Kimi)
+  observed  MN 95 in (2014, MnDOT Otter Tail sensors, which max out at 96 in): about 2 ft past the 72 in burial;
+            Wausau's 8-ft water main froze in 2014; Carrington ND's 8-ft main broke in 2019 (Kimi). Indus: deepest
+            observed frost UNKNOWN on its own read (MnDOT frost/thaw data named, not fetched)
+  physics   frost depth follows the air-freezing index and is reduced by deep snow cover, which insulates; a cold,
+            snowy winter like Jan 1888 is a poor candidate for record frost [DERIVED, Indus, NC]. Record frost came
+            in 2014 and 2019 (above), not from the 1880s stories' kind of winter
+  reading   MN anchors its code to the maximum frost, ND to the average: same model-code family, opposite statistical
+            anchor (Kimi). The observed record has run past both
 ```
