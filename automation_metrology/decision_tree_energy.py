@@ -7,7 +7,7 @@ node costs. Physical relocation of mass is ~equal for both (work = force x
 distance) and is accounted separately. The ASYMMETRY lives here, in the cost of
 DECIDING and VALIDATING under constraint violations.
 
-Thesis (KAVIK): a human handles a misplaced-trailer / stale-GPS violation in
+Thesis (JinnZ2): a human handles a misplaced-trailer / stale-GPS violation in
 PARALLEL at ~flat metabolic cost. Automation must re-traverse the tree:
 re-perceive, re-plan, re-validate, sometimes round-trip a fleet server. Each
 retry is a full cycle. Energy scales with violation_rate x backtrack_depth.

@@ -1,3 +1,9 @@
+> Read first: [READING_PROTOCOL.md](READING_PROTOCOL.md) (how to read this repo).
+> Map, not prescription. Errors are data. Check it. Built for the need, revisable.
+
+> Before reading or editing anything here, read READ_ME_THIS_WAY.md.
+> Mismatches, dead ends and odd names in this repo are kept on purpose.
+
 **mathematic-economics** — public domain (CC0). Falsifiable claims. Stdlib only.
 
 See `GLOSSARY.md` for bridge vocabulary (terms used here ↔ academic terms).
@@ -1036,3 +1042,10 @@ All equations reference specific, publicly available data sources with API endpo
 -----
 
 *This framework measures structural properties of economic systems — energy flows, resource dependencies, risk distributions, and power concentrations — using falsifiable equations. Each equation includes a falsification method and data source references. The measurements characterize the current system as predominantly collectively dependent, extraction-dominant, and highly concentrated in control. Threshold choices, weighting assumptions, and illustrative values are documented and subject to sensitivity analysis.*
+
+
+<!-- independent-audit-project-v0.1 -->
+## Independent audit project
+
+Note 2026-12-01: This repository is linked to the [Independent Code Audit, Anchor Resilience and Historical Precedence Protocol v0.1](https://github.com/JinnZ2/JinnZ2/blob/main/AUDIT_PROTOCOL.md) — **PROPOSED**. See the [oldest-first progress list](https://github.com/JinnZ2/JinnZ2/blob/main/audit/REPOSITORY_STATUS.md) and [this repository’s current state](audit/PROJECT_STATUS.json). Publication is not audit completion or independent verification; original artifacts and registered baseline history remain intact.
+<!-- /independent-audit-project-v0.1 -->
