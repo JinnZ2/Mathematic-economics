@@ -306,19 +306,20 @@ class MasteryBaseline:
     capable of teaching it?'
     """
     practitioner_id: str
-    practitioner_field_experience_years: float
-    practitioner_total_operational_units: float  # miles, hours, etc.
+    practitioner_field_experience_years: Optional[float]
+    practitioner_total_operational_units: Optional[float]  # miles, hours, etc.
     practitioner_substrate_primary: bool
     practitioner_substrate_domains: List[FluidityDimension]
     documented_capability: Dict[FluidityDimension, str]
 
 
-def kavik_baseline() -> MasteryBaseline:
+def field_mastery_baseline() -> MasteryBaseline:
     """The mastery baseline used as success specification."""
     return MasteryBaseline(
-        practitioner_id="kavik_long_haul",
-        practitioner_field_experience_years=30.0,
-        practitioner_total_operational_units=6_000_000.0,  # miles
+        practitioner_id="long_haul_field_mastery",
+        # Left out on purpose. Nothing below reads these two; the capability list is the specification.
+        practitioner_field_experience_years=None,
+        practitioner_total_operational_units=None,
         practitioner_substrate_primary=True,
         practitioner_substrate_domains=[d for d in FluidityDimension],
         documented_capability={
@@ -442,7 +443,7 @@ def success_specification_audit(
     better engineering. The optimization target itself is wrong.
     """
     if baseline is None:
-        baseline = kavik_baseline()
+        baseline = field_mastery_baseline()
 
     r = SuccessSpecificationResult(
         aimed_at_success=False,
