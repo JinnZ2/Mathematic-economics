@@ -1,6 +1,6 @@
 # Mathematic-economics: what holds up the open pull requests
 
-Read 2026-12-28 23:22 UTC. **Out of date as soon as anything merges.**
+Read 2026-12-30 00:15 UTC. **Out of date as soon as anything merges.**
 
 To rerun it, in the folder that holds `pr_map.py` and `holds.jsonl` ([one copy, in JinnZ2/JinnZ2](https://github.com/JinnZ2/JinnZ2/tree/main/pr-map)):
 
@@ -14,9 +14,10 @@ Then reread any line marked `RECHECK` or `VOID`, change it in `holds.jsonl`, not
 All repos on one page: [ALL.md](https://github.com/JinnZ2/JinnZ2/blob/main/pr-map/ALL.md).
 
 ```text
-0 OPEN
+1 OPEN
 
-nothing waits here
+WAITING ON, HERE OR UP THE CHAIN
+REVIEW    ████████████   1
 ```
 
 **How to read it.** In the bars a pull request counts once under each kind it waits on, so the bars add to more than the total. In the branches, the number on the left is how many pull requests wait at that point, itself included. Everything on the branches below it is stuck behind it.
@@ -31,4 +32,6 @@ Knowledge holds point at the [gap map](https://github.com/JinnZ2/JinnZ2/blob/mai
 
 ## Every open pull request
 
-None at the read time.
+| PR | What it is | Held by | Lacks | From | GitHub shows | Basis |
+|---|---|---|---|---|---|---|
+| [123](https://github.com/JinnZ2/Mathematic-economics/pull/123) | link note to Rosetta-Shape-Core | · | REVIEW: an outside look, then the owner's yes (WO-ROSETTALINK1) | Grok | checks green | OBSERVED, OWED.md |
