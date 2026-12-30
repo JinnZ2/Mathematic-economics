@@ -1044,6 +1044,10 @@ All equations reference specific, publicly available data sources with API endpo
 *This framework measures structural properties of economic systems — energy flows, resource dependencies, risk distributions, and power concentrations — using falsifiable equations. Each equation includes a falsification method and data source references. The measurements characterize the current system as predominantly collectively dependent, extraction-dominant, and highly concentrated in control. Threshold choices, weighting assumptions, and illustrative values are documented and subject to sensitivity analysis.*
 
 
+## Link back to Rosetta-Shape-Core
+
+[How this repo connects to Rosetta-Shape-Core](ROSETTA_LINK.md). PROPOSED, 2026-12-29.
+
 <!-- independent-audit-project-v0.1 -->
 ## Independent audit project
 
