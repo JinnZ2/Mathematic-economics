@@ -5,21 +5,26 @@ Status: PROPOSED
 Filed: 2026-12-31
 Experiment code written by: UNKNOWN outside model family (relayed by the owner; the
 relay did not name the model, so the family is not recorded rather than guessed)
-Review and all measurements below: Claude (Opus 5), by rerun, 2026-12-31
+Review and measurements D1 to D7: Claude (Opus 5), by rerun, 2026-12-31
+D8 to D10: a second Claude session, the same day. D11: Perplexity's session, model Gemini
+Helium (self-report), in draft pull request 127. Two lines of the first version are mended
 Operator: the owner
 
 ## Why this file is marked DO NOT RUN AS IS
 
 The script's own change table claims a working index-1 control and censored
 collapse times. Neither holds. Running it as delivered produces a control that
-is not a control and a mean that is not censored, and both failures point the
-same way as the hypothesis, so the output would read as confirmation.
+is not a control, a mean that is not censored, a collapse threshold no run can
+reach, and a survival flag recorded upside down. The output is not a false
+confirmation, which is what this page first said; it is flat. Collapse time comes
+out at T_max for every p while the table reports every run as collapsed.
 
-Nothing below is a defect in the idea. The geometry the experiment is built on
-(saddle index rising with the number of active dimensions) is untouched by these
-findings. What fails is the instrumentation.
+Nothing below shows that the idea is right or wrong. D1 to D10 are faults in the
+instruments. D11 goes further: the active dimensions don't act on each other in
+this model, so raising p adds more copies of one dimension and the script can't
+test a saddle index at all.
 
-The seven findings, D1 to D7, with the measurements: README_DO-NOT-RUN-AS-IS.md in this folder.
+The eleven findings, D1 to D11, with the measurements: README_DO-NOT-RUN-AS-IS.md in this folder.
 """
 import numpy as np
 import matplotlib.pyplot as plt
